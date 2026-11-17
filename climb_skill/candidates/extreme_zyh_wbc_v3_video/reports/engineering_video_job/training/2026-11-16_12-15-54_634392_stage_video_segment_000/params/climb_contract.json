@@ -1,0 +1,417 @@
+{
+  "schema": "go2-piper-climb-extreme-zyh-wbc-noamp-v3",
+  "wbc_contract": {
+    "schema": "go2-standard-piper-legacy7999-timing-com-height-v5",
+    "robot": "Go2+standard-PiPER",
+    "vision": false,
+    "input_size": 300,
+    "frame_size": 60,
+    "history": 5,
+    "output_size": 12,
+    "observation_order": [
+      "linear_velocity_b:3",
+      "angular_velocity_b:3",
+      "projected_gravity_b:3",
+      "vx_vy_wz:3",
+      "pitch_height_offset:2",
+      "leg_position_error:12",
+      "leg_velocity:12",
+      "previous_raw_action:12",
+      "gait_phase:4",
+      "arm_position_error:6"
+    ],
+    "history_order": "oldest_to_newest",
+    "leg_names": [
+      "FL_hip_joint",
+      "FR_hip_joint",
+      "RL_hip_joint",
+      "RR_hip_joint",
+      "FL_thigh_joint",
+      "FR_thigh_joint",
+      "RL_thigh_joint",
+      "RR_thigh_joint",
+      "FL_calf_joint",
+      "FR_calf_joint",
+      "RL_calf_joint",
+      "RR_calf_joint"
+    ],
+    "arm_names": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "default_leg_position": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      -1.8,
+      -1.8,
+      -1.8,
+      -1.8
+    ],
+    "default_arm_position": [
+      0.0,
+      1.0,
+      -1.2,
+      0.0,
+      0.2,
+      0.0
+    ],
+    "arm_observation_reference": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "command_low": [
+      -0.5,
+      -0.25,
+      -0.5,
+      -0.3,
+      -0.08
+    ],
+    "command_high": [
+      0.5,
+      0.25,
+      0.5,
+      0.3,
+      0.05
+    ],
+    "command_rate": [
+      0.5,
+      0.5,
+      0.8,
+      0.3,
+      0.04
+    ],
+    "dt": 0.005,
+    "decimation": 4,
+    "command_schedule": {
+      "resample_steps_before_timeout": 300,
+      "stop_steps_before_timeout": 150,
+      "pitch_steps_before_timeout": 100,
+      "stationary_env_count": 500,
+      "pitch_range": [
+        -0.3,
+        0.3
+      ],
+      "random_height": true,
+      "height_resample_seconds": [
+        3.0,
+        6.0
+      ]
+    },
+    "policy_input_timing": "commands_and_phase_advance_after_reward_before_next_observation",
+    "linear_velocity_reference": "root_rigid_body_com_in_base_link_axes",
+    "action_scale": 0.5,
+    "action_clip": 6.0,
+    "action_alpha": 0.8,
+    "leg_pd": [
+      20.0,
+      1.5
+    ],
+    "arm_pd": [
+      200.0,
+      10.0
+    ],
+    "arm_speed": 0.4363323129985824,
+    "arm_acceleration": 0.8726646259971648,
+    "base_height": 0.3,
+    "pitch_reference": "terrain_pitch_plus_command",
+    "critic_size": 333,
+    "actor_hidden_dims": [
+      128,
+      128,
+      128
+    ],
+    "critic_hidden_dims": [
+      128,
+      128,
+      128
+    ],
+    "training_leg_actuator": "PaceDCMotor",
+    "calf_velocity_limit": 15.7,
+    "training_design_sha256": "b0f1a22809cf84b79af547e3af17a0cc79db4f36e3bcb3b030eb93f837b730a8",
+    "height_reference": "mean_local_ground_plus_offset",
+    "gripper": "fixed_open_0.04m",
+    "model_sha256": "c435bc3e942355b01112f5c2edd2317e6bf5b21375aca376386fc85b500a503c"
+  },
+  "arm_target": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stair_spec": {
+    "heights": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "steps": 4,
+    "steps_by_stage": [
+      1,
+      2,
+      3,
+      4,
+      4
+    ],
+    "tread_depth": 0.3,
+    "width": 4.0,
+    "length": 10.0,
+    "approach": 2.0,
+    "spawn_x": 2.0,
+    "landing_margin": 0.65,
+    "hold_seconds": 3.0,
+    "max_speed": 0.25,
+    "heading_range": 0.1,
+    "lateral_range": 0.15,
+    "curriculum": true
+  },
+  "actor_input": 531,
+  "critic_input": 564,
+  "output": 12,
+  "network": "climb.policy:WbcTerrainActorCritic",
+  "algorithm": "climb.ppo:ExtremeZyhPPO",
+  "stability_spec": {
+    "roll_limit": 0.1,
+    "pitch_limit": 0.12,
+    "height_error_limit": 0.03,
+    "linear_speed_limit": 0.08,
+    "angular_speed_limit": 0.2,
+    "foot_slip_limit": 0.05,
+    "leg_posture_rms_limit": 0.25,
+    "contact_force": 5.0,
+    "command_speed_limit": 0.02
+  },
+  "climb_context": null,
+  "teacher": {
+    "coefficient": 1.0,
+    "divergence": "KL(N(source_mean, source_covariance) || N(student_mean, source_covariance))",
+    "reduction": "sum_actions_then_mean_full_minibatch",
+    "mask": "same-plane body footprint and all feet on matching queried plane; no contact/velocity gate",
+    "teacher_input": "same actual policy observation, first 300 dimensions",
+    "teacher_frozen": true,
+    "reference_cost": false,
+    "external_motion_data": false,
+    "student_std_regularized": false
+  },
+  "actor_base_trainable": true,
+  "terrain_encoder": {
+    "sizes": [
+      231,
+      128,
+      64,
+      32
+    ],
+    "activation": "CELU",
+    "injection": "first_mlp_hidden_preactivation_equivalent_to_concatenation",
+    "initialization": "new_projection_zero; all_source_tensors_exactly_copied"
+  },
+  "method_spec": {
+    "upstream_revision": "d2ffe27ba59a3229fad22a9fc94c38010bb1f519",
+    "termination": {
+      "roll": 1.5,
+      "pitch": 1.5,
+      "min_root_height": -0.25,
+      "contact_bodies": []
+    },
+    "reward_scales": {
+      "tracking_goal_vel": 1.5,
+      "tracking_yaw": 0.5,
+      "lin_vel_z": -1.0,
+      "ang_vel_xy": -0.05,
+      "orientation": -1.0,
+      "dof_acc": -2.5e-07,
+      "collision": -10.0,
+      "action_rate": -0.1,
+      "delta_torques": -1e-07,
+      "torques": -1e-05,
+      "hip_pos": -0.5,
+      "dof_error": -0.04,
+      "feet_stumble": -1.0,
+      "feet_edge": -1.0
+    },
+    "zyh_scales": {
+      "flat_posture": -4.0,
+      "flat_angular_velocity": -0.3,
+      "flat_loaded_slip": -0.5,
+      "flat_overspeed": -2.5,
+      "arm_error": -5.0,
+      "joint_limits": -2.0,
+      "flight": -1.0,
+      "forward_heading_error": -2.0,
+      "target_curvature": -0.09,
+      "contact_slip": -0.3,
+      "path_deviation": -0.3
+    },
+    "flat": {
+      "foot_radius": 0.02,
+      "foot_height_tolerance": 0.035,
+      "support_force": 8.0,
+      "flat_stability_tolerance": 0.08,
+      "flat_angular_velocity_tolerance": 0.4,
+      "flat_slip_tolerance": 0.08,
+      "flat_slip_scale": 0.25,
+      "flat_speed_limit": 0.45
+    },
+    "ppo": {
+      "learning_rate": 0.0002,
+      "maximum_learning_rate": 0.01,
+      "minimum_learning_rate": 1e-05,
+      "entropy_coefficient": 0.01,
+      "std_clamp": false
+    },
+    "only_positive_rewards": false,
+    "curriculum": {
+      "promote_after": 3,
+      "demote_after": 3,
+      "initial_max_stage": 0,
+      "qualification": "V1 final-platform traversal; strict stop success is separate; a later physical failure disqualifies promotion",
+      "traversal": {
+        "top_margin": 0.06,
+        "foot_radius": 0.02,
+        "foot_height_tolerance": 0.035,
+        "support_force": 8.0,
+        "top_contact_memory": 0.75,
+        "minimum_stance_length": 0.3,
+        "minimum_stance_width": 0.16,
+        "traversal_heading_tolerance": 0.17453292519943295,
+        "traversal_lateral_tolerance": 0.2,
+        "traversal_seconds": 0.3,
+        "traversal_max_tilt": 0.3,
+        "traversal_arm_error": 0.08
+      }
+    },
+    "encoder_hidden_dims": [
+      128,
+      64
+    ],
+    "encoder_output_size": 32,
+    "encoder_activation": "CELU",
+    "stop_rewards": {
+      "velocity": 2.0,
+      "yaw_rate": 0.5,
+      "height": 1.0,
+      "velocity_sigma": 0.1,
+      "yaw_sigma": 0.25,
+      "height_sigma": 0.01
+    },
+    "adaptations": [
+      "Preserve source WBC MLP/proprio/action/motor/timing; keep existing 231-ray terrain adapter, not Extreme observation923.",
+      "Extreme terrain class17 mask replaced with zyh-supported same-plane mask on finite staircase.",
+      "Extreme feet edge grid replaced with analytic finite riser neighborhood; contacts and level>3 retained.",
+      "zyh V1 single-box quality modules (disabled in V1 config) is not silently reused for repeated stairs; per-riser diagnostic records added instead.",
+      "No zyh target workspace clipping, startup action scaling, gravity feedforward or different PD applied.",
+      "Use V1 PPO entropy0.01/KL lr1e-5..1e-2; no V22 extra std/lr protection.",
+      "V1 forward-heading/path/target-curvature/contact-slip/flight costs; body-plane soft overspeed mask; no V3 crossing-quality rewards or curriculum.",
+      "No AMP, discriminator, motion-reference cost or external gait dataset.",
+      "Learner-only binary geometry label is stored with each observation and excluded from both actor and critic inputs.",
+      "V3 fixes the teacher auxiliary loss to preserve nominal action means without anchoring PPO exploration to the source WBC std. Same coefficient and source covariance normalization.",
+      "V3 applies the V1 0.3s traversal confirmation with 0.75s recent foot loading to curriculum qualification; strict 3s stop completion, stop rewards and formal evaluation thresholds are unchanged. Finite stair geometry and qualification-at-reset are explicit adaptations.",
+      "V3 retains Extreme goal velocity; V1 movement-gated heading and terminal success +20 / physical failure -10. No additional progress reward. Terminal values are not multiplied by dt.",
+      "V3 stop rewards require current top-plane support and completed landing transition. Their maxima/scales are unchanged.",
+      "Curriculum also accepts existing strict success, so a stricter V1 traversal geometry can never reject an already completed task. No stop requirement is relaxed for task evaluation."
+    ],
+    "primary_zyh_version": "V1",
+    "wbc_flat_reference": {
+      "coefficient": 1.0,
+      "divergence": "KL(N(source_mean, source_covariance) || N(student_mean, source_covariance))",
+      "reduction": "sum_actions_then_mean_full_minibatch",
+      "mask": "same-plane body footprint and all feet on matching queried plane; no contact/velocity gate",
+      "teacher_input": "same actual policy observation, first 300 dimensions",
+      "teacher_frozen": true,
+      "reference_cost": false,
+      "external_motion_data": false,
+      "student_std_regularized": false
+    },
+    "terminal_rewards": {
+      "success": 20.0,
+      "failure": -10.0
+    },
+    "heading_gate": "zyh V1: positive actual goal-direction velocity / command, clipped to [0,1]",
+    "stop_reward_gate": "zero command AND landed route AND current supported final plane"
+  },
+  "learner_only_labels": {
+    "wbc_flat_mask": 1,
+    "actor_input": false,
+    "critic_input": false
+  },
+  "amp_enabled": false,
+  "motion_reference_enabled": false,
+  "zyh_references_sha256": "5ee731d6c220ae73ea0d7b80cfeb1b9f1ae2856a50c81f3c457d0bf5059f0e5e",
+  "terrain_scan": {
+    "x": [
+      -0.5,
+      1.5
+    ],
+    "y": [
+      -0.5,
+      0.5
+    ],
+    "resolution": 0.1,
+    "points": 231,
+    "ordering": "xy",
+    "formula": "clip(root_z-base_height-hit_z,-1,1)",
+    "invalid_fill": 1.0,
+    "source": "simulated_terrain_raycast",
+    "history": 1
+  },
+  "base_observations": {
+    "actor": 300,
+    "critic": 333,
+    "history": 5
+  },
+  "rewards": {
+    "tracking_goal_vel": 1.5,
+    "tracking_yaw": 0.5,
+    "lin_vel_z": -1.0,
+    "ang_vel_xy": -0.05,
+    "orientation": -1.0,
+    "dof_acc": -2.5e-07,
+    "collision": -10.0,
+    "action_rate": -0.1,
+    "delta_torques": -1e-07,
+    "torques": -1e-05,
+    "hip_pos": -0.5,
+    "dof_error": -0.04,
+    "feet_stumble": -1.0,
+    "feet_edge": -1.0,
+    "flat_posture": -4.0,
+    "flat_angular_velocity": -0.3,
+    "flat_loaded_slip": -0.5,
+    "flat_overspeed": -2.5,
+    "arm_error": -5.0,
+    "joint_limits": -2.0,
+    "flight": -1.0,
+    "forward_heading_error": -2.0,
+    "target_curvature": -0.09,
+    "contact_slip": -0.3,
+    "path_deviation": -0.3,
+    "stop_velocity": 2.0,
+    "stop_yaw_rate": 0.5,
+    "stop_height": 1.0
+  },
+  "ascending_reward_factors": {},
+  "terminal_rewards": {
+    "success": 20.0,
+    "failure": -10.0
+  },
+  "episode_seconds": 45.0,
+  "source_manifest_sha256": "4d8f51324929acf21ca7c30250083f7ca1121d2c4dbdd38ba57efea9308e5813",
+  "reference_manifest_sha256": "3968c08450ceb834acabbfd8350ce9bdf20c07511848ac0881cd4a3325f0aaf7"
+}

@@ -1,0 +1,1 @@
+Injected video request to exercise real evaluation, encoder and exact PPO resume after a two-update smoke. This is NOT a real curriculum milestone or skill acceptance.

@@ -1,0 +1,27 @@
+{
+  "schema": "extreme-zyh-wbc-noamp-v3",
+  "parent_project": "../..",
+  "parent_candidate": "../extreme_zyh_wbc_v3",
+  "extreme_parkour": {
+    "repository": "https://github.com/chengxuxin/extreme-parkour",
+    "revision": "d2ffe27ba59a3229fad22a9fc94c38010bb1f519"
+  },
+  "zyh": {
+    "root": "/mnt/miaojigui/zyh/climb_skill",
+    "branch": "zyh",
+    "head": "340d7d8b0fffbf3c566e503a919c8a92393c5cbe",
+    "primary_snapshot": "outputs/V1/train-20261019-110256-00f00wtw/source",
+    "config": "outputs/V1/train-20261019-110256-00f00wtw/config.json",
+    "references_manifest": "upstream/zyh-references.json",
+    "model800_used_as_weights": false,
+    "primary_version": "V1"
+  },
+  "parent_candidate_sha256": "c6f42126a572490c8a27ff9ca84454288fca4985225425b67f7cd86090c0c167",
+  "adaptation": "V1 movement-gated heading and terminal outcomes, supported landing rewards, V1 traversal curriculum separate from strict stop, mean-only source-WBC retention; explicit V2 weight migration with optimizer/iteration/curriculum reset.",
+  "rsl_rl": {
+    "version": "3.3.0",
+    "source": "upstream/rsl_rl_ppo.py",
+    "sha256": "d29059c6cbb55a0ed14c85a919c6c5d8811801056624f0a881d8cb18104841ac"
+  },
+  "video_extension": "Serial curriculum-milestone evaluation and unselected full-episode video; no method/control changes"
+}

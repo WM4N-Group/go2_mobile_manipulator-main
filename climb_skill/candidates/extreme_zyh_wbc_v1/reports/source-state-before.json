@@ -1,0 +1,121 @@
+{
+  "zyh_branch": "zyh",
+  "zyh_head": "340d7d8b0fffbf3c566e503a919c8a92393c5cbe",
+  "zyh_source_files": {
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/gait_quality.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/gait_quality.py",
+      "sha256": "58459d4b77a9dac204a746195597746176064f764e6f4b8b488b6c1ffcf0e413"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/geometry.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/geometry.py",
+      "sha256": "e66f169dfd245c54fa275a963a5780e2dbceff94d51b55a73e8d4ad89b316c3f"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/rewards.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/rewards.py",
+      "sha256": "4a5864bd2fc81fefce3da14723a965b73146bdd1f2b1e180828aad34698368c0"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/terminations.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/terminations.py",
+      "sha256": "b6325fb1ea96af7d2f62736092600bcb81d2aaf47b43b3145322da18e7d63571"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/__init__.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/approach_quality.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/approach_quality.py",
+      "sha256": "602ea8e2597dbb6183d0efd78628d72fa55b1feedfc829e0980e137d77197339"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/crossing_quality.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/crossing_quality.py",
+      "sha256": "81c9917040c30fa072ca69d88f0b9762c0d17dcda644f4d42f7a0a88bc6a6b85"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/flat_walking.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/flat_walking.py",
+      "sha256": "4bcd58fd76fda5afa63c194d6ff9a1533c825ca995e1de55ede871becd780007"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/randomization.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/randomization.py",
+      "sha256": "ad3e4aef8b3f3d81547d2a7cd2fb046397165540b669d85bbd48a20e1290cd09"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/startup.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/startup.py",
+      "sha256": "933fa89b4063eb57c45133aa170fbfe252b6cbe87fbc647451e312e89fa29c5f"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/walking_refinement.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/walking_refinement.py",
+      "sha256": "e1b12b9bbfb126b4cbc7a7867ca9975bae001dd5620f1fea1337115646ae5638"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/actions.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/actions.py",
+      "sha256": "8a6110a9aafbbfe372bb191d52fa59896bb079d5a7b348e7dedc0bcd5c6e2ae9"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/amp.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/amp.py",
+      "sha256": "fcb527cbf098a791de34a5153f1a2dfe5ffa64b023b1351cc8ca648757549641"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/diagonal_gait.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/diagonal_gait.py",
+      "sha256": "b37e044a5226c5c814535c91b829f7876ea117796572cdce43564e44adc1716e"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/joint_workspace.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/joint_workspace.py",
+      "sha256": "4b26385e8ba161cfce6d5e6e2a219ace37543eee67457abb3a56d106b20944c7"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/flat_stability.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/flat_stability.py",
+      "sha256": "a4967922eede5eb06c4ad74f6b37767a95f9bc156ca48ac66ed7077a8f276792"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/observations.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/observations.py",
+      "sha256": "147f546cf4b21126b9f7fce241eb8c78787eaee09a619a64f5651d56d683af61"
+    },
+    "upstream/zyh_v3/tasks/direct/climb_skill/mdp/resets.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/tasks/direct/climb_skill/mdp/resets.py",
+      "sha256": "e97f51d51a5aa9900591f6f44ab97c3a817c6507cbab085bcf70a3ebe54b35b2"
+    },
+    "upstream/zyh_v3/learning/ppo.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/learning/ppo.py",
+      "sha256": "806a2f0cae769cbc2b70342b690b633974789bafbbafe1e602a9361086b4ad0c"
+    },
+    "upstream/zyh_v3/learning/__init__.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/learning/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "upstream/zyh_v3/learning/actor_critic.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/learning/actor_critic.py",
+      "sha256": "1f81a3b253d88965425533f2c5edfe01191b8edc9c90099e5fea03fed367004b"
+    },
+    "upstream/zyh_v3/learning/amp.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/learning/amp.py",
+      "sha256": "2cfcdd9de9da2d27e71343475c5da48425952a353e454a541dd6a096ac59737c"
+    },
+    "upstream/zyh_v3/learning/motion_reference.py": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/source/source/climb_skill/climb_skill/learning/motion_reference.py",
+      "sha256": "884e722d6df80a47d34d68511280fc36b8e4115fdaf47c8cc22f6b757818048c"
+    },
+    "upstream/zyh_v3/config_v1.json": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/configs/V1.json",
+      "sha256": "0dbd3e31723620e82bd33fc4daa84533309c6dce0d921f80053031eb7b946e81"
+    },
+    "upstream/zyh_v3/config_v3_original.json": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V3/original/config.json",
+      "sha256": "7b1bd58b54615e5a7858f3c237928f90917a670076e768f4c3b7517adf8c27f9"
+    },
+    "upstream/zyh_v3/config_v22.json": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/outputs/V2/V22/config.json",
+      "sha256": "0b4ec5db0a7b672acd4155caa6c0d9df38dc83cba4e6bb87b83d2109b1a3a31e"
+    },
+    "upstream/zyh_v3/amp_pairs.json": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/data/amp_pairs.json",
+      "sha256": "bf21c617b7e6888631f938556ff01e84ffdbcee2bb8f99cf03fb1401236382e6"
+    },
+    "upstream/zyh_v3/README.md": {
+      "source": "/mnt/miaojigui/zyh/climb_skill/README.md",
+      "sha256": "fe541f3a42afdf454c1f798a965af2f52762cbe97f562327b68ce6a3ac188c57"
+    }
+  },
+  "parent_source_manifest_sha256": "f630d2da7c2eee20c6a20896f726519137921d51ef91b150bbc6d06f26f6a411",
+  "old_climb_manifest_sha256": "56d0c3908b64cbcb053fe23d8a556f05f89383bde7e0432c946c209e03305668",
+  "zyh_model800_sha256": "5859aad5c7e6a81532ecee569d468a0cfebd00ccbe00d8e75e13d4d7006e3685"
+}

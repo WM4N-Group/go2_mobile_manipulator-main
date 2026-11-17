@@ -1,0 +1,456 @@
+{
+  "engine": "Isaac",
+  "evaluation_protocol": "go2-piper-climb-eval-recovery-v1",
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v3_video/outputs/2026-11-16_12-21-28_481181_stage_videos/training/2026-11-16_12-38-57_158636_stage_video_segment_001/model_2900.pt",
+  "checkpoint_sha256": "efc96d97b0750a9a68737b91556fbdad4796edefa0debc9a72c551b17e320fc3",
+  "seed": 161651,
+  "stage": 1,
+  "step_height": 0.15,
+  "stair_count": 2,
+  "stair_spec": {
+    "heights": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "steps": 4,
+    "steps_by_stage": [
+      1,
+      2,
+      3,
+      4,
+      4
+    ],
+    "tread_depth": 0.3,
+    "width": 4.0,
+    "length": 10.0,
+    "approach": 2.0,
+    "spawn_x": 2.0,
+    "landing_margin": 0.65,
+    "hold_seconds": 3.0,
+    "max_speed": 0.25,
+    "heading_range": 0.1,
+    "lateral_range": 0.15,
+    "curriculum": true
+  },
+  "arm_target": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observation_noise": false,
+  "action_noise": false,
+  "physical_randomization": true,
+  "episodes": 1,
+  "successes": 0,
+  "post_success_seconds": 5.0,
+  "strict_completions": 0,
+  "post_success_failures": 0,
+  "missing_terminal": 0,
+  "results": [
+    {
+      "env": 0,
+      "episode": 0,
+      "stage": 1,
+      "height": 0.15000000596046448,
+      "stair_count": 2,
+      "stairs": true,
+      "success": false,
+      "failure": false,
+      "timeout": true,
+      "landing_step": -1,
+      "strict_completion_step": -1,
+      "strict_completed": false,
+      "traversal_completed": false,
+      "curriculum_qualified": false,
+      "max_stable_hold_seconds": 0.0,
+      "weighted_episode_return": 8.195860862731934,
+      "post_success_failed": false,
+      "post_success_steps": 0,
+      "final_stable": false,
+      "phase": 1,
+      "steps": 2249,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004405936226248741,
+      "body_contact_peak_N": 63.16970443725586,
+      "arm_contact_peak_N": 0.0
+    }
+  ],
+  "video_fps": 25,
+  "video_is_success_selected": false,
+  "note": "One first complete episode per environment; no cherry-picking later auto-resets. Isaac only; not sim2sim acceptance.",
+  "diagnostic": {
+    "max_x": [
+      2.257796287536621
+    ],
+    "min_foot_x": [
+      1.9723711013793945
+    ],
+    "top_steps": [
+      0.0
+    ],
+    "condition_counts": {
+      "stance_width": [
+        0.0
+      ],
+      "stance_length": [
+        0.0
+      ],
+      "recent_load": [
+        0.0
+      ],
+      "foot_height": [
+        0.0
+      ],
+      "root_finish": [
+        0.0
+      ],
+      "heading": [
+        0.0
+      ],
+      "lateral": [
+        0.0
+      ],
+      "tilt": [
+        0.0
+      ],
+      "support": [
+        0.0
+      ],
+      "strict_posture": [
+        0.0
+      ]
+    },
+    "rewards": {
+      "approach/steps": [
+        309.0
+      ],
+      "approach/tracking_goal_vel": [
+        426.0506286621094
+      ],
+      "approach/tracking_yaw": [
+        139.0531005859375
+      ],
+      "approach/lin_vel_z": [
+        -0.3617151975631714
+      ],
+      "approach/ang_vel_xy": [
+        -0.4706048369407654
+      ],
+      "approach/orientation": [
+        -1.7719953060150146
+      ],
+      "approach/dof_acc": [
+        -1.202040195465088
+      ],
+      "approach/collision": [
+        0.0
+      ],
+      "approach/action_rate": [
+        -24.0098876953125
+      ],
+      "approach/delta_torques": [
+        -0.0017877951031550765
+      ],
+      "approach/torques": [
+        -1.9769093990325928
+      ],
+      "approach/hip_pos": [
+        -4.9759931564331055
+      ],
+      "approach/dof_error": [
+        -2.607142210006714
+      ],
+      "approach/feet_stumble": [
+        0.0
+      ],
+      "approach/feet_edge": [
+        0.0
+      ],
+      "approach/flat_posture": [
+        -0.022162169218063354
+      ],
+      "approach/flat_angular_velocity": [
+        -0.0001698051783023402
+      ],
+      "approach/flat_loaded_slip": [
+        -5.020843029022217
+      ],
+      "approach/flat_overspeed": [
+        0.0
+      ],
+      "approach/flight": [
+        0.0
+      ],
+      "approach/forward_heading_error": [
+        -0.0956113338470459
+      ],
+      "approach/target_curvature": [
+        -42.135066986083984
+      ],
+      "approach/contact_slip": [
+        -3.0125060081481934
+      ],
+      "approach/path_deviation": [
+        -0.9083252549171448
+      ],
+      "approach/arm_error": [
+        -0.043719951063394547
+      ],
+      "approach/joint_limits": [
+        0.0
+      ],
+      "approach/stop_velocity": [
+        0.0
+      ],
+      "approach/stop_yaw_rate": [
+        0.0
+      ],
+      "approach/stop_height": [
+        0.0
+      ],
+      "stairs/steps": [
+        1940.0
+      ],
+      "stairs/tracking_goal_vel": [
+        232.30894470214844
+      ],
+      "stairs/tracking_yaw": [
+        76.92296600341797
+      ],
+      "stairs/lin_vel_z": [
+        -0.7540498375892639
+      ],
+      "stairs/ang_vel_xy": [
+        -2.561192274093628
+      ],
+      "stairs/orientation": [
+        -0.35430195927619934
+      ],
+      "stairs/dof_acc": [
+        -0.9930440783500671
+      ],
+      "stairs/collision": [
+        0.0
+      ],
+      "stairs/action_rate": [
+        -24.887371063232422
+      ],
+      "stairs/delta_torques": [
+        -0.000912375864572823
+      ],
+      "stairs/torques": [
+        -4.563229560852051
+      ],
+      "stairs/hip_pos": [
+        -60.92403793334961
+      ],
+      "stairs/dof_error": [
+        -230.7257080078125
+      ],
+      "stairs/feet_stumble": [
+        0.0
+      ],
+      "stairs/feet_edge": [
+        0.0
+      ],
+      "stairs/flat_posture": [
+        -0.0067788767628371716
+      ],
+      "stairs/flat_angular_velocity": [
+        -0.12147250771522522
+      ],
+      "stairs/flat_loaded_slip": [
+        -6.478039264678955
+      ],
+      "stairs/flat_overspeed": [
+        0.0
+      ],
+      "stairs/flight": [
+        0.0
+      ],
+      "stairs/forward_heading_error": [
+        -23.828292846679688
+      ],
+      "stairs/target_curvature": [
+        -14.829465866088867
+      ],
+      "stairs/contact_slip": [
+        -4.29786491394043
+      ],
+      "stairs/path_deviation": [
+        -0.18555141985416412
+      ],
+      "stairs/arm_error": [
+        -0.28109806776046753
+      ],
+      "stairs/joint_limits": [
+        -0.13279104232788086
+      ],
+      "stairs/stop_velocity": [
+        0.0
+      ],
+      "stairs/stop_yaw_rate": [
+        0.0
+      ],
+      "stairs/stop_height": [
+        0.0
+      ],
+      "stop/steps": [
+        0.0
+      ],
+      "stop/tracking_goal_vel": [
+        0.0
+      ],
+      "stop/tracking_yaw": [
+        0.0
+      ],
+      "stop/lin_vel_z": [
+        0.0
+      ],
+      "stop/ang_vel_xy": [
+        0.0
+      ],
+      "stop/orientation": [
+        0.0
+      ],
+      "stop/dof_acc": [
+        0.0
+      ],
+      "stop/collision": [
+        0.0
+      ],
+      "stop/action_rate": [
+        0.0
+      ],
+      "stop/delta_torques": [
+        0.0
+      ],
+      "stop/torques": [
+        0.0
+      ],
+      "stop/hip_pos": [
+        0.0
+      ],
+      "stop/dof_error": [
+        0.0
+      ],
+      "stop/feet_stumble": [
+        0.0
+      ],
+      "stop/feet_edge": [
+        0.0
+      ],
+      "stop/flat_posture": [
+        0.0
+      ],
+      "stop/flat_angular_velocity": [
+        0.0
+      ],
+      "stop/flat_loaded_slip": [
+        0.0
+      ],
+      "stop/flat_overspeed": [
+        0.0
+      ],
+      "stop/flight": [
+        0.0
+      ],
+      "stop/forward_heading_error": [
+        0.0
+      ],
+      "stop/target_curvature": [
+        0.0
+      ],
+      "stop/contact_slip": [
+        0.0
+      ],
+      "stop/path_deviation": [
+        0.0
+      ],
+      "stop/arm_error": [
+        0.0
+      ],
+      "stop/joint_limits": [
+        0.0
+      ],
+      "stop/stop_velocity": [
+        0.0
+      ],
+      "stop/stop_yaw_rate": [
+        0.0
+      ],
+      "stop/stop_height": [
+        0.0
+      ]
+    },
+    "reward_steps": [
+      0.0
+    ],
+    "max_traversal_hold": [
+      0.0
+    ]
+  }
+}

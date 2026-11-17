@@ -1,0 +1,123 @@
+{
+  "checkpoint_iteration": 9999,
+  "stairs": [
+    {
+      "height_cm": 10,
+      "steps": 1,
+      "successes_by_seed": [
+        27,
+        32
+      ],
+      "successes": 59,
+      "episodes": 64,
+      "previous_2200_successes": 64,
+      "failures": 5,
+      "timeouts": 0,
+      "missing_terminal": 0,
+      "success_terminal_height_above_platform_cm": 31.29158591820022
+    },
+    {
+      "height_cm": 15,
+      "steps": 2,
+      "successes_by_seed": [
+        30,
+        32
+      ],
+      "successes": 62,
+      "episodes": 64,
+      "previous_2200_successes": 61,
+      "failures": 2,
+      "timeouts": 0,
+      "missing_terminal": 0,
+      "success_terminal_height_above_platform_cm": 31.552224332286468
+    },
+    {
+      "height_cm": 20,
+      "steps": 3,
+      "successes_by_seed": [
+        31,
+        31
+      ],
+      "successes": 62,
+      "episodes": 64,
+      "previous_2200_successes": 4,
+      "failures": 2,
+      "timeouts": 0,
+      "missing_terminal": 0,
+      "success_terminal_height_above_platform_cm": 31.54050580916865
+    },
+    {
+      "height_cm": 25,
+      "steps": 4,
+      "successes_by_seed": [
+        32,
+        30
+      ],
+      "successes": 62,
+      "episodes": 64,
+      "previous_2200_successes": 0,
+      "failures": 2,
+      "timeouts": 0,
+      "missing_terminal": 0,
+      "success_terminal_height_above_platform_cm": 31.600823902314705
+    },
+    {
+      "height_cm": 30,
+      "steps": 4,
+      "successes_by_seed": [
+        31,
+        31
+      ],
+      "successes": 62,
+      "episodes": 64,
+      "previous_2200_successes": 0,
+      "failures": 2,
+      "timeouts": 0,
+      "missing_terminal": 0,
+      "success_terminal_height_above_platform_cm": 31.851471585612146
+    }
+  ],
+  "flat_gait": {
+    "wbc": {
+      "roll_rms_deg": 2.05976712795264,
+      "pitch_rms_deg": 1.7448517580373875,
+      "height_cm": 29.719936847686768,
+      "foot_slip_mps": 0.017629025503993034,
+      "action_delta_rms": 0.28845104575157166,
+      "completed_episodes": 16,
+      "failures": 0,
+      "timeouts": 4
+    },
+    "climb2200": {
+      "roll_rms_deg": 8.582210385522831,
+      "pitch_rms_deg": 12.251452894450795,
+      "height_cm": 26.56581699848175,
+      "foot_slip_mps": 0.08937879651784897,
+      "action_delta_rms": 0.4347093105316162,
+      "completed_episodes": 16,
+      "failures": 0,
+      "timeouts": 0
+    },
+    "climb2900": {
+      "roll_rms_deg": 7.02169017198016,
+      "pitch_rms_deg": 6.0581344683121285,
+      "height_cm": 22.278118133544922,
+      "foot_slip_mps": 0.10693059116601944,
+      "action_delta_rms": 0.49576303362846375,
+      "completed_episodes": 16,
+      "failures": 0,
+      "timeouts": 0
+    },
+    "climb9999": {
+      "roll_rms_deg": 4.807120861914001,
+      "pitch_rms_deg": 9.778773296970794,
+      "height_cm": 27.95478105545044,
+      "foot_slip_mps": 0.15539193153381348,
+      "action_delta_rms": 0.5276080965995789,
+      "completed_episodes": 16,
+      "failures": 0,
+      "timeouts": 0
+    }
+  },
+  "gait_initial_fingerprints_match": true
+}

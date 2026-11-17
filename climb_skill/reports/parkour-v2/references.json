@@ -1,0 +1,23 @@
+[
+  {
+    "repository": "ZiwenZhuang/parkour",
+    "revision": "5e1f4136f7fec9dac2741add63ca58d32090666f",
+    "url": "https://github.com/ZiwenZhuang/parkour/blob/5e1f4136f7fec9dac2741add63ca58d32090666f/legged_gym/legged_gym/envs/go2/go2_config.py",
+    "file": "ZiwenZhuang_go2_config.py",
+    "sha256": "41dd3014de902bb20d531d51d4fbf06345fc6ef0ec92fd40e7c9479ed0a0e628"
+  },
+  {
+    "repository": "ZiwenZhuang/parkour",
+    "revision": "5e1f4136f7fec9dac2741add63ca58d32090666f",
+    "url": "https://github.com/ZiwenZhuang/parkour/blob/5e1f4136f7fec9dac2741add63ca58d32090666f/legged_gym/legged_gym/envs/go2/go2_field_config.py",
+    "file": "ZiwenZhuang_go2_field_config.py",
+    "sha256": "a49a19083a85ffa4fe4805a7490c39edee9f3ef364ef2e2207cfa0ecec6cdfaa"
+  },
+  {
+    "repository": "chengxuxin/extreme-parkour",
+    "revision": "d2ffe27ba59a3229fad22a9fc94c38010bb1f519",
+    "url": "https://github.com/chengxuxin/extreme-parkour/blob/d2ffe27ba59a3229fad22a9fc94c38010bb1f519/legged_gym/legged_gym/envs/base/legged_robot.py",
+    "file": "chengxuxin_legged_robot.py",
+    "sha256": "2fb70f0cc9a538a1f4f35872f36a2ce190261217b57466cc40a6205b63be6b8e"
+  }
+]

@@ -1,0 +1,775 @@
+{
+  "timestamp": "2026-11-14T17:34:37.916645+08:00",
+  "scope": "stopped frozen_wbc_stability_v4_4096_20k run only",
+  "stopped_pid": 3550241,
+  "kept_checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_18900.pt",
+  "kept_iteration": 18900,
+  "kept_sha256": "91a67a45ed81d6d6cd50b6d0275e58bb1be978965c089306027e682f957bee55",
+  "kept_provenance": [
+    "params/",
+    "git/"
+  ],
+  "deleted": [
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_0.pt",
+      "bytes": 3439935
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_100.pt",
+      "bytes": 3440651
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_200.pt",
+      "bytes": 3440651
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_300.pt",
+      "bytes": 3440651
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_400.pt",
+      "bytes": 3440651
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_500.pt",
+      "bytes": 3440651
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_600.pt",
+      "bytes": 3440651
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_700.pt",
+      "bytes": 3440651
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_800.pt",
+      "bytes": 3440651
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_900.pt",
+      "bytes": 3440651
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1000.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1100.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1200.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1300.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1400.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1500.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1600.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1700.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1800.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1900.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_2000.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_2100.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_2200.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_2300.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_2400.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_2500.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_2600.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_2700.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_2800.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_2900.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_3000.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_3100.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_3200.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_3300.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_3400.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_3500.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_3600.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_3700.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_3800.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_3900.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_4000.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_4100.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_4200.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_4300.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_4400.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_4500.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_4600.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_4700.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_4800.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_4900.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_5000.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_5100.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_5200.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_5300.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_5400.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_5500.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_5600.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_5700.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_5800.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_5900.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_6000.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_6100.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_6200.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_6300.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_6400.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_6500.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_6600.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_6700.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_6800.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_6900.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_7000.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_7100.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_7200.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_7300.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_7400.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_7500.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_7600.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_7700.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_7800.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_7900.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_8000.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_8100.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_8200.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_8300.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_8400.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_8500.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_8600.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_8700.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_8800.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_8900.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_9000.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_9100.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_9200.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_9300.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_9400.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_9500.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_9600.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_9700.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_9800.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_9900.pt",
+      "bytes": 3440785
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_10000.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_10100.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_10200.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_10300.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_10400.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_10500.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_10600.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_10700.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_10800.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_10900.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_11000.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_11100.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_11200.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_11300.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_11400.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_11500.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_11600.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_11700.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_11800.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_11900.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_12000.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_12100.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_12200.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_12300.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_12400.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_12500.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_12600.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_12700.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_12800.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_12900.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_13000.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_13100.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_13200.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_13300.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_13400.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_13500.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_13600.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_13700.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_13800.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_13900.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_14000.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_14100.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_14200.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_14300.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_14400.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_14500.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_14600.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_14700.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_14800.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_14900.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15000.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15100.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15200.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15300.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15400.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15500.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15600.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15700.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15800.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15900.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_16000.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_16100.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_16200.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_16300.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_16400.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_16500.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_16600.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_16700.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_16800.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_16900.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_17000.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_17100.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_17200.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_17300.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_17400.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_17500.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_17600.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_17700.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_17800.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_17900.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_18000.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_18100.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_18200.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_18300.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_18400.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_18500.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_18600.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_18700.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_18800.pt",
+      "bytes": 3440983
+    },
+    {
+      "path": "outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/events.out.tfevents.1794583670.is-ddakeypjauni4d2z-devmachine-0.3550241.0",
+      "bytes": 41919125
+    }
+  ],
+  "freed_bytes": 692243056
+}

@@ -1,0 +1,10 @@
+{
+  "time": "2026-11-14T22:35:57.884883+08:00",
+  "stopped_training_pid": 3856383,
+  "parent": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v2",
+  "parent_manifest_sha256": "4f256ecdefe7cbb75755a7192a406bab04f2bb87cc7ebb5b16feab56628d06a6",
+  "last_checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v2/outputs/2026-11-14_17-35-28_531337_noamp_wbc_flat_v2_4096_20k/model_5000.pt",
+  "last_checkpoint_sha256": "1c95d8d640bae77df51c389e8d84c375377f61ab678c7ff661843ee6ac5d3969",
+  "new_candidate": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v3",
+  "long_training_restart_authorized": false
+}

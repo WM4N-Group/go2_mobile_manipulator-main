@@ -1,0 +1,95 @@
+{
+  "run": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_13-34-31_527255_v5_stairs",
+  "source_match": true,
+  "contract_match": true,
+  "checkpoints": [
+    {
+      "checkpoint": "model_0.pt",
+      "sha256": "84a3ffc02df0a60360fe76156b0131b50b4c22ff651ac3e33a1e06c992a1f363",
+      "iteration": 0,
+      "level": {
+        "min": 0,
+        "mean": 0.0,
+        "max": 0,
+        "histogram": {
+          "0": 1024
+        }
+      },
+      "stage_episodes": {
+        "min": 0,
+        "mean": 0.0,
+        "max": 0
+      },
+      "stage_successes": {
+        "min": 0,
+        "mean": 0.0,
+        "max": 0
+      },
+      "total_episodes": {
+        "min": 0,
+        "mean": 0.0,
+        "max": 0
+      }
+    },
+    {
+      "checkpoint": "model_1000.pt",
+      "sha256": "83b412890c4950c0d355f474cc37cc0bcb04facba744dcf4be3336736edd4b3f",
+      "iteration": 1000,
+      "level": {
+        "min": 0,
+        "mean": 0.0,
+        "max": 0,
+        "histogram": {
+          "0": 1024
+        }
+      },
+      "stage_episodes": {
+        "min": 0,
+        "mean": 10.47265625,
+        "max": 19
+      },
+      "stage_successes": {
+        "min": 0,
+        "mean": 2.0791015625,
+        "max": 8
+      },
+      "total_episodes": {
+        "min": 10,
+        "mean": 12.7939453125,
+        "max": 19
+      }
+    },
+    {
+      "checkpoint": "model_2200.pt",
+      "sha256": "a32d1e48622388b92e6e389205ee886ef02f4fb2b2188536864d39836b2a3889",
+      "iteration": 2200,
+      "level": {
+        "min": 0,
+        "mean": 0.837890625,
+        "max": 2,
+        "histogram": {
+          "0": 205,
+          "1": 780,
+          "2": 39
+        }
+      },
+      "stage_episodes": {
+        "min": 0,
+        "mean": 16.412109375,
+        "max": 31
+      },
+      "stage_successes": {
+        "min": 0,
+        "mean": 14.62890625,
+        "max": 29
+      },
+      "total_episodes": {
+        "min": 55,
+        "mean": 89.5625,
+        "max": 108
+      }
+    }
+  ],
+  "source_files_checked": 96,
+  "selected_reference": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/wbc_versions/v5/reference"
+}

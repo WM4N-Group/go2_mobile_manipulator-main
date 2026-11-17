@@ -1,0 +1,40 @@
+{
+  "scope": "lxy independent Climb Parkour V2; zyh Climb unchanged",
+  "cwd": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill",
+  "engineering_checks_passed": true,
+  "capability_validated": false,
+  "unit_tests": {
+    "passed": 14,
+    "log": "unit-tests.log"
+  },
+  "physics": "physics-smoke-final.json",
+  "training": "training-check.json",
+  "evaluation": {
+    "report": "evaluation-interface-smoke.json",
+    "episodes": 4,
+    "successes": 0,
+    "missing_terminal": 0,
+    "note": "Short engineering smoke policy, not a trained 30cm capability result"
+  },
+  "checksums": {
+    "SHA256.json": {
+      "files": 22,
+      "manifest_sha256": "344a264c5860a51c432af4aba73dc2c965df5e844f287774a91c7020f02fb5e3"
+    },
+    "WBC_REFERENCE_SHA256.json": {
+      "files": 67,
+      "manifest_sha256": "565869173eca80a30b5c68df3319c2c4f536de002d2d08f5449d58ab31e3e100"
+    }
+  },
+  "reference_source_checksums_passed": true,
+  "environment": "environment.json",
+  "original_wbc_process": "3013317    01:39:56 python -u scripts/rsl_rl/train.py --task Go2-Piper-Standard-Rough-v0 --num_envs 2048 --max_iterations 15000 --seed 42 --device cuda:0 --headless",
+  "documentation_links_valid": true,
+  "commands": [
+    "source env.sh && python -B -m unittest discover -s tests -v",
+    "source env.sh && python check_env.py --headless --device cuda:0 --report reports/parkour-v2/physics-smoke-final.json",
+    "source env.sh && python train.py --init-from /mnt/miaojigui/lxy/go2_mobile_manipulator-main/third_party/locomotion_policy/logs/rsl_rl/go2_piper_standard_rough/2026-11-12_16-05-14/model_900.pt --num-envs 8 --iterations 2 --run-name parkour_transfer_smoke --output reports/parkour-v2/smoke-runs --headless --device cuda:0",
+    "source env.sh && python train.py --resume reports/parkour-v2/smoke-runs/2026-11-12_17-39-46_514500_parkour_transfer_smoke/model_1.pt --num-envs 8 --iterations 2 --run-name parkour_resume_smoke --output reports/parkour-v2/smoke-runs --headless --device cuda:0",
+    "source env.sh && python evaluate.py --checkpoint reports/parkour-v2/smoke-runs/2026-11-12_17-40-50_151120_parkour_resume_smoke/model_2.pt --stage 4 --episodes 4 --seed 10001 --report reports/parkour-v2/evaluation-interface-smoke.json --headless --device cuda:0"
+  ]
+}

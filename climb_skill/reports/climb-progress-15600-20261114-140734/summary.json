@@ -1,0 +1,242 @@
+{
+  "created_at": "2026-11-14T14:18:20.185853+08:00",
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15600.pt",
+  "checkpoint_sha256": "4dba82423b9e45304e45e8f7d58d0189e57edff039629001ed71278ba6ea6ec3",
+  "evaluation_protocol": "go2-piper-climb-eval-recovery-v1",
+  "live_training": {
+    "pid": 3550241,
+    "running_at_check": true,
+    "iteration": 15837,
+    "target_iterations": 20000,
+    "environments": 4096,
+    "checked_at": "2026-11-14T14:18:20.185554+08:00"
+  },
+  "groups": [
+    {
+      "group": "flat",
+      "stage": null,
+      "episodes": 16,
+      "successes": 15,
+      "landed": 16,
+      "strict_completions": 15,
+      "hard_failures": 0,
+      "recovery_deadline_failures": 0,
+      "timeouts": 1,
+      "missing_terminal": 0,
+      "episodes_with_push": 1
+    },
+    {
+      "group": "10cm",
+      "stage": 0,
+      "episodes": 32,
+      "successes": 31,
+      "landed": 31,
+      "strict_completions": 31,
+      "hard_failures": 1,
+      "recovery_deadline_failures": 0,
+      "timeouts": 0,
+      "missing_terminal": 0,
+      "episodes_with_push": 29
+    },
+    {
+      "group": "15cm",
+      "stage": 1,
+      "episodes": 32,
+      "successes": 27,
+      "landed": 28,
+      "strict_completions": 28,
+      "hard_failures": 4,
+      "recovery_deadline_failures": 1,
+      "timeouts": 0,
+      "missing_terminal": 0,
+      "episodes_with_push": 26
+    },
+    {
+      "group": "20cm",
+      "stage": 2,
+      "episodes": 32,
+      "successes": 1,
+      "landed": 1,
+      "strict_completions": 1,
+      "hard_failures": 31,
+      "recovery_deadline_failures": 0,
+      "timeouts": 0,
+      "missing_terminal": 0,
+      "episodes_with_push": 0
+    },
+    {
+      "group": "25cm",
+      "stage": 3,
+      "episodes": 32,
+      "successes": 0,
+      "landed": 0,
+      "strict_completions": 0,
+      "hard_failures": 32,
+      "recovery_deadline_failures": 0,
+      "timeouts": 0,
+      "missing_terminal": 0,
+      "episodes_with_push": 0
+    },
+    {
+      "group": "30cm",
+      "stage": 4,
+      "episodes": 32,
+      "successes": 0,
+      "landed": 0,
+      "strict_completions": 0,
+      "hard_failures": 32,
+      "recovery_deadline_failures": 0,
+      "timeouts": 0,
+      "missing_terminal": 0,
+      "episodes_with_push": 0
+    }
+  ],
+  "pre_monitor_completion_comparison": [
+    {
+      "group": "flat",
+      "strict_completions_1300": 16,
+      "strict_completions_15600": 15,
+      "episodes": 16
+    },
+    {
+      "group": "10cm",
+      "strict_completions_1300": 32,
+      "strict_completions_15600": 31,
+      "episodes": 32
+    },
+    {
+      "group": "15cm",
+      "strict_completions_1300": 9,
+      "strict_completions_15600": 28,
+      "episodes": 32
+    },
+    {
+      "group": "20cm",
+      "strict_completions_1300": 0,
+      "strict_completions_15600": 1,
+      "episodes": 32
+    },
+    {
+      "group": "25cm",
+      "strict_completions_1300": 0,
+      "strict_completions_15600": 0,
+      "episodes": 32
+    },
+    {
+      "group": "30cm",
+      "strict_completions_1300": 0,
+      "strict_completions_15600": 0,
+      "episodes": 32
+    }
+  ],
+  "post_completion_push_results": [
+    {
+      "group": "flat",
+      "episodes_pushed_after_completion": 1,
+      "successes": 1
+    },
+    {
+      "group": "10cm",
+      "episodes_pushed_after_completion": 29,
+      "successes": 29
+    },
+    {
+      "group": "15cm",
+      "episodes_pushed_after_completion": 26,
+      "successes": 25
+    },
+    {
+      "group": "20cm",
+      "episodes_pushed_after_completion": 0,
+      "successes": 0
+    },
+    {
+      "group": "25cm",
+      "episodes_pushed_after_completion": 0,
+      "successes": 0
+    },
+    {
+      "group": "30cm",
+      "episodes_pushed_after_completion": 0,
+      "successes": 0
+    }
+  ],
+  "flat_approach_metrics": {
+    "roll_deg": {
+      "mean": -2.0058577060699463,
+      "rms": 2.5516324043273926,
+      "abs_max": 5.5916571617126465
+    },
+    "pitch_deg": {
+      "mean": -0.9668907523155212,
+      "rms": 1.593671441078186,
+      "abs_max": 3.7173802852630615
+    },
+    "height_clearance_m": {
+      "mean": 0.29033446311950684,
+      "rms": 0.29035139083862305,
+      "abs_max": 0.2993078827857971
+    },
+    "contact_foot_slip_mps": {
+      "mean": 0.02306961640715599,
+      "rms": 0.03430446982383728,
+      "abs_max": 0.419561505317688
+    },
+    "linear_speed_mps": {
+      "mean": 0.2450489103794098,
+      "rms": 0.24746766686439514,
+      "abs_max": 0.32717984914779663
+    },
+    "angular_speed_radps": {
+      "mean": 0.19308066368103027,
+      "rms": 0.21919946372509003,
+      "abs_max": 0.748917281627655
+    },
+    "leg_posture_rms_rad": {
+      "mean": 0.11126711219549179,
+      "rms": 0.11419662088155746,
+      "abs_max": 0.171616792678833
+    },
+    "action_delta_rms": {
+      "mean": 0.23876328766345978,
+      "rms": 0.2915916442871094,
+      "abs_max": 0.8756861090660095
+    },
+    "residual_gate": {
+      "mean": 0.0,
+      "rms": 0.0,
+      "abs_max": 0.0
+    }
+  },
+  "checkpoint_integrity": {
+    "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_15600.pt",
+    "iteration": 15600,
+    "checkpoint_sha256": "4dba82423b9e45304e45e8f7d58d0189e57edff039629001ed71278ba6ea6ec3",
+    "frozen_actor_exactly_equal_to_original": true,
+    "actor_tensors_checked": 8,
+    "level_histogram_all": [
+      3755,
+      333,
+      8,
+      0,
+      0
+    ],
+    "level_histogram_all_at_1300": [
+      4096,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total_episode_count": 869046,
+    "current_window_episodes": 52297,
+    "current_window_successes": 22538,
+    "note": "Histogram includes online flat replay environments; level count is training curriculum state, not independent evaluation success."
+  },
+  "limitations": [
+    "Isaac development check, one seed, first complete episode per environment; not formal acceptance.",
+    "Prior 1300 full success used a different strict post-completion monitor; compare initial 3-second completions only.",
+    "Hold metrics are conditioned on stable phase; they do not describe the entire climb or recovery.",
+    "Hard failures are original physical/boundary terminations; this probe does not distinguish exact causes."
+  ]
+}

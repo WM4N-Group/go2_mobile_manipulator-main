@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+outputs/
+reports/*.log
+reports/*_video/
+reports/smoke-runs/

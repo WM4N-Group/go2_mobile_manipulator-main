@@ -1,0 +1,267 @@
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /mnt/miaojigui/lxy/go2_mobile_manipulator-main/runtime/train-env/lib/python3.11/site-packages/isaaclab/apps/isaaclab.python.headless.kit
+Loading user config located at: '/mnt/miaojigui/micromamba/envs/isaaclab/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /mnt/miaojigui/micromamba/envs/isaaclab/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261113_151721.log
+2026-11-13T07:17:26Z [4,515ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-11-13T07:17:27Z [5,553ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-11-13T07:17:30Z [8,337ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-11-13T07:17:30Z [8,494ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.82.07     | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4090          | Yes: 0 |     | 24810   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | 8a965a92.. |
+|     |                                  |        |     |            | ce        |            |
+|=============================================================================================|
+| OS: 22.04.4 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.4, Kernel: 5.15.0-94-generic
+| Processor: Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz
+| Bare Metal Cores: 72 | Bare Metal Logical Cores: 144
+| Available Cores:  16 | Core Usage Quota: 16
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 58368 | Free Memory: 14695
+| Total Page/Swap (MB): 0 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+2026-11-13T07:17:54Z [32,642ms] [Warning] [gpu.foundation.plugin] Different types of CPU governors are being used accross cores.
+2026-11-13T07:17:54Z [32,708ms] [Warning] [omni.kvdb.plugin] Disabling key-value database because another kit process is locking it
+
+[36m======================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: /tmp/isaaclab/logs/isaaclab_2026-11-13_15-18-12.log[0m
+[36m======================================================================================[0m
+
+[33m15:18:12 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 10001
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO] Generating terrains based on curriculum took : 0.061827 seconds
+[INFO]: Time taken for scene creation : 0.923697 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 4.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 1.127057 seconds
+[INFO] Event Manager:  <EventManager> contains 3 active terms.
++---------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++---------+-----------------------------+
+|  Index  | Name                        |
++---------+-----------------------------+
+|    0    | physics_material            |
+|    1    | base_com                    |
+|    2    | add_base_mass               |
+|    3    | scale_all_link_masses       |
++---------+-----------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | randomize_joint_parameters   |
+|   2    | actuator_gains               |
++--------+------------------------------+
++----------------------------------------------+
+|    Active Event Terms in Mode: 'interval'    |
++-------+------------+-------------------------+
+| Index | Name       | Interval time range (s) |
++-------+------------+-------------------------+
+|   0   | push_robot |       [10.0, 15.0]      |
++-------+------------+-------------------------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+DIAGNOSTIC_STEP 0 completed 0
+DIAGNOSTIC_STEP 250 completed 10
+{
+  "flat_fixed_command_8s": {
+    "episodes": 32,
+    "successes": 0,
+    "failures": 30,
+    "timeouts": 0,
+    "missing_terminal": 0,
+    "diagnostic_window_complete": 2,
+    "samples": 7344,
+    "metrics": {
+      "roll": {
+        "mean": 0.11287441104650497,
+        "rms": 0.11640927195549011,
+        "abs_p95": 0.1578466147184372,
+        "abs_max": 0.23575671017169952
+      },
+      "pitch_world": {
+        "mean": -0.10470978915691376,
+        "rms": 0.10980846732854843,
+        "abs_p95": 0.16051051020622253,
+        "abs_max": 0.20798571407794952
+      },
+      "pitch_terrain_relative": {
+        "mean": -0.10470978170633316,
+        "rms": 0.10980845987796783,
+        "abs_p95": 0.16051051020622253,
+        "abs_max": 0.2079857885837555
+      },
+      "root_clearance": {
+        "mean": 0.23891092836856842,
+        "rms": 0.23917509615421295,
+        "abs_p95": 0.2569213807582855,
+        "abs_max": 0.2795858085155487
+      },
+      "vx": {
+        "mean": 0.5523744225502014,
+        "rms": 0.5588216185569763,
+        "abs_p95": 0.6761423349380493,
+        "abs_max": 0.7756106853485107
+      },
+      "vy": {
+        "mean": -0.027223991230130196,
+        "rms": 0.09171956032514572,
+        "abs_p95": 0.1852497160434723,
+        "abs_max": 0.3278312385082245
+      },
+      "vz": {
+        "mean": -0.05410570278763771,
+        "rms": 0.1159374937415123,
+        "abs_p95": 0.219063863158226,
+        "abs_max": 0.3775734305381775
+      },
+      "wx": {
+        "mean": -0.06227756291627884,
+        "rms": 0.3710249960422516,
+        "abs_p95": 0.7241219878196716,
+        "abs_max": 1.8396872282028198
+      },
+      "wy": {
+        "mean": -0.06769507378339767,
+        "rms": 0.3418136239051819,
+        "abs_p95": 0.6523894667625427,
+        "abs_max": 1.3223152160644531
+      },
+      "wz": {
+        "mean": -0.6241894960403442,
+        "rms": 0.7128891348838806,
+        "abs_p95": 1.0924092531204224,
+        "abs_max": 1.6469051837921143
+      },
+      "action_delta_rms": {
+        "mean": 0.4683291018009186,
+        "rms": 0.5238715410232544,
+        "abs_p95": 0.9251536726951599,
+        "abs_max": 1.8895416259765625
+      },
+      "action_second_delta_rms": {
+        "mean": 0.5969496369361877,
+        "rms": 0.6801486015319824,
+        "abs_p95": 1.2150615453720093,
+        "abs_max": 2.535092353820801
+      },
+      "torque_rms": {
+        "mean": 9.356902122497559,
+        "rms": 9.72159194946289,
+        "abs_p95": 14.927349090576172,
+        "abs_max": 19.079145431518555
+      },
+      "joint_velocity_rms": {
+        "mean": 2.0966246128082275,
+        "rms": 2.1990668773651123,
+        "abs_p95": 3.195493221282959,
+        "abs_max": 4.56840705871582
+      },
+      "arm_error": {
+        "mean": 0.005811611190438271,
+        "rms": 0.006266820710152388,
+        "abs_p95": 0.010311461053788662,
+        "abs_max": 0.026292996481060982
+      },
+      "height_error": {
+        "mean": 0.06108907610177994,
+        "rms": 0.06211413815617561,
+        "abs_p95": 0.08072702586650848,
+        "abs_max": 0.09681597352027893
+      },
+      "foot_lateral_asymmetry": {
+        "mean": 0.22720251977443695,
+        "rms": 0.24686062335968018,
+        "abs_p95": 0.35410550236701965,
+        "abs_max": 0.41664552688598633
+      },
+      "foot_slip_speed": {
+        "mean": 0.17989882826805115,
+        "rms": 0.25391238927841187,
+        "abs_p95": 0.5422532558441162,
+        "abs_max": 1.2740530967712402
+      },
+      "body_contact": {
+        "mean": 0.0,
+        "rms": 0.0,
+        "abs_p95": 0.0,
+        "abs_max": 0.0
+      },
+      "arm_contact": {
+        "mean": 0.0,
+        "rms": 0.0,
+        "abs_p95": 0.0,
+        "abs_max": 0.0
+      }
+    },
+    "mean_weighted_reward_rates": {
+      "goal_velocity": -1.5350325107574463,
+      "heading": 0.08077726513147354,
+      "lazy_stop": -0.6706154346466064,
+      "vertical_velocity": -0.026883002370595932,
+      "roll": -0.027102235704660416,
+      "pitch": -0.060289494693279266,
+      "height": 0.3431618809700012,
+      "angular_velocity": -0.06362403184175491,
+      "torque": -0.002835280494764447,
+      "acceleration": -0.02319282665848732,
+      "energy": -0.010873617604374886,
+      "action_rate": -0.03293296694755554,
+      "action_smoothness": -0.00555122597143054,
+      "collision": 0.0,
+      "stumble": 0.0,
+      "support_edge": 0.0,
+      "slip": -0.0402483195066452,
+      "joint_limits": -0.005981242284178734,
+      "torque_limits": 0.0,
+      "posture": -0.19942699372768402,
+      "zero_arm": -2.5343946617795154e-05
+    },
+    "action_comparison_rms": {
+      "base_drift_from_wbc": 1.3625446557998657,
+      "terrain_correction": 0.40703263878822327,
+      "total_deviation_from_wbc": 1.4615334272384644
+    }
+  }
+}

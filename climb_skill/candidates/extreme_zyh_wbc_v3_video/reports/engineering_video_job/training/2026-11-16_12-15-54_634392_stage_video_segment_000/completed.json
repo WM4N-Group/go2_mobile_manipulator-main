@@ -1,0 +1,9 @@
+{
+  "engineering_smoke": true,
+  "iterations_requested": 1,
+  "num_envs": 8,
+  "actor_base_trainable": true,
+  "task_schema": "go2-piper-climb-extreme-zyh-wbc-noamp-v3",
+  "capability_validated": false,
+  "output": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v3_video/reports/engineering_video_job/training/2026-11-16_12-15-54_634392_stage_video_segment_000"
+}

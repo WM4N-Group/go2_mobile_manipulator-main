@@ -1,0 +1,62 @@
+{
+  "checkpoint_sha256": "4dba82423b9e45304e45e8f7d58d0189e57edff039629001ed71278ba6ea6ec3",
+  "input_report": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/climb-progress-15600-20261114-140734/latest-all-stages.json",
+  "input_sha256": "a7d570c97fe478c430f8da1be892e06a06c5bd08d3f9c8acbf92c1b27296f002",
+  "groups": [
+    {
+      "height_cm": 20,
+      "failures": 31,
+      "all_ascend": true,
+      "landed": 0,
+      "angle_threshold_exceeded_at_terminal": 6,
+      "outside_boundary_at_terminal": 0,
+      "terminal_seconds_range": [
+        4.86,
+        8.08
+      ],
+      "root_local_x_range": [
+        1.8115670680999756,
+        2.3315560817718506
+      ],
+      "median_terminal_abs_roll_deg": 7.28083610534668,
+      "median_terminal_abs_pitch_deg": 30.7631778717041
+    },
+    {
+      "height_cm": 25,
+      "failures": 32,
+      "all_ascend": true,
+      "landed": 0,
+      "angle_threshold_exceeded_at_terminal": 3,
+      "outside_boundary_at_terminal": 0,
+      "terminal_seconds_range": [
+        4.32,
+        6.24
+      ],
+      "root_local_x_range": [
+        1.656407356262207,
+        2.1254701614379883
+      ],
+      "median_terminal_abs_roll_deg": 12.7774076461792,
+      "median_terminal_abs_pitch_deg": 7.4102818965911865
+    },
+    {
+      "height_cm": 30,
+      "failures": 32,
+      "all_ascend": true,
+      "landed": 0,
+      "angle_threshold_exceeded_at_terminal": 0,
+      "outside_boundary_at_terminal": 0,
+      "terminal_seconds_range": [
+        4.48,
+        5.16
+      ],
+      "root_local_x_range": [
+        1.6544475555419922,
+        1.7751083374023438
+      ],
+      "median_terminal_abs_roll_deg": 14.748964309692383,
+      "median_terminal_abs_pitch_deg": 6.516357421875
+    }
+  ],
+  "interpretation": "Terminal angle flags can overlap other conditions. Missing contact forces, ground clearance, arm tracking timer and motion fault prevent exact cause attribution. No new simulation or training modification."
+}

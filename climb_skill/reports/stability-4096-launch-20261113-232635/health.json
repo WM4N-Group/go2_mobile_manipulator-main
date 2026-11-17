@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-13T23:29:10.438607+08:00",
+  "status": "running",
+  "pid": 3550241,
+  "latest_iteration": 33,
+  "num_envs": 4096,
+  "total_iterations": 20000,
+  "metrics": {
+    "Mean value loss": 0.9094,
+    "Mean surrogate loss": -0.002,
+    "Mean wbc_teacher loss": 0.0001,
+    "Mean action noise std": 0.47,
+    "Climb/mean_level": 0.0,
+    "Climb/recent_success": 0.0
+  },
+  "gpu": "0, NVIDIA GeForce RTX 4090, 6015 MiB, 35 %",
+  "run": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k",
+  "capability_validated": false
+}

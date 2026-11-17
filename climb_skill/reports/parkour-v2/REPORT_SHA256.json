@@ -1,0 +1,20 @@
+{
+  "VERIFICATION_CN.md": "8044c87a2e2370981dd86459daca37eeff3e41965525aa94b5263c0bea805774",
+  "ZiwenZhuang_go2_config.py": "41dd3014de902bb20d531d51d4fbf06345fc6ef0ec92fd40e7c9479ed0a0e628",
+  "ZiwenZhuang_go2_field_config.py": "a49a19083a85ffa4fe4805a7490c39edee9f3ef364ef2e2207cfa0ecec6cdfaa",
+  "before-source-v1.tar.gz": "4c0dbdea2acb0d67a92e37951ab09f2b41d5531583fcb9261fb6fa1ab1bc2923",
+  "chengxuxin_legged_robot.py": "2fb70f0cc9a538a1f4f35872f36a2ce190261217b57466cc40a6205b63be6b8e",
+  "environment.json": "2d40dd9303c4624f2f53122b61140a40451b1807af20ab2dd244c944b66797ac",
+  "evaluation-interface-smoke.json": "10c4d33b0a2b9d0c42be899347be0a09c77d5f1ba8e955fea151d9c8161dc95d",
+  "evaluation-interface-smoke.log": "cbee65300f66b8e356b558aa2fa17b1576d333f1c8ff7ceae6b9dea6ef7ba949",
+  "physics-smoke-final.json": "45b37a2f55971401417420635c9defd4ba68164b867e4fd08dbec5640e999c3e",
+  "physics-smoke-final.log": "65b3442d92dbcae52200d683c8bb4842432c41a08b1042f54528939a7d5fdb2c",
+  "physics-smoke.log": "cf7706ff74acf5780a6c66e444aa0863f5f1ce8571988ce6de77137fc09fcf60",
+  "references.json": "f624b7275beeb210088a7dc8ba0da49b88e32a18efad3ca633e5dbce5b84f244",
+  "resume-smoke.log": "7b3f3dc95986f02f999d0b0925b6c89ecadc523c4111625d0b8880b63b553339",
+  "source-checkpoint-before.json": "c1131127164d82b46e734cd1a05f77e4b0d96575bcd5c7a36d58b86fd3a2b32e",
+  "training-check.json": "7c6d4e9b0aa84bae6b19ed58ca8eec9372461ecd133e2c78aa718913c84a5fa0",
+  "transfer-smoke.log": "f77e27ac17b0a1f4e062b10f8334e6accd5f1012b37008a75d9c0686c239fef6",
+  "unit-tests.log": "5b9988a6beeb62e8eeee907a23527d520426fc5e3eca2255929472d8f32e37e8",
+  "verification.json": "76b27afb2a271998cea77f42f5e45ab7e4df911972216b6424bbaf2ebe6a0575"
+}

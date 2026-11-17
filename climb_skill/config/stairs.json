@@ -1,0 +1,31 @@
+{
+  "heights": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "steps": 4,
+  "steps_by_stage": [
+    1,
+    2,
+    3,
+    4,
+    4
+  ],
+  "tread_depth": 0.3,
+  "width": 4.0,
+  "length": 10.0,
+  "approach": 2.0,
+  "spawn_x": 2.0,
+  "landing_margin": 0.65,
+  "hold_seconds": 3.0,
+  "max_speed": 0.25,
+  "heading_range": 0.1,
+  "lateral_range": 0.15,
+  "promote_episodes": 32,
+  "promote_rate": 0.8,
+  "demote_rate": 0.3,
+  "curriculum": true
+}

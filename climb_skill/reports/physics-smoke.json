@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "envs": 4,
+  "steps": 100,
+  "actor": 300,
+  "critic": 333,
+  "arm_target": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "leg_motor": "PaceDCMotor",
+  "stage_heights": [
+    0.05,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "zero_action_terminal_events": 0,
+  "local_reset_isolated": true,
+  "note": "Engineering physics/ABI check only, not learned stair ability"
+}

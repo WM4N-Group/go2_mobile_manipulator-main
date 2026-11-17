@@ -1,0 +1,46 @@
+{
+  "verified_at": "2026-11-14T20:11:01.677971+08:00",
+  "videos": {
+    "video-10cm_video/rl-video-step-0.mp4": {
+      "sha256": "00a1ad589fac6e1b2e268a7ecd3ab4be4fbc1291b33b467e0607f84e61b8b697",
+      "bytes": 521971,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 960,
+            "height": 540,
+            "r_frame_rate": "50/1"
+          }
+        ],
+        "format": {
+          "duration": "17.880000"
+        }
+      }
+    },
+    "video-20cm_video/rl-video-step-0.mp4": {
+      "sha256": "44b5811125373a3fe245338be5b9d45ae703ec6320e2ef7090d4e28bbc984dcb",
+      "bytes": 898139,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 960,
+            "height": 540,
+            "r_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "44.960000"
+        }
+      }
+    }
+  },
+  "source_manifest_unchanged": true,
+  "training_pid": 3856383,
+  "training_running": true,
+  "training_observed_iteration": 2671,
+  "results_report": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v2/reports/progress-20261114-195147/RESULTS_CN.md"
+}

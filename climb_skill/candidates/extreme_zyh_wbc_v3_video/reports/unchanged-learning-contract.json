@@ -1,0 +1,17 @@
+{
+  "byte_identical_files": [
+    "climb/env.py",
+    "climb/policy.py",
+    "climb/ppo.py",
+    "config/method.json",
+    "config/stairs.json",
+    "config/stability.json",
+    "climb/config.py"
+  ],
+  "changed_files": [
+    "README.md",
+    "SOURCE.json",
+    "evaluate.py",
+    "train.py"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "envs": 4,
+  "steps": 100,
+  "actor": 531,
+  "critic": 564,
+  "actor_with_context": 536,
+  "critic_with_context": 569,
+  "post_success_loss_rejected": true,
+  "wbc_schema": "go2-standard-piper-legacy7999-timing-com-height-v5",
+  "arm_observation_reference": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "arm_target": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "leg_motor": "PaceDCMotor",
+  "stage_heights": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "terrain_scan_geometry": [
+    {
+      "height": 0.1,
+      "count": 1,
+      "max_error": 5.736947059631348e-07
+    },
+    {
+      "height": 0.15,
+      "count": 2,
+      "max_error": 8.046627044677734e-07
+    },
+    {
+      "height": 0.2,
+      "count": 3,
+      "max_error": 5.960464477539062e-07
+    },
+    {
+      "height": 0.25,
+      "count": 4,
+      "max_error": 4.76837158203125e-07
+    },
+    {
+      "height": 0.3,
+      "count": 4,
+      "max_error": 4.76837158203125e-07
+    }
+  ],
+  "zero_action_terminal_events": 0,
+  "local_reset_isolated": true,
+  "reward_command_phase_checks": 100,
+  "initial_route_age_zero": true,
+  "note": "Engineering physics/ABI check only, not learned stair ability"
+}

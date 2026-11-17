@@ -1,0 +1,36 @@
+{
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_0.pt",
+  "checkpoint_sha256": "1e3123833b8a10dc41cd0de1e54314f2ebe27934d33dec3668b4f645a4e93fc9",
+  "original_actor_tensors_checked": [
+    "actor.0.weight",
+    "actor.0.bias",
+    "actor.2.weight",
+    "actor.2.bias",
+    "actor.4.weight",
+    "actor.4.bias",
+    "actor.6.weight",
+    "actor.6.bias"
+  ],
+  "original_actor_tensors_exactly_equal": true,
+  "transfer_check": {
+    "strict_base_load": true,
+    "full_network_strict_load": false,
+    "base_tensors_copied": 17,
+    "terrain_tensors_initialized": 20,
+    "initial_terrain_correction": 0.0,
+    "base_trainable": false,
+    "actor_base_trainable": false,
+    "critic_base_trainable": true,
+    "teacher": "frozen_original_actor_base",
+    "actor_residual_limit": 2.0,
+    "flat_residual_limit": 0.1,
+    "max_initial_action_difference": 0.0,
+    "max_initial_value_difference": 0.0,
+    "optimizer_reset": true,
+    "iteration_reset": true,
+    "source_iteration": 14999,
+    "policy_tensors": 17
+  },
+  "num_envs_verified_from_saved_config": 4096,
+  "iterations_verified_from_saved_config": 20000
+}

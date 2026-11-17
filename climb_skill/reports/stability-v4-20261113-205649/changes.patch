@@ -1,0 +1,1101 @@
+--- a/README.md
++++ b/README.md
+@@ -1,15 +1,18 @@
+-# Go2＋PiPER Climb：Parkour 风格上楼梯，多版本 WBC 迁移
++# Go2＋PiPER Climb：冻结 WBC、有界地形修正与登顶恢复 V4
+ 
+-在独立 Climb 中从指定 WBC 迁移并专项训练，直接输出12维腿动作；机械臂六轴位置目标恒为零，保留真实惯量、伺服与碰撞。目标是每级10～30cm的上楼梯，尚未验证训练成功率。
++在独立 Climb 中从指定 WBC 迁移并专项训练，直接输出12维腿动作；机械臂六轴位置目标恒为零，保留真实惯量、伺服与碰撞。目标是每级10～30cm的上楼梯并恢复稳定站立。旧V3的9999轮已有楼梯通过能力、平地姿态和滑脚退化；本V4为修复候选，尚无训练后能力结论。
+ 
+ ## 观测与网络
+ 
+ - Actor：原300维本体观测（60维×5帧）＋当前231点地形扫描＝531维。
+ - Critic：原333维（保留33维特权状态）＋同一地形扫描＝564维。
++- 另以 `climb_context` 提供4维阶段one-hot（接近/攀爬/恢复/保持）和1维连续修正门控；实际Actor总输入536、Critic569维，原WBC的300/333维及排列保持。`wbc_teacher_weight`仅用于训练损失，不输入Actor/Critic。阶段来自路线、足落台和支撑判定；部署需提供匹配的定位/地形/接触状态，不是已经实现的无感知实机接口。
+ - 扫描在机身偏航坐标系覆盖前后 `x=[-0.5,1.5] m`、左右 `y=[-0.5,0.5] m`，间距0.1m，21×11点；xy顺序，即每一行x先变化。输入为 `clip(root_z - 原机身高度参考 - hit_z, -1, 1)`，无效射线填+1。
+ - 保留原局部高度扫描供原特权状态、地形俯仰与终止检查使用；前向扫描为单独传感器。Actor地形扫描只用当前帧，没有假设它是原WBC观测。
+-- Actor/Critic各保留原128/128/128本体MLP，新增 `231→128→64→32` 地形编码，再结合本体输入，经128隐藏层生成动作/价值修正。修正输出层零初始化。
+-- 从WBC迁移全部原网络张量及探索标准差；迁移后的初始动作和价值与原网络一致。本体分支与新增分支都参与微调。新优化器、学习率1e-4、迭代从0开始。它是明确的网络迁移，不能称整个新网络严格原样加载。
++- Actor/Critic各保留原128/128/128本体MLP，新增 `231→128→64→32` 地形编码，再结合本体输入和4维阶段，经128隐藏层生成动作/价值修正。修正输出层零初始化。
++- 从WBC迁移全部原网络张量及探索标准差；初始动作和价值与原网络一致。**原Actor冻结，原Critic和地形分支可训练**。原Actor同时作在线教师；PPO加入当前同状态动作均值MSE，系数1.0，平地及登顶恢复按权重生效。
++- Actor修正为 `limit × tanh(raw_correction)`；limit在平地0.1、攀爬最大2.0动作单位之间变化（动作缩放0.5后分别最大0.05/1rad）。门控按地形扫描高度跨度3～15cm平滑变化，每秒最多变化1；登顶后2秒渐退，不清空动作滤波或电机延迟。Critic价值修正不做此动作限幅。
++- 新优化器、初始学习率1e-4，保留KL自适应并限制1e-5～3e-4，防止冻结Actor后低KL导致Critic学习率过大；迭代从0开始。仅冻结Actor不等于保证平地质量，教师损失、修正门控和新完成条件均需训练后验证。参数见[config/stability.json](config/stability.json)。
+ 
+ 这是**仿真地形真值观测**，不是深度视觉策略。实机必须有匹配的地形估计/高度图输入；当前未实现视觉学生蒸馏、深度相机部署或速度估计器。速度仍沿用原WBC观测。
+ 
+@@ -25,11 +28,15 @@
+ | 3 | 25cm | 4 | 100cm |
+ | 4 | 30cm | 4 | 120cm |
+ 
+-踏面深度30cm，楼梯宽4m，起点距首阶2m，回合45s，最大前进速度0.25m/s。80%地形列为楼梯、20%为平地回放；少量并行环境时比例会离散化。
++踏面深度30cm，楼梯宽4m，起点距首阶2m，回合45s，最大前进速度0.25m/s。80%地形列为楼梯、20%为在线平地采样；这不是旧WBC轨迹回放，少量并行环境时比例会离散化。
+ 
+ 每个楼梯环境分别累计32个完整回合：成功率≥80%升级，≤30%降级，中间保持；最低/最高等级截断，不绕回、不按训练轮数或reward升级。高度与连续级数一起变化。平地回放不参与课程统计。续训保存等级、回合和成功计数，重开物理回合。
+ 
+-成功必须机身越过最后一级、四足全部位于最终平台并接触支撑、速度<0.15m/s、横滚<0.25rad、俯仰<0.35rad，连续维持1s。前脚上阶不算成功。保留原跌倒、机身/臂碰撞、臂跟踪异常终止，并检查路线侧边/后退边界；未照搬Parkour较宽松的碰撞终止配置。
++路线阶段为接近→攀爬→登顶恢复→保持。四足越过最后一级并当前真实支撑后进入恢复，平滑将运动指令归零；若滑回阶沿则重新进入攀爬。恢复不进行物理reset。
++
++成功必须四足全部位于最终平台、当前各足垂向力>5N，并连续满足以下条件**3秒**：速度<0.08m/s、角速度<0.20rad/s、横滚<0.10rad、俯仰<0.12rad、相对平台名义30cm站高误差<3cm、最大足水平速度<0.05m/s、腿相对默认角RMS<0.25rad、运动指令范数<0.02。支撑/站稳条件中断则计时清零。门槛是待验证候选，不代表原WBC已经达到该联合条件。
++
++评估默认在首次严格完成后继续原物理回合保持**5秒**，其间任何稳定条件失效均计失败；分别报告首次完成、保持失败和最终成功，不把自动重置后的站立计入。保留原跌倒、机身/臂碰撞、臂跟踪异常、侧边/后退边界终止。
+ 
+ 路线指令源按剩余距离减速停步并修正朝向，仍通过原5维速度/姿态指令接口输入；俯仰和高度偏移为0。部署需要定位或目标估计提供等效路线信息。
+ 
+@@ -51,18 +58,20 @@
+ | 朝向目标 | +0.5 × exp(-航向误差绝对值) |
+ | 有前进指令但停滞/倒退 | -1，回合首1s除外 |
+ | 垂直速度平方 | -2，上阶区降低为原权重的10% |
+-| 横滚/地形相对俯仰误差平方 | -2/-5，上阶区只把俯仰权重降为10% |
+-| 机身高度跟踪 | +0.5，上阶区降为20% |
+-| 横滚/俯仰角速度平方 | -0.25 |
++| 横滚/俯仰误差平方 | 平地/恢复-5/-10；攀爬-2/-0.5，攀爬俯仰仍相对地形 |
++| 机身高度跟踪 | 平地/恢复+1.5，攀爬+0.1；恢复采用平台真实高度+30cm参考 |
++| 横滚/俯仰角速度平方 | 平地/恢复-1，攀爬-0.25 |
+ | 力矩平方/关节加速度平方/能耗 | -2.5e-6/-2.5e-7/-1e-4 |
+-| 动作一阶/二阶变化平方 | -0.01/-0.001 |
+-| 不期望机身接触/踢阶/支撑滑动 | -1/-1/-0.1 |
++| 动作一阶/二阶变化平方 | 平地/恢复-0.03/-0.003；攀爬-0.01/-0.001 |
++| 不期望机身接触/踢阶/支撑滑动 | -1/-1；滑动平地/恢复-1，攀爬-0.1 |
+ | 危险边缘支撑 | -0.2；20cm起启用，只有有效楼梯边缘且真实支撑、足高匹配踏面时计入，不惩罚摆腿跨沿 |
+ | 关节软限位超出/超过90%力矩上限 | -2/-0.1；后者按限矩归一化 |
+-| 腿偏离默认姿态 | -0.1，上阶区降为20% |
++| 腿偏离默认姿态 | 平地/恢复-0.5，攀爬-0.02 |
+ | 机械臂零位误差平方 | -0.5 |
++| 恢复质量 | +2×exp(-归一化姿态/站高/线角速度误差平方和)，恢复阶段生效 |
++| 严格稳定支撑 | +1，满足全部稳定门槛时 |
+ 
+-另加 `5×有符号前向位移`（单步限幅±0.5×dt），完整成功+20、失败-5。超时不当作成功，计入课程失败。上阶区指机身到首阶前0.6m后、最后一足尚未越过最终阶沿0.15m之前；落地后恢复平地稳定权重。
++另加 `5×有符号前向位移`（单步限幅±0.5×dt，仅接近/攀爬阶段），完整成功+20、失败-5。保留Extreme朝目标方向速度和朝向奖励。超时不当作成功，计入课程失败；课程按“登顶并严格保持”晋级。
+ 
+ 原固定6cm周期抬脚、强制周期接触、足髋距离奖励不再启用，由地形输入、前进任务与接触代价学习跨阶动作；未要求每一步都抬30cm。所有系数仍是待训练验证的候选。
+ 
+@@ -76,7 +85,7 @@
+ 
+ 其他同接口来源可设置 `CLIMB_WBC_REFERENCE=/absolute/path/to/matching/source`，该目录须具有与内置冻结参考相同的完整包/资产布局及 `policy_contract.py`。仅当该源码生成的完整合同与权重合同一致才允许迁移，实际采用源码逐文件存入运行快照。目前Climb接口为Actor本体300、Critic本体333、腿动作12；不同机器人、观测维度或动作定义需要相应适配器，不能靠跳过校验使用。缺失来源合同的裸权重会明确报错。
+ 
+-当前候选合同为 `go2-piper-climb-parkour-stairs-multi-wbc-v3`。原Climb源码已备份到 `reports/multi-wbc-20261113-132632/before-source.tar.gz`，旧报告和原WBC权重保留。此前V1/V2验证仅代表历史版本；本次验证见[多版本迁移记录](reports/multi-wbc-20261113-132632/VERIFICATION_CN.md)。
++当前合同为 `go2-piper-climb-frozen-wbc-stability-v4`。修改前V3源码备份在[before-source.tar.gz](reports/stability-v4-20261113-205649/before-source.tar.gz)，旧模型/日志/报告保留。**V3的9999不能用新版 `--resume` 冒充同合同续训**；旧模型评估使用其归档源码。V4从原WBC建立新run，后续V4 checkpoint可按相同配置续训。实施与工程检查见[VERIFICATION_CN.md](reports/stability-v4-20261113-205649/VERIFICATION_CN.md)。
+ 
+ ## 训练与tmux
+ 
+@@ -85,18 +94,19 @@
+ 选择明确的WBC checkpoint，旁边保留`params/policy_contract.json`；下面是本次v5最终权重：
+ 
+ ```bash
+-tmux new -s lxy_climb_v5
++tmux new -s lxy_climb_stability
+ cd /mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill
+ export WBC_CHECKPOINT=/mnt/miaojigui/lxy/go2_mobile_manipulator-main/third_party/locomotion_policy/logs/rsl_rl/go2_piper_standard_rough/2026-11-12_23-13-46_height_v5_from_v4_4700/model_14999.pt
+ bash train.sh --init-from "$WBC_CHECKPOINT" \
+-  --num-envs 1024 --iterations 10000 --headless --device cuda:0
++  --num-envs 1024 --iterations 10000 --run-name frozen_wbc_stability_v4 \
++  --headless --device cuda:0
+ ```
+ 
+-`Ctrl+B`后按`D`脱离，`tmux attach -t lxy_climb_v5`查看。当前不自动启动长训练。
++`Ctrl+B`后按`D`脱离，`tmux attach -t lxy_climb_stability`查看。长训练由用户启动。
+ 
+ 输出在`outputs/时间戳/`，每100轮保存权重，附合同、源权重SHA、迁移记录、配置与候选源码快照。两轮小检查可用`--num-envs 8 --iterations 2`。`--smoke`仅检查随机网络，不能替代真实WBC迁移。
+ 
+-续训只接受当前Climb合同及匹配的源WBC合同、相同环境数与配置：
++续训只接受当前V4 Climb合同及匹配的源WBC合同、相同环境数和楼梯/稳定配置；保存时逐张量检查原Actor未变化：
+ 
+ ```bash
+ bash train.sh --resume /absolute/path/to/climb_run/model_N.pt \
+@@ -118,6 +128,7 @@
+ ```bash
+ bash evaluate.sh --checkpoint /absolute/path/to/climb_run/model_N.pt \
+   --stage 2 --episodes 32 --seed 10001 \
++  --post-success-seconds 5 \
+   --report reports/eval-20cm-seed10001.json --headless --device cuda:0
+ ```
+ 
+--- a/SHA256.json
++++ b/SHA256.json
+@@ -1,24 +1,24 @@
+ {
+-  "README.md": "f130643c0892f87982031b2738fdf65eee2232a5a1bd29b18ee73930c24c3957",
++  "README.md": "b2271fd0b54d20ba9a030c53e3d364ceac785ba32fbd1e8c8e1f12a1e000f08f",
+   "SOURCE.json": "e33462312a0bb2ba8791f266377b3cf8775de85771e11ea3fb674350df4075b5",
+   "WBC_EXPECTED_CONTRACT.json": "e2a0e73fd8b3fea698572cf4fcfa72b8e6ba921a1f7cb5fbc7e9e14bd06b1392",
+   "WBC_REFERENCE_SHA256.json": "565869173eca80a30b5c68df3319c2c4f536de002d2d08f5449d58ab31e3e100",
+   "bootstrap.py": "4e1695aa2d0e95be1887835e875a75ecee42ed55fe6523cb6d767776808ae55b",
+-  "check_env.py": "f6494d6832b00c96b9358b5b4c9094e4660e36a9abcc1d7fbd4fff7fced7a56b",
++  "check_env.py": "c5da60ae7b5da0674f3e1ae2af3a702b62405327eec1e9848bac75a0afb4c1c8",
+   "climb/__init__.py": "a66b8f825cdeaaf2ec16d4f37aa3d66bd1a1b4237456aa2f27865684ac0b6b99",
+-  "climb/config.py": "b8353dc7274ddc3f1d964fbfd71b5bc64bcf92631c8053ea7450c1032e238ae8",
+-  "climb/contract.py": "a02ed117ef38d5e367deaa3878fb91e0ccbb69f39c0fb6bd6c351310b7a79ecc",
+-  "climb/core.py": "2abea6e5e4c89bf8e560097cd87f782d2ae704fadca65131eca463666b029259",
+-  "climb/env.py": "c058f56ee9cec8517486003fa727ab365fe4e72a66e2a6a06a02a2b8a9431b13",
+-  "climb/policy.py": "8afc35debeafa5fc97879349173ade2f970d72c3be0d8ec64aa34dd844d8d06c",
+-  "climb/rewards.py": "4d8d79bdf9c4ce7b1dd7c14bf25ac6fbedbfb26326f650bfb52960241ddce284",
++  "climb/config.py": "d61da29072fa9544873910622134fb2ac6c0feeac49cdff8319ebba5c09e045d",
++  "climb/contract.py": "45df20a39e82affbf4561573dd12460ac50f20456ae96ae91350405a0e74ede9",
++  "climb/core.py": "c6baaf139ac697e94b52a535f8e435f4b44d0b0c3071c38ec7c23aa6452f51d5",
++  "climb/env.py": "fcc0f209f732ac046a22555ce733d49f7d9ad4cabc19d1c4a6b0574687453369",
++  "climb/policy.py": "6a4494b8ef2737dbd3d78ef622afd5e0f4b7ecf12306dc4e9c321b8408121db7",
++  "climb/rewards.py": "a39a53441599f5378dc72a145bfad2dbfd4068779bbb3f58ff52feea87d3f5dc",
+   "climb/terrain.py": "717b01463b6b9deeb2e852b98454ff1d5d20049a62a3a9a8ecf9d6e984a8f6be",
+-  "config/stairs.json": "fdb117105aeb93a2f6144670aa70e18a74373a2009ae5949c1d56e787e519dae",
++  "config/stairs.json": "6bbc9fd0ffea65da787f8383e939f60350d7dce00aa19eb199cd4e042727caac",
+   "env.sh": "4150be87e7a61679372c04d30a75957a582ad727c956a533bf095594bfb6bbf6",
+-  "evaluate.py": "80e4b9afe3f308474a3cab44b47f5404ee7ea3dffec8aa2546e0418e6f738332",
++  "evaluate.py": "845686decbdf6166572449728a877e32c08701a305eeb42a44f5a3879a32edd1",
+   "evaluate.sh": "8768d6d68519df7e4525e98affbbaf20e5a84c5204881ecf65a7e1be69e6bdd4",
+   "tests/test_climb.py": "46d003215c5d78feb3846051415fa0919b5be8009ab3ed6b5b13fa97d1706c88",
+-  "train.py": "c743c2b2199f99d3e006172aff3d6fed94219c3efab6bd37170d19b24dea912d",
++  "train.py": "810fdac7d0d530b29251c00154fa4f910ce5d958066183d7cdb9a54a26721c85",
+   "train.sh": "cf4295278ba62a41a209c6c45b4397d2fd13e948888357c19bf01bd4e45d2701",
+   "verify.py": "c97ba106789f0d73ba45ff89f3e56414fa6025deaffafd84f0c43bb7b6d428dc",
+   "WBC_REGISTRY.json": "204342fd26e3e9591c78516ac5a72d0c3b1ba9a94dda50d56e9f9713e6f07d6f",
+@@ -26,5 +26,8 @@
+   "wbc_versions/v4/SHA256.json": "515b9b5818632955df0ddefba620f75018ac25e8a1e6f0c519153ccc84678808",
+   "wbc_versions/v4/policy_contract.json": "5c89bb0343e2c8b1632d10d0fcdc092ce02351f3f100c056c12c94f7a5c03ded",
+   "wbc_versions/v5/SHA256.json": "2e714a8a847b2ca4750ab1fe8eaaee676084722f67f0528cfa786a40f02de6be",
+-  "wbc_versions/v5/policy_contract.json": "399efe40a5e86a7b0a5a9d4377aaf7bf9d5ac70e3993144fdee299b08e292fa9"
++  "wbc_versions/v5/policy_contract.json": "399efe40a5e86a7b0a5a9d4377aaf7bf9d5ac70e3993144fdee299b08e292fa9",
++  "climb/ppo.py": "4e7b79378a4c5cc16a8edfbc5a2c150a73f9fb4270fb770dd597da2439a639d4",
++  "config/stability.json": "2982eb4708927e893550470ce183537821e59c555325eeba3fa1d8e36ddcade3",
++  "tests/test_stability.py": "16775b7fe14aa537c68b32778f47eb08c06efd51c0d861c49e0121a4ce4b1ead"
+ }
+--- a/check_env.py
++++ b/check_env.py
+@@ -20,6 +20,7 @@
+         cfg.observation_noise_model=None;cfg.action_noise_model=None
+         env=ClimbEnv(cfg);obs,_=env.reset()
+         assert obs['policy'].shape==(4,531) and obs['critic'].shape==(4,564)
++        assert obs['climb_context'].shape==(4,5) and obs['wbc_teacher_weight'].shape==(4,1)
+         torch.testing.assert_close(obs['policy'][:,:300],obs['critic'][:,:300])
+         torch.testing.assert_close(env.motion.arm,torch.zeros_like(env.motion.arm))
+         import policy_contract as wbc
+@@ -52,7 +53,8 @@
+             torch.testing.assert_close(env.motion.arm,torch.zeros_like(env.motion.arm))
+             failures+=int(terminated.sum())
+         # A local reset must not change other environments' histories/commands/levels.
+-        before={k:getattr(env,k)[1:].clone() for k in ('history','level','success_hold')}
++        before={k:getattr(env,k)[1:].clone() for k in ('history','level','success_hold',
++            'route_phase','hold_steps','task_completed','residual_gate','context_version')}
+         commands=env.motion.commands[1:].clone()
+         env._reset_idx(torch.tensor([0],device=env.device))
+         for k,v in before.items():torch.testing.assert_close(getattr(env,k)[1:],v)
+@@ -90,7 +92,16 @@
+             torch.testing.assert_close(local[:,:,2],expected,atol=2.e-4,rtol=0)
+             scan_checks.append({'height':env.stairs.heights[stage],
+                 'count':env.stairs.steps_by_stage[stage],'max_error':float((local[:,:,2]-expected).abs().max())})
++        # Synthetic completed latch in this deliberately airborne geometry must
++        # fail extended evaluation; this is not a learned-task success sample.
++        env.cfg.post_success_seconds=5.
++        env.task_completed[:]=True
++        env.completion_step[:]=env.episode_length_buf
++        env._get_dones()
++        assert env.post_success_failed.all() and env.failure.all() and not env.success.any()
+         report={'passed':True,'envs':4,'steps':args.steps,'actor':531,'critic':564,
++            'actor_with_context':536,'critic_with_context':569,
++            'post_success_loss_rejected':True,
+             'wbc_schema':wbc.SCHEMA,'arm_observation_reference':origin.tolist(),
+             'arm_target':[0]*6,'leg_motor':'PaceDCMotor','stage_heights':list(env.stairs.heights),
+             'terrain_scan_geometry':scan_checks,'zero_action_terminal_events':failures,'local_reset_isolated':True,
+--- a/climb/config.py
++++ b/climb/config.py
+@@ -2,9 +2,10 @@
+ from isaaclab.utils import configclass
+ from isaaclab.terrains import TerrainImporterCfg
+ from isaaclab.sensors import RayCasterCfg, patterns
++from isaaclab_rl.rsl_rl import RslRlPpoActorCriticCfg, RslRlPpoAlgorithmCfg
+ from locomanipulation_teleop_isaaclab.tasks.locomanipulation.locomanipulation_env_cfg import Go2FlatEnvCfg
+ from locomanipulation_teleop_isaaclab.tasks.locomanipulation.agents.rsl_rl_ppo_cfg import RoughPPORunnerCfg
+-from .core import StairSpec
++from .core import StairSpec, StabilitySpec
+ from .terrain import generator
+ from .policy import ACTOR_SIZE, CRITIC_SIZE
+ import policy_contract as wbc
+@@ -18,6 +19,8 @@
+     random_arm=False
+     arm_motion=False
+     stair_spec=StairSpec().to_dict()
++    stability_spec=StabilitySpec().to_dict()
++    post_success_seconds=0.  # evaluation extends the same physical episode after strict completion
+     terrain=TerrainImporterCfg(prim_path='/World/ground',terrain_type='generator',
+         terrain_generator=generator(StairSpec()),max_init_terrain_level=0,
+         collision_group=-1,physics_material=Go2FlatEnvCfg().terrain.physics_material.copy())
+@@ -34,14 +37,36 @@
+             self.robot.init_state.joint_pos[name]=0.
+ 
+ @configclass
++class StabilityPolicyCfg(RslRlPpoActorCriticCfg):
++    residual_limit: float = 2.
++    flat_residual_limit: float = .1
++
++
++@configclass
++class StabilityPPOCfg(RslRlPpoAlgorithmCfg):
++    teacher_loss_coef: float = 1.
++    max_learning_rate: float = 3.e-4
++
++
++@configclass
+ class ClimbRunnerCfg(RoughPPORunnerCfg):
+     experiment_name='go2_piper_climb_parkour'
+     max_iterations=10000
+     save_interval=100
++    policy=StabilityPolicyCfg(**RoughPPORunnerCfg().policy.to_dict())
++    algorithm=StabilityPPOCfg(**RoughPPORunnerCfg().algorithm.to_dict())
+ 
+     def __post_init__(self):
+         contract=wbc.manifest()
+         self.policy.actor_hidden_dims=list(contract['actor_hidden_dims'])
+         self.policy.critic_hidden_dims=list(contract['critic_hidden_dims'])
+         self.algorithm.learning_rate=1.e-4
+-        self.policy.class_name='climb.policy:ParkourActorCritic'
++        self.policy.class_name='climb.policy:FrozenWBCActorCritic'
++        self.algorithm.class_name='climb.ppo:WBCPreservingPPO'
++
++    def configure_stability(self,settings):
++        settings=StabilitySpec(**settings).validate()
++        self.policy.residual_limit=settings.residual_limit
++        self.policy.flat_residual_limit=settings.flat_residual_limit
++        self.algorithm.teacher_loss_coef=settings.teacher_loss_coef
++        self.algorithm.max_learning_rate=settings.max_learning_rate
+--- a/climb/contract.py
++++ b/climb/contract.py
+@@ -5,7 +5,7 @@
+ import policy_contract as wbc
+ from bootstrap import ROOT, REFERENCE, REFERENCE_HASHES, EXPECTED_CONTRACT, REFERENCE_VERSION
+ 
+-SCHEMA='go2-piper-climb-parkour-stairs-multi-wbc-v3'
++SCHEMA='go2-piper-climb-frozen-wbc-stability-v4'
+ 
+ def sha256(path):
+     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+@@ -30,36 +30,47 @@
+     # Also check the snapshot itself against its declared observation/control contract.
+     wbc.validate_manifest(manifest_path)
+     return {'path':str(checkpoint),'sha256':sha256(checkpoint),
+-            'source_contract':actual,'reference_version':REFERENCE_VERSION,'reference_path':str(REFERENCE),'mode':'weights_only_finetune_new_optimizer_new_iteration'}
++            'source_contract':actual,'reference_version':REFERENCE_VERSION,'reference_path':str(REFERENCE),
++            'mode':'frozen_original_actor_bounded_residual_new_optimizer_new_iteration'}
+ 
+ 
+-def manifest(stair_spec):
++def manifest(stair_spec,stability_spec=None):
++    from .core import StabilitySpec
++    stability=StabilitySpec(**(stability_spec or {})).validate().to_dict()
+     return json.loads(json.dumps({'schema':SCHEMA,'wbc_contract':wbc.manifest(),
+         'arm_target':[0.]*6,'stair_spec':stair_spec,
+         'actor_input':531,'critic_input':564,'output':12,
+-        'network':'climb.policy:ParkourActorCritic',
++        'network':'climb.policy:FrozenWBCActorCritic',
++        'algorithm':'climb.ppo:WBCPreservingPPO',
++        'stability_spec':stability,
++        'climb_context':{'size':5,'order':['approach','ascend','recover','hold','residual_gate'],
++            'actor_total':536,'critic_total':569,'source':'route_state_and_slew_limited_terrain_gate'},
++        'teacher':{'source':'original_frozen_actor_base','inputs':'same_current_actor_proprioception',
++            'loss':'weighted_action_mean_MSE','weight_observation':'wbc_teacher_weight',
++            'actor_base_trainable':False,'critic_base_trainable':True},
+         'terrain_scan':{'x':[-.5,1.5],'y':[-.5,.5],'resolution':.1,
+             'points':231,'ordering':'xy','formula':'clip(root_z-base_height-hit_z,-1,1)',
+             'invalid_fill':1.,'source':'simulated_terrain_raycast','history':1},
+         'base_observations':{'actor':300,'critic':333,'history':5},
+         'rewards':__import__('climb.rewards',fromlist=['WEIGHTS']).WEIGHTS,
++        'ascending_reward_factors':__import__('climb.rewards',fromlist=['ASCENDING_FACTORS']).ASCENDING_FACTORS,
+         'terminal_rewards':{'signed_progress':5.,'success':20.,'failure':-5.},
+         'episode_seconds':45.,
+         'source_manifest_sha256':sha256(ROOT/'SHA256.json'),
+         'reference_manifest_sha256':hashlib.sha256(json.dumps(REFERENCE_HASHES,sort_keys=True).encode()).hexdigest()}))
+ 
+ 
+-def write_run_contract(directory, stair_spec, source):
++def write_run_contract(directory, stair_spec, source, stability_spec=None):
+     directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
+-    (directory/'climb_contract.json').write_text(json.dumps(manifest(stair_spec),indent=2)+'\n')
++    (directory/'climb_contract.json').write_text(json.dumps(manifest(stair_spec,stability_spec),indent=2)+'\n')
+     (directory/'initialization.json').write_text(json.dumps(source,indent=2)+'\n')
+     wbc.write_manifest(directory)
+     (directory/'wbc_reference_sha256.json').write_text(json.dumps(REFERENCE_HASHES,indent=2)+'\n')
+ 
+ 
+-def validate_climb_checkpoint(path, stair_spec):
++def validate_climb_checkpoint(path, stair_spec, stability_spec=None):
+     path=Path(path).resolve()
+     if not path.is_file():raise FileNotFoundError(path)
+     actual=json.loads((path.parent/'params/climb_contract.json').read_text())
+-    if actual!=manifest(stair_spec): raise ValueError('Climb checkpoint task/control/geometry contract mismatch')
++    if actual!=manifest(stair_spec,stability_spec): raise ValueError('Climb checkpoint task/control/geometry contract mismatch; old versions require their archived source')
+     return path
+--- a/climb/core.py
++++ b/climb/core.py
+@@ -14,7 +14,7 @@
+     approach: float = 2.0
+     spawn_x: float = 2.0
+     landing_margin: float = .65
+-    hold_seconds: float = 1.0
++    hold_seconds: float = 3.0
+     max_speed: float = .25
+     heading_range: float = .10
+     lateral_range: float = .15
+@@ -132,3 +132,72 @@
+ def surface_height(x, height, count, spec):
+     reached=(torch.floor((x-spec.approach)/spec.tread_depth)+1).clamp_min(0)
+     return torch.minimum(reached,count[:,None])*height[:,None]
++
++
++APPROACH, ASCEND, RECOVER, HOLD = range(4)
++
++
++@dataclass
++class StabilitySpec:
++    """Candidate thresholds, not a claim of validated WBC-level stability."""
++    residual_limit: float = 2.0
++    flat_residual_limit: float = .10
++    gate_rate: float = 1.0
++    recovery_seconds: float = 2.0
++    flat_scan_range: float = .03
++    stair_scan_range: float = .15
++    teacher_loss_coef: float = 1.0
++    max_learning_rate: float = 3.e-4
++    roll_limit: float = .10
++    pitch_limit: float = .12
++    height_error_limit: float = .03
++    linear_speed_limit: float = .08
++    angular_speed_limit: float = .20
++    foot_slip_limit: float = .05
++    leg_posture_rms_limit: float = .25
++    contact_force: float = 5.0
++    command_speed_limit: float = .02
++
++    def validate(self):
++        if any(not math.isfinite(v) or v <= 0 for v in asdict(self).values()):
++            raise ValueError('Stability settings must be finite and positive')
++        if self.flat_residual_limit > self.residual_limit:
++            raise ValueError('Flat residual limit cannot exceed stair residual limit')
++        if self.flat_scan_range >= self.stair_scan_range:
++            raise ValueError('Scan gate thresholds must increase')
++        return self
++
++    def to_dict(self):
++        return asdict(self)
++
++
++def terrain_gate(scan, spec):
++    span = scan.amax(-1) - scan.amin(-1)
++    x = ((span-spec.flat_scan_range)/(spec.stair_scan_range-spec.flat_scan_range)).clamp(0.,1.)
++    return x.square()*(3.-2.*x)
++
++
++def slew_gate(current, target, dt, spec):
++    return (current+(target-current).clamp(-spec.gate_rate*dt,spec.gate_rate*dt)).clamp(0.,1.)
++
++
++def stable_stance(landing, roll, pitch, height_error, linear_speed, angular_speed,
++                  max_slip, posture_rms, command_speed, spec):
++    return (landing & (roll.abs()<spec.roll_limit) & (pitch.abs()<spec.pitch_limit)
++        & (height_error.abs()<spec.height_error_limit) & (linear_speed<spec.linear_speed_limit)
++        & (angular_speed<spec.angular_speed_limit) & (max_slip<spec.foot_slip_limit)
++        & (posture_rms<spec.leg_posture_rms_limit) & (command_speed<spec.command_speed_limit))
++
++
++def completion_state(hold_steps, completed, completion_step, post_failed, stable,
++                     failure, step, dt, hold_seconds, post_seconds):
++    """Integer dwell counters; never erase a failure after first completion."""
++    hold_steps=torch.where(stable,hold_steps+1,torch.zeros_like(hold_steps))
++    reached=(hold_steps>=math.ceil(hold_seconds/dt)) & ~failure
++    first=reached & ~completed
++    post_failed=post_failed | (completed & ~stable)
++    completion_step=torch.where(first,step,completion_step)
++    completed=completed | reached
++    success=completed & ~failure & ~post_failed & (
++        (step-completion_step)>=math.ceil(post_seconds/dt))
++    return hold_steps,completed,completion_step,post_failed,success
+--- a/climb/env.py
++++ b/climb/env.py
+@@ -6,13 +6,17 @@
+ from isaaclab.utils import math as math_utils
+ from isaaclab.sensors import RayCaster
+ from locomanipulation_teleop_isaaclab.tasks.locomanipulation.locomanipulation_env import LocomotionManipulationEnv
+-from .core import StairSpec, completion_candidate, update_hold, route_progress, curriculum_update, relative_height_scan
++from .core import StairSpec, completion_candidate, route_progress, curriculum_update, relative_height_scan
++from .core import StabilitySpec, APPROACH, ASCEND, RECOVER, HOLD, terrain_gate, slew_gate, stable_stance, completion_state
+ from .rewards import compute_terms, PROGRESS_WEIGHT, SUCCESS_BONUS, FAILURE_PENALTY
+ 
+ 
+ class ClimbEnv(LocomotionManipulationEnv):
+     def __init__(self,cfg,render_mode=None,**kwargs):
+         self.stairs=StairSpec(**cfg.stair_spec).validate()
++        self.stability=StabilitySpec(**cfg.stability_spec).validate()
++        if cfg.post_success_seconds < 0 or not math.isfinite(cfg.post_success_seconds):
++            raise ValueError('Invalid post-success evaluation duration')
+         super().__init__(cfg,render_mode,**kwargs)
+         # Preserve the WBC observation reference; only actual arm targets change.
+         self.motion.poses.zero_()
+@@ -27,6 +31,15 @@
+         self.last_x=torch.zeros_like(self.success_hold)
+         self.success=torch.zeros(self.num_envs,device=self.device,dtype=torch.bool)
+         self.failure=self.success.clone()
++        self.route_phase=torch.full_like(self.level,APPROACH)
++        self.hold_steps=torch.zeros_like(self.level)
++        self.landing_step=torch.full_like(self.level,-1)
++        self.completion_step=torch.full_like(self.level,-1)
++        self.task_completed=self.success.clone()
++        self.post_success_failed=self.success.clone()
++        self.stable_now=self.success.clone()
++        self.residual_gate=torch.zeros_like(self.success_hold)
++        self.context_version=torch.full_like(self.level,-1)
+         self.records=deque(maxlen=4096)
+         self.curriculum_enabled=self.stairs.curriculum
+         self._climb_ready=True
+@@ -70,8 +83,26 @@
+             self._parkour_scanner.data.ray_hits_w[...,2],spec.BASE_HEIGHT)
+         if scan.shape[-1]!=231:
+             raise RuntimeError('Expected a 21 by 11 Parkour terrain scan')
++        fresh=self.context_version!=self.common_step_counter
++        detected=terrain_gate(scan,self.stability)
++        valid=torch.isfinite(self._parkour_scanner.data.ray_hits_w[...,2]).all(-1)
++        detected=torch.where(valid,detected,torch.ones_like(detected))
++        recovering=self.route_phase>=RECOVER
++        blend=((self.episode_length_buf-self.landing_step).float()*self.step_dt/
++            self.stability.recovery_seconds).clamp(0.,1.)
++        target=torch.where(self.route_phase==ASCEND,torch.ones_like(detected),detected)
++        target=torch.where(recovering,1.-blend,target)
++        advanced=slew_gate(self.residual_gate,target,self.step_dt,self.stability)
++        self.residual_gate[fresh]=advanced[fresh]
++        self.context_version[fresh]=self.common_step_counter
++        contact=self._contact.data.net_forces_w[:,self.feet_sensor_ids,2]>self.stability.contact_force
++        safe=((self.route_phase==APPROACH)&(detected<.01)) | (recovering&contact.all(-1))
++        teacher=(1.-self.residual_gate)*(1.-detected)*safe*valid
++        context=torch.cat((torch.nn.functional.one_hot(self.route_phase,4).float(),
++            self.residual_gate[:,None]),dim=-1)
+         return {'policy':torch.cat((base['policy'],scan),dim=-1),
+-                'critic':torch.cat((base['critic'],scan),dim=-1)}
++                'critic':torch.cat((base['critic'],scan),dim=-1),
++                'climb_context':context,'wbc_teacher_weight':teacher[:,None]}
+ 
+     def _update_route_commands(self):
+         # Set the target before forming the next policy observation.
+@@ -86,19 +117,46 @@
+         heading=torch.atan2(-root[:,1],distance.clamp_min(.1))
+         error=torch.atan2((heading-yaw).sin(),(heading-yaw).cos())
+         command[:,2]=(1.5*error).clamp(-.5,.5)
++        command[self.route_phase>=RECOVER,:3]=0.
+         self.motion.set_commands(command)
+ 
+     def _get_dones(self):
+         failure,_=super()._get_dones()
+         root,feet=self._local()
+-        force=self._contact.data.net_forces_w_history[:,:,self.feet_sensor_ids,:].norm(dim=-1).amax(1)
++        # A past horizontal impact is not current weight-bearing support.
++        contact=self._contact.data.net_forces_w[:,self.feet_sensor_ids,2]>self.stability.contact_force
+         outside=(root[:,1].abs()>self.stairs.width/2-.1)|(root[:,0]<-.7)
+         failure=failure|outside
+-        candidate=completion_candidate(root,feet,force>1.,self._top_height(),self.stairs,self._last_riser())
++        candidate=completion_candidate(root,feet,contact,self._top_height(),self.stairs,self._last_riser())
++        ascending=self.is_stair & (root[:,0]>self.stairs.approach-.6) & (self.route_phase<RECOVER)
++        self.route_phase[ascending]=ASCEND
++        slipped_back=self.is_stair & (self.route_phase>=RECOVER) & (
++            (feet[:,:,0].amin(-1)<self._last_riser()+.02)|(root[:,0]<self._last_riser()+.25))
++        self.route_phase[slipped_back]=ASCEND
++        self.landing_step[slipped_back]=-1
++        arrived=candidate & (self.route_phase<RECOVER) & ~failure
++        self.route_phase[arrived]=RECOVER
++        self.landing_step[arrived]=self.episode_length_buf[arrived]
+         speed=self._robot.data.root_lin_vel_b.norm(dim=-1)
+-        stable=(self.metrics()['roll'].abs()<.25)&(self.metrics()['pitch'].abs()<.35)
+-        self.success_hold=update_hold(self.success_hold,candidate & stable & ~failure,speed,self.step_dt)
+-        self.success=self.success_hold>=self.stairs.hold_seconds
++        metrics=self.metrics()
++        slip=self._robot.data.body_lin_vel_w[:,self.feet_ids,:2].norm(dim=-1).amax(-1)
++        posture=(self._robot.data.joint_pos[:,self.leg_ids]-self.default_leg).square().mean(-1).sqrt()
++        stable=stable_stance(candidate,metrics['roll'],metrics['pitch'],
++            root[:,2]-self._top_height()-spec.BASE_HEIGHT,speed,
++            self._robot.data.root_ang_vel_b.norm(dim=-1),slip,posture,
++            self.motion.commands[:,:3].norm(dim=-1),self.stability) & ~failure
++        self.stable_now=stable
++        recovering=self.route_phase>=RECOVER
++        self.route_phase[recovering & stable]=HOLD
++        self.route_phase[recovering & ~stable]=RECOVER
++        # Evaluation stays in the SAME physical episode after strict completion.
++        (self.hold_steps,self.task_completed,self.completion_step,
++            self.post_success_failed,self.success)=completion_state(
++                self.hold_steps,self.task_completed,self.completion_step,self.post_success_failed,
++                stable,failure,self.episode_length_buf,self.step_dt,
++                self.stairs.hold_seconds,self.cfg.post_success_seconds)
++        self.success_hold=self.hold_steps.float()*self.step_dt
++        failure |= self.post_success_failed
+         self.failure=failure
+         return self.failure|self.success,self.episode_length_buf>=self.max_episode_length-1
+ 
+@@ -106,6 +164,7 @@
+         terms=compute_terms(self)
+         root,_=self._local()
+         progress=route_progress(self.last_x,root[:,0],self.step_dt)
++        progress*=self.route_phase<RECOVER
+         self.last_x[:]=root[:,0]
+         for key,value in terms.items():
+             if key not in self.episode_metrics:
+@@ -130,6 +189,12 @@
+                     'stair_count':int(self._step_counts()[idx]),
+                     'stairs':bool(self.is_stair[idx]),'success':bool(self.success[idx]),
+                     'failure':bool(self.failure[idx]),'timeout':bool(self.reset_time_outs[idx]),
++                    'landing_step':int(self.landing_step[idx]),
++                    'strict_completion_step':int(self.completion_step[idx]),
++                    'strict_completed':bool(self.task_completed[idx]),
++                    'post_success_failed':bool(self.post_success_failed[idx]),
++                    'post_success_steps':max(0,int(self.episode_length_buf[idx]-self.completion_step[idx])) if self.task_completed[idx] else 0,
++                    'final_stable':bool(self.stable_now[idx]),'phase':int(self.route_phase[idx]),
+                     'steps':int(self.episode_length_buf[idx])})
+             self.total_episodes[done_ids]+=1
+             ids=done_ids[self.is_stair[done_ids]]
+@@ -160,6 +225,11 @@
+             self._robot.write_root_pose_to_sim(root[:,:7],env_ids)
+             self._robot.write_root_velocity_to_sim(root[:,7:],env_ids)
+             self.success_hold[env_ids]=0;self.success[env_ids]=False;self.failure[env_ids]=False
++            self.route_phase[env_ids]=APPROACH;self.hold_steps[env_ids]=0
++            self.landing_step[env_ids]=-1;self.completion_step[env_ids]=-1
++            self.task_completed[env_ids]=False;self.post_success_failed[env_ids]=False
++            self.stable_now[env_ids]=False;self.residual_gate[env_ids]=0.
++            self.context_version[env_ids]=-1
+             self.last_x[env_ids]=0.
+             self.extras['log'].update({'Climb/mean_level':self.level.float().mean(),
+                 'Climb/recent_success':sum(r['success'] for r in self.records)/max(1,len(self.records))})
+--- a/climb/policy.py
++++ b/climb/policy.py
+@@ -6,6 +6,7 @@
+ SCAN_SIZE=231
+ ACTOR_SIZE=300+SCAN_SIZE
+ CRITIC_SIZE=333+SCAN_SIZE
++CONTEXT_SIZE=5  # four route phases + continuous residual gate; separate from frozen WBC inputs
+ 
+ 
+ class TerrainResidual(nn.Module):
+@@ -57,3 +58,58 @@
+         return {'strict_base_load':True,'full_network_strict_load':False,
+             'base_tensors_copied':len(mapped),'terrain_tensors_initialized':len(current)-len(mapped),
+             'initial_terrain_correction':0.,'base_trainable':True}
++
++
++class BoundedTerrainResidual(TerrainResidual):
++    def __init__(self, base, proprio_size, output_size, residual_limit=None, flat_limit=None):
++        super().__init__(base,proprio_size,output_size)
++        self.correction=nn.Sequential(nn.Linear(proprio_size+32+4,128),nn.ELU(),nn.Linear(128,output_size))
++        nn.init.zeros_(self.correction[-1].weight)
++        nn.init.zeros_(self.correction[-1].bias)
++        self.residual_limit=residual_limit
++        self.flat_limit=flat_limit
++
++    def forward(self, observation):
++        n=self.proprio_size
++        proprio=observation[...,:n]
++        terrain=self.encoder(observation[...,n:n+SCAN_SIZE])
++        context=observation[...,n+SCAN_SIZE:]
++        correction=self.correction(torch.cat((proprio,terrain,context[...,:4]),dim=-1))
++        if self.residual_limit is not None:
++            limit=self.flat_limit+(self.residual_limit-self.flat_limit)*context[...,4:5].clamp(0.,1.)
++            correction=limit*torch.tanh(correction)
++        return self.base(proprio)+correction
++
++
++class FrozenWBCActorCritic(ParkourActorCritic):
++    """Frozen original actor + bounded correction; original critic remains trainable."""
++    def __init__(self,obs,obs_groups,num_actions,residual_limit=2.,flat_residual_limit=.1,**kwargs):
++        if not 0 < flat_residual_limit <= residual_limit:
++            raise ValueError('Invalid residual bounds')
++        if obs['climb_context'].shape[-1]!=CONTEXT_SIZE:
++            raise ValueError('Expected four phase indicators and one residual gate')
++        super().__init__(obs,obs_groups,num_actions,**kwargs)
++        self.actor=BoundedTerrainResidual(self.actor.base,300,num_actions,residual_limit,flat_residual_limit)
++        self.critic=BoundedTerrainResidual(self.critic.base,333,1)
++        self.actor.base.requires_grad_(False)
++
++    def get_actor_obs(self,obs):
++        return torch.cat((obs['policy'],obs['climb_context']),dim=-1)
++
++    def get_critic_obs(self,obs):
++        return torch.cat((obs['critic'],obs['climb_context']),dim=-1)
++
++    def initialize_from_wbc(self,source):
++        info=super().initialize_from_wbc(source)
++        self.actor.base.requires_grad_(False)
++        return {**info,'base_trainable':False,'actor_base_trainable':False,
++            'critic_base_trainable':True,'teacher':'frozen_original_actor_base',
++            'actor_residual_limit':self.actor.residual_limit,
++            'flat_residual_limit':self.actor.flat_limit}
++
++    def teacher_loss(self,obs,student_mean):
++        # Same sampled (possibly noisy) WBC-compatible inputs, never a future state.
++        with torch.no_grad():
++            teacher=self.actor.base(obs['policy'][...,:300])
++        weight=obs['wbc_teacher_weight'].squeeze(-1).clamp(0.,1.)
++        return ((student_mean-teacher).square().mean(-1)*weight).mean()
+--- a/climb/ppo.py
++++ b/climb/ppo.py
+@@ -0,0 +1,66 @@
++# Copyright (c) 2021-2025, ETH Zurich and NVIDIA CORPORATION
++# SPDX-License-Identifier: BSD-3-Clause
++"""rsl-rl 3.3 feed-forward PPO with an online frozen-WBC action loss.
++
++The clipped PPO/value/KL update follows rsl_rl.algorithms.PPO. Unsupported
++augmentation, RND and distributed modes are rejected instead of silently skipped.
++"""
++import torch
++from rsl_rl.algorithms import PPO
++
++
++class WBCPreservingPPO(PPO):
++    def __init__(self,*args,teacher_loss_coef=1.,max_learning_rate=3.e-4,**kwargs):
++        super().__init__(*args,**kwargs)
++        if self.rnd or self.symmetry or self.is_multi_gpu or self.policy.is_recurrent:
++            raise ValueError('WBCPreservingPPO supports single-device feed-forward PPO only')
++        if teacher_loss_coef <= 0:
++            raise ValueError('A positive WBC teacher coefficient is required')
++        self.teacher_loss_coef=teacher_loss_coef
++        if not 1.e-5 <= self.learning_rate <= max_learning_rate:
++            raise ValueError('Expected 1e-5 <= learning_rate <= max_learning_rate')
++        self.max_learning_rate=max_learning_rate
++        # Exclude the frozen actor explicitly, including from optimizer snapshots.
++        self.optimizer=torch.optim.Adam(
++            [p for p in self.policy.parameters() if p.requires_grad],lr=self.learning_rate)
++
++    def update(self):
++        totals=dict(value=0.,surrogate=0.,entropy=0.,wbc_teacher=0.)
++        batches=self.storage.mini_batch_generator(self.num_mini_batches,self.num_learning_epochs)
++        for obs,actions,values,advantages,returns,old_logp,old_mu,old_sigma,_,_ in batches:
++            if self.normalize_advantage_per_mini_batch:
++                advantages=(advantages-advantages.mean())/(advantages.std()+1.e-8)
++            self.policy.act(obs)
++            logp=self.policy.get_actions_log_prob(actions)
++            predicted=self.policy.evaluate(obs)
++            mu,sigma,entropy=self.policy.action_mean,self.policy.action_std,self.policy.entropy
++            if self.desired_kl is not None and self.schedule=='adaptive':
++                with torch.no_grad():
++                    kl=(torch.log(sigma/old_sigma+1.e-5)
++                        +(old_sigma.square()+(old_mu-mu).square())/(2.*sigma.square())-.5).sum(-1).mean()
++                    if kl>2.*self.desired_kl:
++                        self.learning_rate=max(1.e-5,self.learning_rate/1.5)
++                    elif 0.<kl<self.desired_kl/2.:
++                        self.learning_rate=min(self.max_learning_rate,self.learning_rate*1.5)
++                    for group in self.optimizer.param_groups:
++                        group['lr']=self.learning_rate
++            ratio=(logp-old_logp.squeeze(-1)).exp()
++            advantage=advantages.squeeze(-1)
++            surrogate=torch.maximum(-advantage*ratio,
++                -advantage*ratio.clamp(1.-self.clip_param,1.+self.clip_param)).mean()
++            if self.use_clipped_value_loss:
++                clipped=values+(predicted-values).clamp(-self.clip_param,self.clip_param)
++                value_loss=torch.maximum((predicted-returns).square(),(clipped-returns).square()).mean()
++            else:
++                value_loss=(predicted-returns).square().mean()
++            teacher=self.policy.teacher_loss(obs,mu)
++            loss=surrogate+self.value_loss_coef*value_loss-self.entropy_coef*entropy.mean()
++            loss=loss+self.teacher_loss_coef*teacher
++            self.optimizer.zero_grad()
++            loss.backward()
++            torch.nn.utils.clip_grad_norm_(self.policy.parameters(),self.max_grad_norm)
++            self.optimizer.step()
++            for key,val in [('value',value_loss),('surrogate',surrogate),('entropy',entropy.mean()),('wbc_teacher',teacher)]:
++                totals[key]+=val.item()
++        self.storage.clear()
++        return {k:v/(self.num_learning_epochs*self.num_mini_batches) for k,v in totals.items()}
+--- a/climb/rewards.py
++++ b/climb/rewards.py
+@@ -1,16 +1,20 @@
+ """Task adaptation of Parkour goal, stumble and edge rewards; not upstream coefficients."""
+ import torch
+-from .core import goal_velocity_reward, support_edge_penalty
++from .core import goal_velocity_reward, support_edge_penalty, ASCEND, RECOVER
+ 
+ # Continuous rates are multiplied by control dt. Terminal bonuses are not.
+ WEIGHTS={
+     'goal_velocity':1.5,'heading':.5,'lazy_stop':-1.,
+-    'vertical_velocity':-2.,'roll':-2.,'pitch':-5.,'height':.5,
+-    'angular_velocity':-.25,'torque':-2.5e-6,'acceleration':-2.5e-7,
+-    'energy':-1.e-4,'action_rate':-.01,'action_smoothness':-.001,
+-    'collision':-1.,'stumble':-1.,'support_edge':-.2,'slip':-.1,
+-    'joint_limits':-2.,'torque_limits':-.1,'posture':-.1,'zero_arm':-.5,
++    'vertical_velocity':-2.,'roll':-5.,'pitch':-10.,'height':1.5,
++    'angular_velocity':-1.,'torque':-2.5e-6,'acceleration':-2.5e-7,
++    'energy':-1.e-4,'action_rate':-.03,'action_smoothness':-.003,
++    'collision':-1.,'stumble':-1.,'support_edge':-.2,'slip':-1.,
++    'joint_limits':-2.,'torque_limits':-.1,'posture':-.5,'zero_arm':-.5,
++    'settle_quality':2.,'stable_support':1.,
+ }
++ASCENDING_FACTORS={'vertical_velocity':.1,'roll':.4,'pitch':.05,'height':1./15.,
++    'angular_velocity':.25,'action_rate':1./3.,'action_smoothness':1./3.,
++    'slip':.1,'posture':.04}
+ PROGRESS_WEIGHT=5.
+ SUCCESS_BONUS=20.
+ FAILURE_PENALTY=5.
+@@ -19,8 +23,8 @@
+ def compute_terms(env):
+     root,feet=env._local()
+     data=env._robot.data
+-    ascending=env.is_stair & (root[:,0]>env.stairs.approach-.6) & (feet[:,:,0].amin(-1)<env._last_riser()+.15)
+-    relaxed=torch.where(ascending,.1,1.)
++    ascending=env.route_phase==ASCEND
++    recovering=env.route_phase>=RECOVER
+     force=env._contact.data.net_forces_w[:,env.feet_sensor_ids]
+     contact=force[:,:,2]>1.
+     target=torch.zeros_like(root[:,:2]);target[:,0]=env._goal_x()-root[:,0];target[:,1]=-root[:,1]
+@@ -28,6 +32,16 @@
+     desired_yaw=torch.atan2(target[:,1],target[:,0].clamp_min(.1))
+     yaw_error=torch.atan2((desired_yaw-yaw).sin(),(desired_yaw-yaw).cos())
+     metrics=env.metrics()
++    # Once all feet reach the platform, recover world-horizontal posture and
++    # standing clearance rather than following a stair edge in a local scan.
++    pitch_error=torch.where(ascending,metrics['pitch_error'],metrics['pitch'].abs())
++    height_error=torch.where(recovering,
++        root[:,2]-env._top_height()-env.cfg.desired_base_height,metrics['height_error'])
++    s=env.stability
++    settling_cost=(metrics['roll']/s.roll_limit).square()+(metrics['pitch']/s.pitch_limit).square()
++    settling_cost+=(height_error/s.height_error_limit).square()
++    settling_cost+=(data.root_lin_vel_b.norm(dim=-1)/s.linear_speed_limit).square()
++    settling_cost+=(data.root_ang_vel_b.norm(dim=-1)/s.angular_speed_limit).square()
+     joints=data.joint_pos[:,env.leg_ids]
+     limits=data.soft_joint_pos_limits[:,env.leg_ids]
+     torque=data.applied_torque[:,env.leg_ids]
+@@ -36,10 +50,10 @@
+         'goal_velocity':goal_velocity_reward(data.root_lin_vel_w[:,:2],target,env.motion.commands[:,0]),
+         'heading':torch.exp(-yaw_error.abs()),
+         'lazy_stop':((env.motion.commands[:,0]>.05)&(data.root_lin_vel_w[:,0]<.03)&(env.episode_length_buf*env.step_dt>1.)).float(),
+-        'vertical_velocity':data.root_lin_vel_b[:,2].square()*relaxed,
++        'vertical_velocity':data.root_lin_vel_b[:,2].square(),
+         'roll':metrics['roll'].square(),
+-        'pitch':metrics['pitch_error'].square()*relaxed,
+-        'height':torch.exp(-metrics['height_error'].square()/.01)*torch.where(ascending,.2,1.),
++        'pitch':pitch_error.square(),
++        'height':torch.exp(-height_error.square()/.01),
+         'angular_velocity':data.root_ang_vel_b[:,:2].square().sum(-1),
+         'torque':torque.square().sum(-1),
+         'acceleration':data.joint_acc[:,env.leg_ids].square().sum(-1),
+@@ -53,7 +67,10 @@
+         'slip':(data.body_lin_vel_w[:,env.feet_ids,:2].square().sum(-1)*contact).sum(-1),
+         'joint_limits':((limits[:,:,0]-joints).clamp_min(0)+(joints-limits[:,:,1]).clamp_min(0)).sum(-1),
+         'torque_limits':((torque.abs()-.9*effort).clamp_min(0)/effort.clamp_min(1.)).sum(-1),
+-        'posture':(joints-env.default_leg).square().sum(-1)*torch.where(ascending,.2,1.),
++        'posture':(joints-env.default_leg).square().sum(-1),
+         'zero_arm':data.joint_pos[:,env.arm_ids].square().sum(-1),
++        'settle_quality':torch.exp(-settling_cost)*recovering,
++        'stable_support':env.stable_now.float(),
+     }
+-    return {key:value*WEIGHTS[key] for key,value in terms.items()}
++    return {key:value*WEIGHTS[key]*torch.where(ascending,ASCENDING_FACTORS.get(key,1.),1.)
++        for key,value in terms.items()}
+--- a/config/stability.json
++++ b/config/stability.json
+@@ -0,0 +1,19 @@
++{
++  "residual_limit": 2.0,
++  "flat_residual_limit": 0.1,
++  "gate_rate": 1.0,
++  "recovery_seconds": 2.0,
++  "flat_scan_range": 0.03,
++  "stair_scan_range": 0.15,
++  "teacher_loss_coef": 1.0,
++  "max_learning_rate": 0.0003,
++  "roll_limit": 0.1,
++  "pitch_limit": 0.12,
++  "height_error_limit": 0.03,
++  "linear_speed_limit": 0.08,
++  "angular_speed_limit": 0.2,
++  "foot_slip_limit": 0.05,
++  "leg_posture_rms_limit": 0.25,
++  "contact_force": 5.0,
++  "command_speed_limit": 0.02
++}
+--- a/config/stairs.json
++++ b/config/stairs.json
+@@ -20,7 +20,7 @@
+   "approach": 2.0,
+   "spawn_x": 2.0,
+   "landing_margin": 0.65,
+-  "hold_seconds": 1.0,
++  "hold_seconds": 3.0,
+   "max_speed": 0.25,
+   "heading_range": 0.1,
+   "lateral_range": 0.15,
+--- a/evaluate.py
++++ b/evaluate.py
+@@ -1,5 +1,6 @@
+ """Count independent complete Climb episodes at a fixed height, not auto-reset events."""
+ import argparse
++import math
+ from pathlib import Path
+ import json
+ from bootstrap import activate,ROOT
+@@ -17,13 +18,18 @@
+     p.add_argument('--seed',type=int,default=10001)
+     p.add_argument('--report',type=Path,required=True)
+     p.add_argument('--video',action='store_true')
++    p.add_argument('--post-success-seconds',type=float,default=5.,
++        help='Continue the same episode after strict completion; any stability loss fails the episode')
+     AppLauncher.add_app_launcher_args(p)
+     args=p.parse_args()
+     verify_reference()
+     checkpoint=args.checkpoint.resolve()
+     contract=json.loads((checkpoint.parent/'params/climb_contract.json').read_text())
+     spec=StairSpec(**contract['stair_spec']).validate()
+-    validate_climb_checkpoint(checkpoint,spec.to_dict())
++    stability=contract.get('stability_spec',{})
++    validate_climb_checkpoint(checkpoint,spec.to_dict(),stability)
++    if not math.isfinite(args.post_success_seconds) or args.post_success_seconds<0:
++        p.error('Post-success duration must be finite and nonnegative')
+     if args.episodes<1 or not 0<=args.stage<len(spec.heights):p.error('Invalid episodes/stage')
+     if args.report.exists():p.error('Report exists; choose a new output path')
+     args.enable_cameras=args.enable_cameras or args.video
+@@ -37,6 +43,7 @@
+         from climb.env import ClimbEnv
+         from climb.terrain import generator
+         cfg=ClimbEnvCfg();cfg.stair_spec=spec.to_dict();cfg.seed=args.seed
++        cfg.stability_spec=stability;cfg.post_success_seconds=args.post_success_seconds
+         cfg.terrain.terrain_generator=generator(spec,args.seed)
+         cfg.scene.num_envs=args.episodes;cfg.initial_stage=args.stage;cfg.sim.device=args.device or 'cuda:0'
+         cfg.observation_noise_model=None;cfg.action_noise_model=None
+@@ -50,6 +57,7 @@
+                 step_trigger=lambda s:s==0,video_length=raw.max_episode_length+10,disable_logger=True)
+         wrapped=RslRlVecEnvWrapper(env)
+         agent=ClimbRunnerCfg();agent.device=cfg.sim.device
++        agent.configure_stability(stability)
+         runner=OnPolicyRunner(wrapped,agent.to_dict(),log_dir=None,device=agent.device)
+         runner.load(str(checkpoint),load_optimizer=False)
+         policy=runner.get_inference_policy(device=agent.device)
+@@ -66,6 +74,9 @@
+             'seed':args.seed,'stage':args.stage,'step_height':spec.heights[args.stage],
+             'stair_count':spec.steps_by_stage[args.stage],'stair_spec':spec.to_dict(),'arm_target':[0]*6,'observation_noise':False,'action_noise':False,
+             'physical_randomization':True,'episodes':args.episodes,'successes':count,
++            'post_success_seconds':args.post_success_seconds,
++            'strict_completions':sum(bool(r.get('strict_completed')) for r in rows),
++            'post_success_failures':sum(bool(r.get('post_success_failed')) for r in rows),
+             'missing_terminal':sum(r.get('missing_terminal',False) for r in rows),'results':rows,
+             'note':'One first complete episode per environment; no cherry-picking later auto-resets. Isaac only; not sim2sim acceptance.'}
+         args.report.parent.mkdir(parents=True,exist_ok=True)
+--- a/tests/test_stability.py
++++ b/tests/test_stability.py
+@@ -0,0 +1,143 @@
++import unittest
++import torch
++from tensordict import TensorDict
++from bootstrap import activate
++activate()
++from climb.core import StabilitySpec, terrain_gate, slew_gate, stable_stance, completion_state
++from climb.policy import FrozenWBCActorCritic
++from climb.ppo import WBCPreservingPPO
++from rsl_rl.modules import ActorCritic
++from rsl_rl.storage import RolloutStorage
++
++
++def observations(n=8):
++    context=torch.zeros(n,5);context[:,0]=1.
++    return TensorDict({'policy':torch.randn(n,531),'critic':torch.randn(n,564),
++        'climb_context':context,'wbc_teacher_weight':torch.ones(n,1)},batch_size=[n])
++
++
++def policy_pair(obs):
++    groups={'policy':['policy'],'critic':['critic']}
++    kwargs={'actor_hidden_dims':[128]*3,'critic_hidden_dims':[128]*3,'activation':'elu'}
++    source=ActorCritic({'policy':obs['policy'][:,:300],'critic':obs['critic'][:,:333]},groups,12,**kwargs)
++    policy=FrozenWBCActorCritic(obs,groups,12,**kwargs)
++    policy.initialize_from_wbc(source.state_dict())
++    return source,policy
++
++
++class StabilityTests(unittest.TestCase):
++    def test_gate_suppresses_flat_and_slews_without_touching_other_envs(self):
++        s=StabilitySpec().validate()
++        scan=torch.zeros(2,231);scan[1,0]=.3
++        torch.testing.assert_close(terrain_gate(scan,s),torch.tensor([0.,1.]))
++        gate=slew_gate(torch.tensor([0.,.5]),torch.tensor([1.,0.]),.02,s)
++        torch.testing.assert_close(gate,torch.tensor([.02,.48]))
++        for _ in range(200):gate=slew_gate(gate,torch.tensor([1.,0.]),.02,s)
++        torch.testing.assert_close(gate,torch.tensor([1.,0.]))
++        for bad in [StabilitySpec(gate_rate=-1),StabilitySpec(flat_residual_limit=3.),
++                    StabilitySpec(roll_limit=float('nan'))]:
++            with self.assertRaises(ValueError):bad.validate()
++
++    def test_each_new_stability_condition_can_prevent_completion(self):
++        s=StabilitySpec()
++        args=[torch.ones(10,dtype=torch.bool)]+[torch.zeros(10) for _ in range(8)]
++        for col,bad in enumerate([.11,.13,.04,.09,.21,.06,.26,.03],start=1):
++            args[col][col]=bad
++        args[0][9]=False
++        result=stable_stance(*args[:1],*args[1:9],s)
++        self.assertEqual(result.tolist(),[True]+[False]*9)
++
++    def test_three_second_dwell_then_five_second_hold_never_hides_a_loss(self):
++        count=torch.zeros(2,dtype=torch.long)
++        completed=torch.zeros(2,dtype=torch.bool)
++        at=torch.full((2,),-1,dtype=torch.long)
++        failed=completed.clone()
++        for step in range(400):
++            stable=torch.ones(2,dtype=torch.bool)
++            if step==200:stable[1]=False
++            count,completed,at,failed,success=completion_state(count,completed,at,failed,
++                stable,torch.zeros(2,dtype=torch.bool),torch.full((2,),step),.02,3.,5.)
++            if step==148:self.assertFalse(completed.any())
++            if step==149:
++                self.assertTrue(completed.all());self.assertFalse(success.any())
++                self.assertEqual(at.tolist(),[149,149])
++            if step<399:self.assertFalse(success.any())
++        self.assertEqual(success.tolist(),[True,False])
++        self.assertEqual(failed.tolist(),[False,True])
++
++    def test_dwell_resets_on_interruption_before_completion(self):
++        count=torch.zeros(1,dtype=torch.long);completed=torch.zeros(1,dtype=torch.bool)
++        at=torch.full((1,),-1,dtype=torch.long);failed=completed.clone()
++        for step in range(200):
++            stable=torch.tensor([step!=100])
++            count,completed,at,failed,_=completion_state(count,completed,at,failed,stable,
++                torch.zeros(1,dtype=torch.bool),torch.tensor([step]),.02,3.,0.)
++        self.assertFalse(completed.any());self.assertEqual(count.item(),99)
++
++    def test_wbc_initial_actions_and_critic_values_preserved(self):
++        obs=observations();source,policy=policy_pair(obs)
++        base={'policy':obs['policy'][:,:300],'critic':obs['critic'][:,:333]}
++        torch.testing.assert_close(policy.act_inference(obs),source.act_inference(base),rtol=0,atol=0)
++        torch.testing.assert_close(policy.evaluate(obs),source.evaluate(base),rtol=0,atol=0)
++        self.assertTrue(all(not p.requires_grad for p in policy.actor.base.parameters()))
++        self.assertTrue(all(p.requires_grad for p in policy.critic.base.parameters()))
++        self.assertEqual(policy.get_actor_obs(obs).shape,(8,536))
++        self.assertEqual(policy.get_critic_obs(obs).shape,(8,569))
++
++    def test_residual_bounds_and_teacher_loss_mask(self):
++        obs=observations();_,policy=policy_pair(obs)
++        with torch.no_grad():policy.actor.correction[-1].bias.fill_(100.)
++        teacher=policy.actor.base(obs['policy'][:,:300])
++        flat=policy.act_inference(obs)-teacher
++        self.assertLessEqual(flat.abs().max().item(),.100001)
++        obs['climb_context'][:,4]=1.
++        stairs=policy.act_inference(obs)-teacher
++        self.assertLessEqual(stairs.abs().max().item(),2.000001)
++        self.assertGreater(stairs.abs().min().item(),1.99)
++        self.assertGreater(policy.teacher_loss(obs,policy.act_inference(obs)).item(),0.)
++        obs['wbc_teacher_weight'].zero_()
++        self.assertEqual(policy.teacher_loss(obs,policy.act_inference(obs)).item(),0.)
++
++    def test_actual_ppo_update_preserves_teacher_and_trains_residual(self):
++        torch.manual_seed(9)
++        obs=observations();_,policy=policy_pair(obs)
++        with torch.no_grad():policy.actor.correction[-1].bias.fill_(.4)
++        before={k:v.clone() for k,v in policy.actor.base.state_dict().items()}
++        residual=policy.actor.correction[-1].weight.detach().clone()
++        storage=RolloutStorage('rl',8,4,obs,[12],'cpu')
++        algo=WBCPreservingPPO(policy,storage,num_learning_epochs=2,num_mini_batches=2,
++            learning_rate=1.e-4,desired_kl=.01,schedule='adaptive',device='cpu')
++        frozen_ids={id(p) for p in policy.actor.base.parameters()}
++        self.assertFalse(any(id(p) in frozen_ids for g in algo.optimizer.param_groups for p in g['params']))
++        with torch.inference_mode():
++            for _ in range(4):
++                algo.act(obs)
++                algo.process_env_step(obs,torch.randn(8),torch.zeros(8,dtype=torch.bool),{})
++            algo.compute_returns(obs)
++        losses=algo.update()
++        self.assertLessEqual(algo.learning_rate,3.e-4)
++        self.assertGreater(losses['wbc_teacher'],0.)
++        self.assertTrue(all(torch.isfinite(torch.tensor(x)) for x in losses.values()))
++        for k,v in policy.actor.base.state_dict().items():
++            torch.testing.assert_close(v,before[k],rtol=0,atol=0)
++        self.assertGreater((policy.actor.correction[-1].weight-residual).abs().max().item(),0.)
++        _,restored=policy_pair(obs)
++        restored.load_state_dict(policy.state_dict())
++        torch.testing.assert_close(restored.act_inference(obs),policy.act_inference(obs),rtol=0,atol=0)
++
++    def test_adaptive_lr_stays_capped_when_actor_kl_is_small(self):
++        obs=observations();_,policy=policy_pair(obs)
++        algo=WBCPreservingPPO(policy,RolloutStorage('rl',8,4,obs,[12],'cpu'),
++            num_learning_epochs=5,num_mini_batches=4,learning_rate=1.e-4,
++            desired_kl=10.,schedule='adaptive',max_learning_rate=2.e-4,device='cpu')
++        with torch.inference_mode():
++            for _ in range(4):
++                algo.act(obs)
++                algo.process_env_step(obs,torch.randn(8),torch.zeros(8,dtype=torch.bool),{})
++            algo.compute_returns(obs)
++        algo.update()
++        self.assertLessEqual(algo.learning_rate,2.e-4)
++        self.assertTrue(all(g['lr']<=2.e-4 for g in algo.optimizer.param_groups))
++
++
++if __name__=='__main__':unittest.main()
+--- a/train.py
++++ b/train.py
+@@ -6,7 +6,7 @@
+ from bootstrap import activate, ROOT
+ import bootstrap
+ activate()
+-from climb.core import StairSpec
++from climb.core import StairSpec, StabilitySpec
+ from climb.contract import verify_reference, validate_wbc_checkpoint, validate_climb_checkpoint, write_run_contract, sha256
+ 
+ 
+@@ -18,6 +18,7 @@
+     source.add_argument('--resume',type=Path,help='Exact Climb checkpoint; restores optimizer and curriculum')
+     source.add_argument('--smoke',action='store_true',help='Untrained random-network engineering check only')
+     p.add_argument('--config',type=Path,default=ROOT/'config/stairs.json')
++    p.add_argument('--stability-config',type=Path,default=ROOT/'config/stability.json')
+     p.add_argument('--num-envs',type=int,default=1024)
+     p.add_argument('--iterations',type=int,default=10000)
+     p.add_argument('--seed',type=int,default=42)
+@@ -27,13 +28,15 @@
+     AppLauncher.add_app_launcher_args(p)
+     args=p.parse_args()
+     spec=StairSpec(**json.loads(args.config.read_text())).validate()
++    stability=StabilitySpec(**json.loads(args.stability_config.read_text())).validate()
++    if spec.hold_seconds<3.:p.error('Stability-v4 requires at least 3 seconds of continuous stable stance')
+     if args.num_envs<1 or args.iterations<1: p.error('Positive envs/iterations required')
+     if args.smoke and (args.num_envs>16 or args.iterations>2):
+         p.error('--smoke is limited to <=16 environments and <=2 iterations')
+     verify_reference()
+     provenance=validate_wbc_checkpoint(args.init_from) if args.init_from else {'mode':'random_network_smoke'}
+     if args.resume:
+-        checkpoint=validate_climb_checkpoint(args.resume,spec.to_dict())
++        checkpoint=validate_climb_checkpoint(args.resume,spec.to_dict(),stability.to_dict())
+         provenance={'mode':'resume_climb','path':str(checkpoint),'sha256':sha256(checkpoint)}
+     args.enable_cameras=args.enable_cameras or args.video
+     app=AppLauncher(args)
+@@ -50,13 +53,15 @@
+         from climb.env import ClimbEnv
+ 
+         cfg=ClimbEnvCfg();cfg.stair_spec=spec.to_dict()
++        cfg.stability_spec=stability.to_dict()
+         cfg.terrain.terrain_generator=generator(spec,args.seed)
+         cfg.scene.num_envs=args.num_envs;cfg.seed=args.seed;cfg.sim.device=args.device or 'cuda:0'
+         agent=ClimbRunnerCfg();agent.seed=args.seed;agent.device=cfg.sim.device
++        agent.configure_stability(stability.to_dict())
+         agent.max_iterations=args.iterations
+         logdir=args.output.resolve()/(datetime.now().strftime('%Y-%m-%d_%H-%M-%S_%f')+('_'+args.run_name if args.run_name else ''))
+         logdir.mkdir(parents=True,exist_ok=False)
+-        write_run_contract(logdir/'params',spec.to_dict(),provenance)
++        write_run_contract(logdir/'params',spec.to_dict(),provenance,stability.to_dict())
+         # Freeze the exact candidate sources used for this run.
+         import tarfile
+         with tarfile.open(logdir/'params/climb-source.tar.gz','w:gz') as archive:
+@@ -73,10 +78,14 @@
+                 step_trigger=lambda s:s%5000==0,video_length=1500,disable_logger=True)
+         wrapped=RslRlVecEnvWrapper(env,clip_actions=agent.clip_actions)
+ 
++        frozen_actor_snapshot={}
+         class ClimbRunner(OnPolicyRunner):
+             def save(self,path,infos=None):
++                for name,value in self.alg.policy.actor.base.state_dict().items():
++                    torch.testing.assert_close(value,frozen_actor_snapshot[name],rtol=0,atol=0)
+                 info=dict(infos or {})
+                 info['climb_curriculum']=raw.curriculum_state()
++                info['frozen_actor_unchanged']=True
+                 super().save(path,infos=info)
+ 
+         runner=ClimbRunner(wrapped,agent.to_dict(),log_dir=str(logdir),device=agent.device)
+@@ -100,6 +109,10 @@
+         elif args.resume:
+             info=runner.load(str(checkpoint),load_optimizer=True)
+             raw.restore_curriculum(info['climb_curriculum'])
++            runner.alg.learning_rate=runner.alg.optimizer.param_groups[0]['lr']
++            runner.current_learning_iteration+=1
++        frozen_actor_snapshot={name:value.detach().clone()
++            for name,value in runner.alg.policy.actor.base.state_dict().items()}
+         # Preserve actual route progress: randomized episode lengths would corrupt
+         # completion-based curricula and timeout statistics at startup.
+         wrapped.reset()
+@@ -107,6 +120,7 @@
+         runner.learn(num_learning_iterations=args.iterations,init_at_random_ep_len=False)
+         (logdir/'completed.json').write_text(json.dumps({'engineering_smoke':args.smoke or (args.iterations<=2 and args.num_envs<=16),
+             'iterations_requested':args.iterations,'num_envs':args.num_envs,
++            'frozen_actor_unchanged':True,'task_schema':'go2-piper-climb-frozen-wbc-stability-v4',
+             'capability_validated':False,'output':str(logdir)},indent=2)+'\n')
+     except Exception:
+         import traceback

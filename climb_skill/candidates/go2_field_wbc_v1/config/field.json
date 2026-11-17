@@ -1,0 +1,43 @@
+{
+  "upstream_revision": "5e1f4136f7fec9dac2741add63ca58d32090666f",
+  "termination": {
+    "roll": 1.4,
+    "pitch": 1.6,
+    "contact_bodies": [],
+    "min_ground_clearance": null
+  },
+  "reward_scales": {
+    "tracking_lin_vel": 1.0,
+    "tracking_ang_vel": 1.0,
+    "energy_substeps": -2e-07,
+    "torques": -1e-07,
+    "stand_still": -1.0,
+    "dof_error_named": -1.0,
+    "dof_error": -0.005,
+    "collision": -0.05,
+    "lazy_stop": -3.0,
+    "exceed_dof_pos_limits": -0.1,
+    "exceed_torque_limits_l1norm": -0.1,
+    "penetrate_depth": -0.05
+  },
+  "tracking_sigma": 0.25,
+  "soft_torque_limit": 0.9,
+  "lin_cmd_cutoff": 0.2,
+  "ang_cmd_cutoff": 0.2,
+  "penetrate_depth_threshold_harder": 100.0,
+  "penetrate_depth_threshold_easier": 200.0,
+  "residual_distance": 0.05,
+  "initial_max_stage": 2,
+  "encoder_hidden_dims": [
+    128,
+    64
+  ],
+  "encoder_output_size": 32,
+  "encoder_activation": "CELU",
+  "entropy_coef": 0.0,
+  "clip_min_std": 0.2,
+  "learning_rate": 0.0001,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "curriculum": "per_episode_passed_flight_and_normalized_edge_penetration"
+}

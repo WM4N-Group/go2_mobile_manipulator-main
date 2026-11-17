@@ -1,0 +1,245 @@
+test_front_feet_only_and_airborne_do_not_succeed (test_climb.CompletionTests.test_front_feet_only_and_airborne_do_not_succeed) ... ok
+test_progress_is_signed_and_bounded (test_climb.CompletionTests.test_progress_is_signed_and_bounded) ... ok
+test_stillness_must_be_continuous_and_local (test_climb.CompletionTests.test_stillness_must_be_continuous_and_local) ... ok
+test_reference_and_selected_arm_observation_origin_preserved (test_climb.ContractTests.test_reference_and_selected_arm_observation_origin_preserved) ... ok
+test_same_size_but_different_observation_contract_rejected (test_climb.ContractTests.test_same_size_but_different_observation_contract_rejected) ... ok
+test_exact_stage_heights_and_continuous_stair_geometry (test_climb.GeometryTests.test_exact_stage_heights_and_continuous_stair_geometry) ... ok
+test_invalid_and_oversized_stairs_rejected (test_climb.GeometryTests.test_invalid_and_oversized_stairs_rejected) ... ok
+test_edge_penalty_requires_support_and_active_riser (test_climb.ParkourTests.test_edge_penalty_requires_support_and_active_riser) ... ok
+test_goal_velocity_rejects_sideways_backwards_and_excess_speed (test_climb.ParkourTests.test_goal_velocity_rejects_sideways_backwards_and_excess_speed) ... ok
+test_height_scan_translation_invariance_and_invalid_rays (test_climb.ParkourTests.test_height_scan_translation_invariance_and_invalid_rays) ... ok
+test_old_climb_checkpoint_contract_rejected (test_climb.ParkourTests.test_old_climb_checkpoint_contract_rejected) ... ok
+test_outcome_curriculum_promote_demote_clamp_and_incomplete (test_climb.ParkourTests.test_outcome_curriculum_promote_demote_clamp_and_incomplete) ... ok
+test_stair_count_and_height_progress_together (test_climb.ParkourTests.test_stair_count_and_height_progress_together) ... ok
+test_transfer_preserves_wbc_actions_values_and_learns_terrain (test_climb.ParkourTests.test_transfer_preserves_wbc_actions_values_and_learns_terrain) ... ok
+test_all_bundled_contracts_and_arbitrary_checkpoint_names (test_reference_selection.ReferenceSelectionTests.test_all_bundled_contracts_and_arbitrary_checkpoint_names) ... ok
+test_unmatched_pd_rejected_and_explicit_matching_source_supported (test_reference_selection.ReferenceSelectionTests.test_unmatched_pd_rejected_and_explicit_matching_source_supported) ... ok
+test_actual_ppo_update_preserves_teacher_and_trains_residual (test_stability.StabilityTests.test_actual_ppo_update_preserves_teacher_and_trains_residual) ... ok
+test_adaptive_lr_stays_capped_when_actor_kl_is_small (test_stability.StabilityTests.test_adaptive_lr_stays_capped_when_actor_kl_is_small) ... ok
+test_dwell_resets_on_interruption_before_completion (test_stability.StabilityTests.test_dwell_resets_on_interruption_before_completion) ... ok
+test_each_new_stability_condition_can_prevent_completion (test_stability.StabilityTests.test_each_new_stability_condition_can_prevent_completion) ... ok
+test_gate_suppresses_flat_and_slews_without_touching_other_envs (test_stability.StabilityTests.test_gate_suppresses_flat_and_slews_without_touching_other_envs) ... ok
+test_residual_bounds_and_teacher_loss_mask (test_stability.StabilityTests.test_residual_bounds_and_teacher_loss_mask) ... ok
+test_three_second_dwell_then_five_second_hold_never_hides_a_loss (test_stability.StabilityTests.test_three_second_dwell_then_five_second_hold_never_hides_a_loss) ... ok
+test_wbc_initial_actions_and_critic_values_preserved (test_stability.StabilityTests.test_wbc_initial_actions_and_critic_values_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.930s
+
+OK
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)

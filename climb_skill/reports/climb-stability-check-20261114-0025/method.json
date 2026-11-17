@@ -1,0 +1,100 @@
+{
+  "created_at": "2026-11-14T00:26:03.547275+08:00",
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1300.pt",
+  "checkpoint_sha256": "0d5f1a90b39a6f0460a10fe2ad08d5afead5c70aca7bdad39b1853f02dc9940c",
+  "training_snapshot_sources_checked": 31,
+  "source_mismatches": [],
+  "seed": 10001,
+  "training_left_running": true,
+  "probe": "probe.py",
+  "quality_scope": "Same fixed checkpoint; first complete episode; metrics by route phase, excludes first second; no training source changes",
+  "jobs": [
+    {
+      "name": "batch",
+      "command": [
+        "python",
+        "-u",
+        "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/climb-stability-check-20261114-0025/probe.py",
+        "--checkpoint",
+        "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1300.pt",
+        "--report",
+        "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/climb-stability-check-20261114-0025/batch.json",
+        "--seed",
+        "10001",
+        "--headless",
+        "--device",
+        "cuda:0",
+        "--all-stages",
+        "--episodes",
+        "32"
+      ]
+    },
+    {
+      "name": "video-10cm",
+      "command": [
+        "python",
+        "-u",
+        "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/climb-stability-check-20261114-0025/probe.py",
+        "--checkpoint",
+        "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1300.pt",
+        "--report",
+        "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/climb-stability-check-20261114-0025/video-10cm.json",
+        "--seed",
+        "10001",
+        "--headless",
+        "--device",
+        "cuda:0",
+        "--stage",
+        "0",
+        "--episodes",
+        "1",
+        "--video"
+      ]
+    },
+    {
+      "name": "video-20cm",
+      "command": [
+        "python",
+        "-u",
+        "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/climb-stability-check-20261114-0025/probe.py",
+        "--checkpoint",
+        "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1300.pt",
+        "--report",
+        "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/climb-stability-check-20261114-0025/video-20cm.json",
+        "--seed",
+        "10001",
+        "--headless",
+        "--device",
+        "cuda:0",
+        "--stage",
+        "2",
+        "--episodes",
+        "1",
+        "--video"
+      ]
+    }
+  ],
+  "read_only_diagnostic_scripts": [
+    "probe.py",
+    "probe_eventaudit.py",
+    "probe_nopush.py"
+  ],
+  "extra_jobs": [
+    {
+      "script": "probe_eventaudit.py",
+      "stage": 0,
+      "episodes": 32,
+      "seed": 10001,
+      "report": "push-audit-10cm.json",
+      "change": "pass-through interval event logging only"
+    },
+    {
+      "script": "probe_nopush.py",
+      "stage": 0,
+      "episodes": 32,
+      "seed": 10001,
+      "report": "no-push-10cm.json",
+      "change": "replace only push_robot event function with a no-op after initial reset; preserve interval timer updates, RNG and other physical randomization"
+    }
+  ]
+}

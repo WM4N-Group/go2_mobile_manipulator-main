@@ -1,0 +1,251 @@
+{
+  "created_at": "2026-11-13T20:44:33.551855+08:00",
+  "scope": "configuration audit; no training code or checkpoint edits; proposals not implemented",
+  "checkpoints": {
+    "wbc": {
+      "path": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/third_party/locomotion_policy/logs/rsl_rl/go2_piper_standard_rough/2026-11-12_23-13-46_height_v5_from_v4_4700/model_14999.pt",
+      "sha256": "eaf224d18249cd4919dc21d4b92105f7d4bf27e65ca10566c1ff6352241d9801",
+      "std": [
+        0.5212147235870361,
+        0.5096095204353333,
+        0.5001874566078186,
+        0.5052095651626587,
+        0.6024651527404785,
+        0.5477750301361084,
+        0.5276840329170227,
+        0.5015463829040527,
+        0.5539025664329529,
+        0.5463165044784546,
+        0.6112262606620789,
+        0.576784610748291
+      ],
+      "std_mean": 0.5419934988021851,
+      "std_min": 0.5001874566078186,
+      "std_max": 0.6112262606620789,
+      "optimizer_learning_rates": [
+        0.00038443359375000017
+      ]
+    },
+    "climb9999": {
+      "path": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_13-34-31_527255_v5_stairs/model_9999.pt",
+      "sha256": "24ad07810cf4716081193e6252fa872d433ae50ef4c1ef592f4b64c6a5be0900",
+      "std": [
+        0.43627581000328064,
+        0.4808831214904785,
+        0.3529742956161499,
+        0.4556526243686676,
+        0.4710426330566406,
+        0.5450385212898254,
+        0.3211745321750641,
+        0.5693233013153076,
+        0.45210766792297363,
+        0.5704591870307922,
+        0.36141833662986755,
+        0.4338701367378235
+      ],
+      "std_mean": 0.45418500900268555,
+      "std_min": 0.3211745321750641,
+      "std_max": 0.5704591870307922,
+      "optimizer_learning_rates": [
+        1e-05
+      ]
+    }
+  },
+  "active_source_hashes": {
+    "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/climb/env.py": "c058f56ee9cec8517486003fa727ab365fe4e72a66e2a6a06a02a2b8a9431b13",
+    "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/climb/policy.py": "8afc35debeafa5fc97879349173ade2f970d72c3be0d8ec64aa34dd844d8d06c",
+    "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/climb/rewards.py": "4d8d79bdf9c4ce7b1dd7c14bf25ac6fbedbfb26326f650bfb52960241ddce284",
+    "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/climb/config.py": "b8353dc7274ddc3f1d964fbfd71b5bc64bcf92631c8053ea7450c1032e238ae8",
+    "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/climb/core.py": "2abea6e5e4c89bf8e560097cd87f782d2ae704fadca65131eca463666b029259",
+    "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/train.py": "c743c2b2199f99d3e006172aff3d6fed94219c3efab6bd37170d19b24dea912d",
+    "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/runtime/IsaacLab-2.3.2/source/isaaclab/isaaclab/envs/direct_rl_env.py": "3a7573303d83ec8c816d11ca6e8c8997c92f6765ae5d2e0d2a369e65d2cec3c0",
+    "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/runtime/train-env/lib/python3.11/site-packages/rsl_rl/algorithms/ppo.py": "d29059c6cbb55a0ed14c85a919c6c5d8811801056624f0a881d8cb18104841ac"
+  },
+  "randomization": {
+    "physics_material": {
+      "func": "isaaclab.envs.mdp.events:randomize_rigid_body_material",
+      "mode": "startup",
+      "interval_range_s": "null",
+      "params": {
+        "static_friction_range": [
+          "0.2",
+          "1.25"
+        ],
+        "dynamic_friction_range": [
+          "0.2",
+          "1.25"
+        ],
+        "restitution_range": [
+          "0.0",
+          "0.1"
+        ],
+        "num_buckets": "64"
+      }
+    },
+    "base_com": {
+      "func": "isaaclab.envs.mdp.events:randomize_rigid_body_com",
+      "mode": "startup",
+      "interval_range_s": "null",
+      "params": {
+        "com_range": {
+          "x": [
+            "-0.03",
+            "0.03"
+          ],
+          "y": [
+            "-0.03",
+            "0.03"
+          ],
+          "z": [
+            "-0.03",
+            "0.03"
+          ]
+        }
+      }
+    },
+    "add_base_mass": {
+      "func": "isaaclab.envs.mdp.events:randomize_rigid_body_mass",
+      "mode": "startup",
+      "interval_range_s": "null",
+      "params": {
+        "mass_distribution_params": [
+          "-2.0",
+          "10.0"
+        ],
+        "operation": "add"
+      }
+    },
+    "scale_all_link_masses": {
+      "func": "isaaclab.envs.mdp.events:randomize_rigid_body_mass",
+      "mode": "startup",
+      "interval_range_s": "null",
+      "params": {
+        "mass_distribution_params": [
+          "0.9",
+          "1.1"
+        ],
+        "operation": "scale"
+      }
+    },
+    "base_external_force_torque": {
+      "func": "isaaclab.envs.mdp.events:apply_external_force_torque",
+      "mode": "reset",
+      "interval_range_s": "null",
+      "params": {
+        "force_range": [
+          "-5.0",
+          "5.0"
+        ],
+        "torque_range": [
+          "-5.0",
+          "5.0"
+        ]
+      }
+    },
+    "randomize_joint_parameters": {
+      "func": "locomanipulation_teleop_isaaclab.tasks.legacy7999_events:randomize_joint_parameters",
+      "mode": "reset",
+      "interval_range_s": "null",
+      "params": {
+        "friction_distribution_params": [
+          "0.8",
+          "1.2"
+        ],
+        "armature_distribution_params": [
+          "0.8",
+          "1.2"
+        ],
+        "operation": "scale",
+        "distribution": "uniform"
+      }
+    },
+    "actuator_gains": {
+      "func": "isaaclab.envs.mdp.events:randomize_actuator_gains",
+      "mode": "reset",
+      "interval_range_s": "null",
+      "params": {
+        "stiffness_distribution_params": [
+          "0.8",
+          "1.2"
+        ],
+        "damping_distribution_params": [
+          "0.8",
+          "1.2"
+        ],
+        "operation": "scale",
+        "distribution": "uniform"
+      }
+    },
+    "push_robot": {
+      "func": "isaaclab.envs.mdp.events:push_by_setting_velocity",
+      "mode": "interval",
+      "interval_range_s": [
+        "10.0",
+        "15.0"
+      ],
+      "params": {
+        "velocity_range": {
+          "x": [
+            "-0.5",
+            "0.5"
+          ],
+          "y": [
+            "-0.5",
+            "0.5"
+          ],
+          "z": [
+            "-0.5",
+            "0.5"
+          ],
+          "roll": [
+            "-0.5",
+            "0.5"
+          ],
+          "pitch": [
+            "-0.5",
+            "0.5"
+          ],
+          "yaw": [
+            "-0.5",
+            "0.5"
+          ]
+        }
+      }
+    }
+  },
+  "observation_noise": {
+    "class_type": "isaaclab.utils.noise.noise_model:NoiseModelWithAdditiveBias",
+    "noise_cfg": {
+      "func": "isaaclab.utils.noise.noise_model:gaussian_noise",
+      "operation": "add",
+      "mean": "0.0",
+      "std": "0.02"
+    },
+    "func": "null",
+    "bias_noise_cfg": {
+      "func": "isaaclab.utils.noise.noise_model:gaussian_noise",
+      "operation": "abs",
+      "mean": "0.0",
+      "std": "0.001"
+    },
+    "sample_bias_per_component": "true"
+  },
+  "action_noise": {
+    "class_type": "isaaclab.utils.noise.noise_model:NoiseModelWithAdditiveBias",
+    "noise_cfg": {
+      "func": "isaaclab.utils.noise.noise_model:gaussian_noise",
+      "operation": "add",
+      "mean": "0.0",
+      "std": "0.05"
+    },
+    "func": "null",
+    "bias_noise_cfg": {
+      "func": "isaaclab.utils.noise.noise_model:gaussian_noise",
+      "operation": "abs",
+      "mean": "0.0",
+      "std": "0.015"
+    },
+    "sample_bias_per_component": "true"
+  },
+  "evidence_report": "../climb-final-check-20261113-202505/REPORT_CN.md"
+}

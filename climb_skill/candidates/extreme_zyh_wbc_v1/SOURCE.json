@@ -1,0 +1,21 @@
+{
+  "schema": "extreme-zyh-wbc-adaptation-v1",
+  "parent_project": "../..",
+  "parent_candidate": "../go2_field_wbc_v1",
+  "extreme_parkour": {
+    "repository": "https://github.com/chengxuxin/extreme-parkour",
+    "revision": "d2ffe27ba59a3229fad22a9fc94c38010bb1f519"
+  },
+  "zyh": {
+    "root": "/mnt/miaojigui/zyh/climb_skill",
+    "branch": "zyh",
+    "head": "340d7d8b0fffbf3c566e503a919c8a92393c5cbe",
+    "primary_snapshot": "outputs/V1/train-20261019-110256-00f00wtw/source",
+    "config": "outputs/V1/train-20261019-110256-00f00wtw/config.json",
+    "references_manifest": "upstream/zyh-references.json",
+    "model800_used_as_weights": false,
+    "primary_version": "V1"
+  },
+  "parent_candidate_sha256": "f630d2da7c2eee20c6a20896f726519137921d51ef91b150bbc6d06f26f6a411",
+  "adaptation": "Extreme reward functions and termination; user-selected zyh V1 AMP/shared-phase reference, flat stability, motion quality and PPO configuration. Retain original WBC control and walking initialization. Independent candidate; no long training launched."
+}

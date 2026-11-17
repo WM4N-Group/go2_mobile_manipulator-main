@@ -1,0 +1,305 @@
+{
+  "old_successes": 5,
+  "new_successes": 31,
+  "episodes": 32,
+  "landing_steps_match": 32,
+  "completion_steps_match": 31,
+  "pairwise": [
+    {
+      "env": 0,
+      "old_landing": 336,
+      "new_landing": 336,
+      "old_completion": 502,
+      "new_completion": 502,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 1,
+      "old_landing": 358,
+      "new_landing": 358,
+      "old_completion": 546,
+      "new_completion": 546,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 2,
+      "old_landing": 339,
+      "new_landing": 339,
+      "old_completion": 524,
+      "new_completion": 524,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 3,
+      "old_landing": 338,
+      "new_landing": 338,
+      "old_completion": 504,
+      "new_completion": 504,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 4,
+      "old_landing": 317,
+      "new_landing": 317,
+      "old_completion": 487,
+      "new_completion": 487,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 5,
+      "old_landing": 317,
+      "new_landing": 317,
+      "old_completion": 503,
+      "new_completion": 503,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 6,
+      "old_landing": 357,
+      "new_landing": 357,
+      "old_completion": 524,
+      "new_completion": 524,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 7,
+      "old_landing": 341,
+      "new_landing": 341,
+      "old_completion": 519,
+      "new_completion": 519,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 8,
+      "old_landing": 338,
+      "new_landing": 338,
+      "old_completion": 514,
+      "new_completion": 514,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 9,
+      "old_landing": 352,
+      "new_landing": 352,
+      "old_completion": 524,
+      "new_completion": 524,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 10,
+      "old_landing": 339,
+      "new_landing": 339,
+      "old_completion": 543,
+      "new_completion": 543,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 11,
+      "old_landing": 354,
+      "new_landing": 354,
+      "old_completion": 701,
+      "new_completion": 703,
+      "landing_matches": true,
+      "completion_matches": false
+    },
+    {
+      "env": 12,
+      "old_landing": 320,
+      "new_landing": 320,
+      "old_completion": 488,
+      "new_completion": 488,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 13,
+      "old_landing": 359,
+      "new_landing": 359,
+      "old_completion": 523,
+      "new_completion": 523,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 14,
+      "old_landing": 357,
+      "new_landing": 357,
+      "old_completion": 533,
+      "new_completion": 533,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 15,
+      "old_landing": 355,
+      "new_landing": 355,
+      "old_completion": 526,
+      "new_completion": 526,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 16,
+      "old_landing": 335,
+      "new_landing": 335,
+      "old_completion": 673,
+      "new_completion": 673,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 17,
+      "old_landing": 338,
+      "new_landing": 338,
+      "old_completion": 508,
+      "new_completion": 508,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 18,
+      "old_landing": 338,
+      "new_landing": 338,
+      "old_completion": 503,
+      "new_completion": 503,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 19,
+      "old_landing": 353,
+      "new_landing": 353,
+      "old_completion": 532,
+      "new_completion": 532,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 20,
+      "old_landing": 340,
+      "new_landing": 340,
+      "old_completion": 517,
+      "new_completion": 517,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 21,
+      "old_landing": 355,
+      "new_landing": 355,
+      "old_completion": 529,
+      "new_completion": 529,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 22,
+      "old_landing": 337,
+      "new_landing": 337,
+      "old_completion": 508,
+      "new_completion": 508,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 23,
+      "old_landing": 354,
+      "new_landing": 354,
+      "old_completion": 534,
+      "new_completion": 534,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 24,
+      "old_landing": 355,
+      "new_landing": 355,
+      "old_completion": 547,
+      "new_completion": 547,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 25,
+      "old_landing": 337,
+      "new_landing": 337,
+      "old_completion": 514,
+      "new_completion": 514,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 26,
+      "old_landing": 341,
+      "new_landing": 341,
+      "old_completion": 516,
+      "new_completion": 516,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 27,
+      "old_landing": 338,
+      "new_landing": 338,
+      "old_completion": 660,
+      "new_completion": 660,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 28,
+      "old_landing": 338,
+      "new_landing": 338,
+      "old_completion": 515,
+      "new_completion": 515,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 29,
+      "old_landing": 339,
+      "new_landing": 339,
+      "old_completion": 663,
+      "new_completion": 663,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 30,
+      "old_landing": 323,
+      "new_landing": 323,
+      "old_completion": 490,
+      "new_completion": 490,
+      "landing_matches": true,
+      "completion_matches": true
+    },
+    {
+      "env": 31,
+      "old_landing": 342,
+      "new_landing": 342,
+      "old_completion": 668,
+      "new_completion": 668,
+      "landing_matches": true,
+      "completion_matches": true
+    }
+  ],
+  "successful_episodes_with_push": 26,
+  "episodes_with_push": 27,
+  "recovery_confirmation_latency_seconds": {
+    "min": 1.0199999809265137,
+    "median": 1.159999966621399,
+    "max": 1.3399999141693115
+  },
+  "note": "Same checkpoint/seed/32env and push configuration. Landing/completion timings are checked, not a full physical-state fingerprint match. Earlier resets under the old rule may alter subsequent RNG draws and push magnitudes in other environments; this is not an identical-disturbance trajectory comparison. Recovery latency includes the required 1-second stable confirmation."
+}

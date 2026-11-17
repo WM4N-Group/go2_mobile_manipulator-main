@@ -1,0 +1,21 @@
+{
+  "source_project": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/third_party/locomotion_policy",
+  "snapshot_schema": "selected_by_checkpoint_contract",
+  "purpose": "Source-matched direct-joint Climb warm start; original WBC and frozen v2 unchanged",
+  "reference_files": 67,
+  "supported_bundled_versions": [
+    "v2",
+    "v4",
+    "v5"
+  ],
+  "registry": "WBC_REGISTRY.json",
+  "explicit_source_env": "CLIMB_WBC_REFERENCE",
+  "default_reference": "v5",
+  "legacy_v2_code_archive": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/third_party/locomotion_policy/reports/restore-zero-arm-observation-20261112/before-source.tar.gz",
+  "legacy_v2_active_run_at_creation": "2026-11-12_16-05-14",
+  "bundled_sources": {
+    "v2": "wbc_reference; preserved original snapshot",
+    "v4": "../third_party/locomotion_policy/reports/paired-latest-eval-20261112-223030/v4/snapshot",
+    "v5": "../third_party/locomotion_policy/reports/final-tracking-eval-20261113-131053/v5/snapshot"
+  }
+}

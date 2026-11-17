@@ -1,0 +1,2748 @@
+{
+  "engine": "Isaac",
+  "evaluation_protocol": "go2-piper-climb-eval-recovery-v1",
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v3_video/outputs/2026-11-16_12-07-05_250599_stage_videos/training/2026-11-16_12-08-27_857485_stage_video_segment_000/model_1.pt",
+  "checkpoint_sha256": "a2c0fbb2241ac0f7d00b71ca2654fda8d50af89b45f80eeaa12413e616670fc8",
+  "seed": 160042,
+  "stage": 0,
+  "step_height": 0.1,
+  "stair_count": 1,
+  "stair_spec": {
+    "heights": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "steps": 4,
+    "steps_by_stage": [
+      1,
+      2,
+      3,
+      4,
+      4
+    ],
+    "tread_depth": 0.3,
+    "width": 4.0,
+    "length": 10.0,
+    "approach": 2.0,
+    "spawn_x": 2.0,
+    "landing_margin": 0.65,
+    "hold_seconds": 3.0,
+    "max_speed": 0.25,
+    "heading_range": 0.1,
+    "lateral_range": 0.15,
+    "curriculum": true
+  },
+  "arm_target": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observation_noise": false,
+  "action_noise": false,
+  "physical_randomization": true,
+  "episodes": 32,
+  "successes": 32,
+  "post_success_seconds": 5.0,
+  "strict_completions": 32,
+  "post_success_failures": 0,
+  "missing_terminal": 0,
+  "results": [
+    {
+      "env": 0,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 519,
+      "strict_completion_step": 698,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 63.80657958984375,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 948,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.005028080195188522,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 1,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 519,
+      "strict_completion_step": 697,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 4.059999942779541,
+      "weighted_episode_return": 62.11054611206055,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 947,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004520576912909746,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 2,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 466,
+      "strict_completion_step": 801,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 68.37969970703125,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1051,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004159482195973396,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 3,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 573,
+      "strict_completion_step": 754,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 63.719512939453125,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1004,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.005058701615780592,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 4,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 519,
+      "strict_completion_step": 698,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 4.880000114440918,
+      "weighted_episode_return": 64.43621826171875,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 948,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004180699586868286,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 5,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 518,
+      "strict_completion_step": 841,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 73.85527038574219,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1091,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004687142558395863,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 6,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 519,
+      "strict_completion_step": 698,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 64.30343627929688,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 948,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004794296342879534,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 7,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 519,
+      "strict_completion_step": 764,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 66.92285919189453,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1014,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.005926220212131739,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 8,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 501,
+      "strict_completion_step": 767,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 67.87730407714844,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1017,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.006315801292657852,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 9,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 538,
+      "strict_completion_step": 839,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 72.31005859375,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1089,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.005167948082089424,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 10,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 467,
+      "strict_completion_step": 644,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 4.299999713897705,
+      "weighted_episode_return": 62.479591369628906,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 894,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.00523505499586463,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 11,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 555,
+      "strict_completion_step": 735,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 63.882545471191406,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 985,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004816907458007336,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 12,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 502,
+      "strict_completion_step": 743,
+      "strict_completed": true,
+      "traversal_completed": true,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 68.51627349853516,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 993,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004861124791204929,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 13,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 501,
+      "strict_completion_step": 721,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 60.787757873535156,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 971,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.005251841153949499,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 14,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 590,
+      "strict_completion_step": 769,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 62.35015106201172,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1019,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.005828859284520149,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 15,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 519,
+      "strict_completion_step": 699,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 4.0,
+      "weighted_episode_return": 61.33110809326172,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 949,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004112264607101679,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 16,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 502,
+      "strict_completion_step": 680,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 4.239999771118164,
+      "weighted_episode_return": 63.005001068115234,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 930,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.0043823313899338245,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 17,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 555,
+      "strict_completion_step": 746,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 61.406951904296875,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 996,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.005228040274232626,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 18,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 502,
+      "strict_completion_step": 803,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 72.72122192382812,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1053,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004960118792951107,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 19,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 538,
+      "strict_completion_step": 714,
+      "strict_completed": true,
+      "traversal_completed": true,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 64.56416320800781,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 964,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.005653051193803549,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 20,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 484,
+      "strict_completion_step": 676,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 61.34355926513672,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 926,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004544704686850309,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 21,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 484,
+      "strict_completion_step": 788,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 71.99454498291016,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1038,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.00565662607550621,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 22,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 556,
+      "strict_completion_step": 736,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 63.05034637451172,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 986,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004441902041435242,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 23,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 502,
+      "strict_completion_step": 776,
+      "strict_completed": true,
+      "traversal_completed": true,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 70.50763702392578,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1026,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.00447490718215704,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 24,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 590,
+      "strict_completion_step": 803,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 65.71929931640625,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1053,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.0050078402273356915,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 25,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 519,
+      "strict_completion_step": 768,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 65.81629180908203,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1018,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004929173272103071,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 26,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 484,
+      "strict_completion_step": 731,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 66.15565490722656,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 981,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.006041396874934435,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 27,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 484,
+      "strict_completion_step": 690,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 63.660640716552734,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 940,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.004817427136003971,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 28,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 502,
+      "strict_completion_step": 680,
+      "strict_completed": true,
+      "traversal_completed": true,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 4.460000038146973,
+      "weighted_episode_return": 64.31939697265625,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 930,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.005468274001032114,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 29,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 503,
+      "strict_completion_step": 819,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 71.60826873779297,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1069,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.00653456337749958,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 30,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 518,
+      "strict_completion_step": 851,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 73.97042846679688,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1101,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.00530459126457572,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    },
+    {
+      "env": 31,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 557,
+      "strict_completion_step": 812,
+      "strict_completed": true,
+      "traversal_completed": false,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 66.16702270507812,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1062,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.0042097256518900394,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    }
+  ],
+  "video_fps": null,
+  "video_is_success_selected": false,
+  "note": "One first complete episode per environment; no cherry-picking later auto-resets. Isaac only; not sim2sim acceptance."
+}

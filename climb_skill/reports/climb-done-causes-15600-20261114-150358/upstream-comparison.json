@@ -1,0 +1,41 @@
+{
+  "local": {
+    "contact_termination": {
+      "bodies": [
+        "base",
+        "hip",
+        "thigh",
+        "arm links"
+      ],
+      "force_N": 5,
+      "history_samples": 3
+    },
+    "roll_pitch_rad": [
+      0.8,
+      0.8
+    ],
+    "clearance": "root_z minus local scan mean, threshold 0.08m",
+    "origin": "Inherited from selected V5 WBC via ClimbEnv._get_dones -> super()._get_dones; not required by motor/observation contract."
+  },
+  "extreme_parkour": {
+    "revision": "d2ffe27ba59a3229fad22a9fc94c38010bb1f519",
+    "effective_termination": "Actual check_termination resets zero buffer and ORs timeout/goal, abs roll>1.5, abs pitch>1.5, root world z<-0.25. It does not evaluate contact force, even though config includes terminate_after_contacts_on.",
+    "posture": "Orientation reward uses projected gravity xy squared, enabled only for env_class==17 (parkour flat); other terrain classes set it to zero. Angular velocity, joint deviation, collision, action-rate and other soft costs remain.",
+    "collision": "Soft collision cost on configured thigh/calf, coefficient -10 in base parkour reward scales; no corresponding arm robot."
+  },
+  "robot_parkour_go2_field": {
+    "revision": "5e1f4136f7fec9dac2741add63ca58d32090666f",
+    "effective_termination": "Go2FieldCfg sets terminate_after_contacts_on=[] and inherits termination_terms=[roll,pitch], thresholds1.4/1.6rad; no local-scan 8cm height termination in this config. Go2RoughCfg separately retains base contact termination, so do not generalize Field settings to all tasks.",
+    "posture": "Field reward scales track linear/angular commands, penalize named hip and full joint deviations, nondefault pose at stop, collision, energy/torque/limit excess and volume-point terrain penetration. Explicit orientation reward is absent in this field scales class; not enforcing level body throughout climb.",
+    "collision": "Soft costs on thigh/calf/base, coefficient -0.05 in Go2FieldCfg; penetration depth is velocity-weighted and coefficient -0.05.",
+    "stairs": "Per-step height0.1-0.3m, length0.3-0.5m, number3-19 with curriculum; different from our fixed30cm treads and1/2/3/4/4steps."
+  },
+  "implementation_assessment": "Current Climb borrowed terrain observations and selected reward ideas but retained WBC hard termination unadapted. Preserving original observation/action/motor/PD/delay contracts did not require retaining these task-specific termination rules. This mismatch needs explicit evaluation rather than assuming high-step failures mean irrecoverable falls.",
+  "candidate_direction_not_applied": [
+    "Treat transient hip/thigh contact as soft penalty, avoid immediate low-force reset.",
+    "Use broader climbing posture envelope with explicit severe/sustained failure rules, separate from flat/platform stable-stance objectives.",
+    "Review local-average clearance near risers before using it as immediate failure.",
+    "Arm-specific handling needs independent design because neither upstream reference includes this arm.",
+    "Keep original motor/PD/delay/observation/frozen actor and source references; place future changed task in a separate candidate/run."
+  ]
+}

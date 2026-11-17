@@ -1,0 +1,20 @@
+{
+  "default": "v5",
+  "versions": {
+    "v2": {
+      "reference": "wbc_reference",
+      "hashes": "WBC_REFERENCE_SHA256.json",
+      "contract": "WBC_EXPECTED_CONTRACT.json"
+    },
+    "v4": {
+      "reference": "wbc_versions/v4/reference",
+      "hashes": "wbc_versions/v4/SHA256.json",
+      "contract": "wbc_versions/v4/policy_contract.json"
+    },
+    "v5": {
+      "reference": "wbc_versions/v5/reference",
+      "hashes": "wbc_versions/v5/SHA256.json",
+      "contract": "wbc_versions/v5/policy_contract.json"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "engine": "Isaac",
+  "evaluation_protocol": "go2-piper-climb-eval-recovery-v1",
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v3_video/outputs/2026-11-16_12-07-05_250599_stage_videos/training/2026-11-16_12-08-27_857485_stage_video_segment_000/model_1.pt",
+  "checkpoint_sha256": "a2c0fbb2241ac0f7d00b71ca2654fda8d50af89b45f80eeaa12413e616670fc8",
+  "seed": 160092,
+  "stage": 0,
+  "step_height": 0.1,
+  "stair_count": 1,
+  "stair_spec": {
+    "heights": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "steps": 4,
+    "steps_by_stage": [
+      1,
+      2,
+      3,
+      4,
+      4
+    ],
+    "tread_depth": 0.3,
+    "width": 4.0,
+    "length": 10.0,
+    "approach": 2.0,
+    "spawn_x": 2.0,
+    "landing_margin": 0.65,
+    "hold_seconds": 3.0,
+    "max_speed": 0.25,
+    "heading_range": 0.1,
+    "lateral_range": 0.15,
+    "curriculum": true
+  },
+  "arm_target": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observation_noise": false,
+  "action_noise": false,
+  "physical_randomization": true,
+  "episodes": 1,
+  "successes": 1,
+  "post_success_seconds": 5.0,
+  "strict_completions": 1,
+  "post_success_failures": 0,
+  "missing_terminal": 0,
+  "results": [
+    {
+      "env": 0,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 517,
+      "strict_completion_step": 711,
+      "strict_completed": true,
+      "traversal_completed": true,
+      "curriculum_qualified": true,
+      "max_stable_hold_seconds": 8.0,
+      "weighted_episode_return": 66.0085678100586,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 961,
+      "crossed_edges_by_foot": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "low_crossings_by_foot": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failure_terms": {
+        "roll": false,
+        "pitch": false,
+        "below_world_floor": false,
+        "nonfinite": false
+      },
+      "arm_tracking_max_rad": 0.006252425257116556,
+      "body_contact_peak_N": 0.0,
+      "arm_contact_peak_N": 0.0
+    }
+  ],
+  "video_fps": 25,
+  "video_is_success_selected": false,
+  "note": "One first complete episode per environment; no cherry-picking later auto-resets. Isaac only; not sim2sim acceptance."
+}

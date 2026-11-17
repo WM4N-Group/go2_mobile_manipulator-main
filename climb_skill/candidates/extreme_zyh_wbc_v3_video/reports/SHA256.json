@@ -1,0 +1,20 @@
+{
+  "STAGE_VIDEO_CN.md": "dcca17e89acb64311d3503643adebea2ea2cd5010fed95d612b6814c7a0f50a4",
+  "engineering_video_job/TEST_ONLY.txt": "a203e452e93f260b09110fd23a9ac5e1b409f9c2a117df763169d7b095960b0c",
+  "engineering_video_job/job.json": "1962222b75e7fedc7f1d90b0e2cce8f59a8b85a134f92e362f37cfabab8c33ff",
+  "engineering_video_job/segment_000.json": "b4ca80a4a3291bf83a78499fd4e756947e8fd684390f3a9a6bcd2587ebde64db",
+  "engineering_video_job/segment_000.log": "3c10322601ae09619cf5f2eadbd4f4e0e4efa81af6666c3de44a7f9063acfcbb",
+  "engineering_video_job/stage_0_10cm/evaluation.json": "b02c005db898cff8de86469c148293618f4c112e71ab052d3bc52eef6506402a",
+  "engineering_video_job/stage_0_10cm/evaluation.log": "f9cb8ac28eb357b26f91db5227ef3e06b6c042634a48b920105c4c0e4cd6cf1f",
+  "engineering_video_job/stage_0_10cm/summary.json": "386477bff5a1d6d19d78b9f5054aad18f7198eccaf93aa16ba13a32113f91c42",
+  "engineering_video_job/stage_0_10cm/video.json": "44ebca2608482c7568535542df478a3ad68cbcb6e89972e24db526382ff4e978",
+  "engineering_video_job/stage_0_10cm/video.log": "fcbefdc640ee784517743ccfa92d0e59bb31adeeb57090757c578d2aeb0bf8ca",
+  "engineering_video_job/stage_0_10cm/video_video/rl-video-step-0.mp4": "8e2e0dc1060f87423af4379218d5eb0a4bebcb4c5a78a90ce3a41dc3649a567b",
+  "supervisor-smoke.log": "25ebd86cda457d7e6797ab0f352f55435621fb0104c8fe35040598230e4d94aa",
+  "unchanged-learning-contract.json": "ec6c6c87369a92ea00e22f0e3f6cd4c7f56eb42fade4974ff2ae128bad8f11f0",
+  "unit-tests.log": "e09e5cbb74c3c7f4322c5174c100a7674ab739d6977e9c5edd46a67fd9466cf0",
+  "verification.json": "0e776e747efc963c8d69b6f86e1f968e2623312b7da718242ea03a78e8c7957f",
+  "video-frame-17s.png": "7ab0abfb3b24261badac775305e9ca70babd04ed662f2edb0765d9783141e688",
+  "video-frame-9s.png": "c940916701d2203077b861ee96eb9a37b749bdf1ccef9593b22fe211194d4114",
+  "video-worker-smoke.log": "68c644787b2b146ad9cb148a6d0f94cf44a6414e17eae5ce85821779e9f8db22"
+}

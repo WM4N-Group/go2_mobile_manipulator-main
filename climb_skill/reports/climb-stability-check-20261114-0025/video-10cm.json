@@ -1,0 +1,324 @@
+{
+  "engine": "Isaac",
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1300.pt",
+  "checkpoint_sha256": "0d5f1a90b39a6f0460a10fe2ad08d5afead5c70aca7bdad39b1853f02dc9940c",
+  "seed": 10001,
+  "post_success_seconds": 5.0,
+  "stair_spec": {
+    "heights": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "steps": 4,
+    "steps_by_stage": [
+      1,
+      2,
+      3,
+      4,
+      4
+    ],
+    "tread_depth": 0.3,
+    "width": 4.0,
+    "length": 10.0,
+    "approach": 2.0,
+    "spawn_x": 2.0,
+    "landing_margin": 0.65,
+    "hold_seconds": 3.0,
+    "max_speed": 0.25,
+    "heading_range": 0.1,
+    "lateral_range": 0.15,
+    "promote_episodes": 32,
+    "promote_rate": 0.8,
+    "demote_rate": 0.3,
+    "curriculum": true
+  },
+  "stability_spec": {
+    "residual_limit": 2.0,
+    "flat_residual_limit": 0.1,
+    "gate_rate": 1.0,
+    "recovery_seconds": 2.0,
+    "flat_scan_range": 0.03,
+    "stair_scan_range": 0.15,
+    "teacher_loss_coef": 1.0,
+    "max_learning_rate": 0.0003,
+    "roll_limit": 0.1,
+    "pitch_limit": 0.12,
+    "height_error_limit": 0.03,
+    "linear_speed_limit": 0.08,
+    "angular_speed_limit": 0.2,
+    "foot_slip_limit": 0.05,
+    "leg_posture_rms_limit": 0.25,
+    "contact_force": 5.0,
+    "command_speed_limit": 0.02
+  },
+  "arm_target": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "physical_randomization": true,
+  "observation_noise": false,
+  "action_noise": false,
+  "groups": [
+    {
+      "group": "10cm",
+      "stage": 0,
+      "episodes": 1,
+      "successes": 0,
+      "landed": 1,
+      "strict_completions": 1,
+      "post_success_failures": 1,
+      "failures": 1,
+      "timeouts": 0,
+      "missing_terminal": 0,
+      "quality_by_phase": {
+        "approach": {
+          "samples": 171,
+          "metrics": {
+            "roll_deg": {
+              "mean": -2.0727438926696777,
+              "rms": 2.294508695602417,
+              "abs_max": 3.5617122650146484
+            },
+            "pitch_deg": {
+              "mean": -1.1487505435943604,
+              "rms": 1.9950361251831055,
+              "abs_max": 4.279069423675537
+            },
+            "height_clearance_m": {
+              "mean": 0.2859537601470947,
+              "rms": 0.28597280383110046,
+              "abs_max": 0.29209378361701965
+            },
+            "contact_foot_slip_mps": {
+              "mean": 0.03675923869013786,
+              "rms": 0.07503815740346909,
+              "abs_max": 0.8427696824073792
+            },
+            "linear_speed_mps": {
+              "mean": 0.36166253685951233,
+              "rms": 0.37193137407302856,
+              "abs_max": 0.49545562267303467
+            },
+            "angular_speed_radps": {
+              "mean": 0.19836632907390594,
+              "rms": 0.22436775267124176,
+              "abs_max": 0.521115243434906
+            },
+            "leg_posture_rms_rad": {
+              "mean": 0.1435946375131607,
+              "rms": 0.1466405987739563,
+              "abs_max": 0.19426605105400085
+            },
+            "action_delta_rms": {
+              "mean": 0.2539246678352356,
+              "rms": 0.3151922821998596,
+              "abs_max": 0.8311756253242493
+            },
+            "residual_gate": {
+              "mean": 0.3498685657978058,
+              "rms": 0.4543546438217163,
+              "abs_max": 0.6238443851470947
+            }
+          }
+        },
+        "ascend": {
+          "samples": 114,
+          "metrics": {
+            "roll_deg": {
+              "mean": -2.3823137283325195,
+              "rms": 3.2804129123687744,
+              "abs_max": 7.7312235832214355
+            },
+            "pitch_deg": {
+              "mean": -4.842851638793945,
+              "rms": 5.126457691192627,
+              "abs_max": 7.592438697814941
+            },
+            "height_clearance_m": {
+              "mean": 0.27314844727516174,
+              "rms": 0.2733609080314636,
+              "abs_max": 0.29349181056022644
+            },
+            "contact_foot_slip_mps": {
+              "mean": 0.07758904993534088,
+              "rms": 0.13297174870967865,
+              "abs_max": 0.9703286290168762
+            },
+            "linear_speed_mps": {
+              "mean": 0.5271890163421631,
+              "rms": 0.53171706199646,
+              "abs_max": 0.7023847103118896
+            },
+            "angular_speed_radps": {
+              "mean": 0.401843398809433,
+              "rms": 0.44346362352371216,
+              "abs_max": 0.9292980432510376
+            },
+            "leg_posture_rms_rad": {
+              "mean": 0.22078187763690948,
+              "rms": 0.2246718406677246,
+              "abs_max": 0.33298587799072266
+            },
+            "action_delta_rms": {
+              "mean": 0.4544944763183594,
+              "rms": 0.5160143971443176,
+              "abs_max": 1.3531442880630493
+            },
+            "residual_gate": {
+              "mean": 0.9673073887825012,
+              "rms": 0.9710960388183594,
+              "abs_max": 1.0
+            }
+          }
+        },
+        "recover": {
+          "samples": 21,
+          "metrics": {
+            "roll_deg": {
+              "mean": -1.0369141101837158,
+              "rms": 1.417720913887024,
+              "abs_max": 3.0408132076263428
+            },
+            "pitch_deg": {
+              "mean": 0.2799609303474426,
+              "rms": 0.9105463027954102,
+              "abs_max": 2.4634945392608643
+            },
+            "height_clearance_m": {
+              "mean": 0.2930767834186554,
+              "rms": 0.29311403632164,
+              "abs_max": 0.2986490726470947
+            },
+            "contact_foot_slip_mps": {
+              "mean": 0.04549252986907959,
+              "rms": 0.06063152477145195,
+              "abs_max": 0.1569872349500656
+            },
+            "linear_speed_mps": {
+              "mean": 0.11325304210186005,
+              "rms": 0.159279927611351,
+              "abs_max": 0.44213902950286865
+            },
+            "angular_speed_radps": {
+              "mean": 0.2515720725059509,
+              "rms": 0.27105847001075745,
+              "abs_max": 0.5333735942840576
+            },
+            "leg_posture_rms_rad": {
+              "mean": 0.11256647109985352,
+              "rms": 0.11263749748468399,
+              "abs_max": 0.12099973857402802
+            },
+            "action_delta_rms": {
+              "mean": 0.36279669404029846,
+              "rms": 0.3995705842971802,
+              "abs_max": 0.671934962272644
+            },
+            "residual_gate": {
+              "mean": 0.7519047856330872,
+              "rms": 0.8368620276451111,
+              "abs_max": 1.0
+            }
+          }
+        },
+        "hold": {
+          "samples": 278,
+          "metrics": {
+            "roll_deg": {
+              "mean": -1.370223045349121,
+              "rms": 1.5907057523727417,
+              "abs_max": 3.177251100540161
+            },
+            "pitch_deg": {
+              "mean": 0.7955272197723389,
+              "rms": 0.9837470054626465,
+              "abs_max": 2.6088807582855225
+            },
+            "height_clearance_m": {
+              "mean": 0.293880820274353,
+              "rms": 0.2938840985298157,
+              "abs_max": 0.29621219635009766
+            },
+            "contact_foot_slip_mps": {
+              "mean": 0.0009128035744652152,
+              "rms": 0.0013659924734383821,
+              "abs_max": 0.00870424322783947
+            },
+            "linear_speed_mps": {
+              "mean": 0.0049543785862624645,
+              "rms": 0.008420606143772602,
+              "abs_max": 0.07493985444307327
+            },
+            "angular_speed_radps": {
+              "mean": 0.022639334201812744,
+              "rms": 0.0365939624607563,
+              "abs_max": 0.15376748144626617
+            },
+            "leg_posture_rms_rad": {
+              "mean": 0.10773929208517075,
+              "rms": 0.10776558518409729,
+              "abs_max": 0.11568009853363037
+            },
+            "action_delta_rms": {
+              "mean": 0.01033672597259283,
+              "rms": 0.032530803233385086,
+              "abs_max": 0.2968071401119232
+            },
+            "residual_gate": {
+              "mean": 0.12845323979854584,
+              "rms": 0.2690771818161011,
+              "abs_max": 0.8500000238418579
+            }
+          }
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "env": 0,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": false,
+      "failure": true,
+      "timeout": false,
+      "landing_step": 336,
+      "strict_completion_step": 596,
+      "strict_completed": true,
+      "post_success_failed": true,
+      "post_success_steps": 38,
+      "final_stable": false,
+      "phase": 2,
+      "steps": 634,
+      "terminal_diagnostics": {
+        "root_local": [
+          2.59600830078125,
+          -0.0027894973754882812,
+          0.39864909648895264
+        ],
+        "rpy_deg": [
+          -1.8771790266036987,
+          0.9305328130722046,
+          2.8587958812713623
+        ],
+        "height_error_top_m": -0.0013509094715118408,
+        "linear_speed_mps": 0.44213902950286865,
+        "angular_speed_radps": 0.5333735942840576,
+        "contact_foot_slip_mps": 0.037043262273073196,
+        "max_continuous_hold_seconds": 3.740000009536743,
+        "max_forward_m": 2.598438262939453
+      }
+    }
+  ],
+  "note": "First complete episode per environment; deterministic policy; quality excludes first second; no later resets replace failures. Read-only development check; not sim2sim acceptance."
+}

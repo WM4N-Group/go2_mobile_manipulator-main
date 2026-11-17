@@ -1,0 +1,79 @@
+{
+  "engine": "Isaac",
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/stability-v4-20261113-205649/final-resume-runs/2026-11-13_21-22-10_158852_capped_resume_engineering_only/model_2.pt",
+  "checkpoint_sha256": "af78d54d1e7b5134f68a5c62d5c464bf57888a1cb53af1243727e7e3d488a8fc",
+  "seed": 271828,
+  "stage": 0,
+  "step_height": 0.1,
+  "stair_count": 1,
+  "stair_spec": {
+    "heights": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "steps": 4,
+    "steps_by_stage": [
+      1,
+      2,
+      3,
+      4,
+      4
+    ],
+    "tread_depth": 0.3,
+    "width": 4.0,
+    "length": 10.0,
+    "approach": 2.0,
+    "spawn_x": 2.0,
+    "landing_margin": 0.65,
+    "hold_seconds": 3.0,
+    "max_speed": 0.25,
+    "heading_range": 0.1,
+    "lateral_range": 0.15,
+    "promote_episodes": 32,
+    "promote_rate": 0.8,
+    "demote_rate": 0.3,
+    "curriculum": true
+  },
+  "arm_target": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observation_noise": false,
+  "action_noise": false,
+  "physical_randomization": true,
+  "episodes": 1,
+  "successes": 1,
+  "post_success_seconds": 5.0,
+  "strict_completions": 1,
+  "post_success_failures": 0,
+  "missing_terminal": 0,
+  "results": [
+    {
+      "env": 0,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 538,
+      "strict_completion_step": 825,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 1075
+    }
+  ],
+  "note": "One first complete episode per environment; no cherry-picking later auto-resets. Isaac only; not sim2sim acceptance."
+}

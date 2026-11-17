@@ -1,0 +1,6 @@
+{
+  "status": "complete",
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v3_video/reports/engineering_video_job/training/2026-11-16_12-15-54_634392_stage_video_segment_000/model_2.pt",
+  "iteration": 2,
+  "checkpoint_sha256": "e20d8558f629b238d8efecec30c86b21cd6c9dd8eaf32bc52775fc8f64848747"
+}

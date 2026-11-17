@@ -1,0 +1,159 @@
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /mnt/miaojigui/lxy/go2_mobile_manipulator-main/runtime/train-env/lib/python3.11/site-packages/isaaclab/apps/isaaclab.python.headless.kit
+Loading user config located at: '/mnt/miaojigui/micromamba/envs/isaaclab/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /mnt/miaojigui/micromamba/envs/isaaclab/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261114_225257.log
+2026-11-14T14:52:59Z [2,576ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-11-14T14:53:00Z [3,420ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-11-14T14:53:01Z [4,546ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-11-14T14:53:01Z [4,609ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.82.07     | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4090          | Yes: 0 |     | 24810   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | 8a965a92.. |
+|     |                                  |        |     |            | ce        |            |
+|=============================================================================================|
+| OS: 22.04.4 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.4, Kernel: 5.15.0-94-generic
+| Processor: Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz
+| Bare Metal Cores: 72 | Bare Metal Logical Cores: 144
+| Available Cores:  16 | Core Usage Quota: 16
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 58368 | Free Memory: 10427
+| Total Page/Swap (MB): 0 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+2026-11-14T14:53:11Z [13,925ms] [Warning] [gpu.foundation.plugin] Different types of CPU governors are being used accross cores.
+
+[36m======================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: /tmp/isaaclab/logs/isaaclab_2026-11-14_22-53-31.log[0m
+[36m======================================================================================[0m
+
+[33m22:53:31 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO] Generating terrains based on curriculum took : 0.055250 seconds
+[INFO]: Time taken for scene creation : 0.766552 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 8
+	Environment spacing   : 4.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.952131 seconds
+[INFO] Event Manager:  <EventManager> contains 3 active terms.
++---------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++---------+-----------------------------+
+|  Index  | Name                        |
++---------+-----------------------------+
+|    0    | physics_material            |
+|    1    | base_com                    |
+|    2    | add_base_mass               |
+|    3    | scale_all_link_masses       |
++---------+-----------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | randomize_joint_parameters   |
+|   2    | actuator_gains               |
++--------+------------------------------+
++----------------------------------------------+
+|    Active Event Terms in Mode: 'interval'    |
++-------+------------+-------------------------+
+| Index | Name       | Interval time range (s) |
++-------+------------+-------------------------+
+|   0   | push_robot |       [10.0, 15.0]      |
++-------+------------+-------------------------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+Actor MLP: MLP(
+  (0): Linear(in_features=300, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=12, bias=True)
+)
+Critic MLP: MLP(
+  (0): Linear(in_features=333, out_features=128, bias=True)
+  (1): ELU(alpha=1.0)
+  (2): Linear(in_features=128, out_features=128, bias=True)
+  (3): ELU(alpha=1.0)
+  (4): Linear(in_features=128, out_features=128, bias=True)
+  (5): ELU(alpha=1.0)
+  (6): Linear(in_features=128, out_features=1, bias=True)
+)
+Could not find git repository in /mnt/miaojigui/lxy/go2_mobile_manipulator-main/runtime/train-env/lib/python3.11/site-packages/rsl_rl/__init__.py. Skipping.
+CLIMB_OUTPUT=/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v3/outputs/2026-11-14_22-53-18_854451_engineering_migration_smoke
+################################################################################
+[1m                             Learning iteration 0/2                             [0m 
+
+                            Total steps: 192 
+                       Steps per second: 86 
+                        Collection time: 1.942s 
+                          Learning time: 0.279s 
+                        Mean value loss: 0.0282
+                    Mean surrogate loss: -0.0642
+                      Mean entropy loss: 9.4122
+                  Mean wbc_flat_kl loss: 0.0634
+            Mean wbc_flat_fraction loss: 1.0000
+                  Mean action noise std: 0.53
+               Curriculum/terrain_level: 0.0000
+                       Climb/mean_level: 0.0000
+                        Climb/max_level: 0.0000
+                     Climb/landing_rate: 0.0000
+            Climb/physical_failure_rate: 0.0000
+                   Climb/recent_success: 0.0000
+                   Climb/traversal_rate: 0.0000
+              Curriculum/qualified_rate: 0.0000
+          Climb/max_stable_hold_seconds: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 2.22s
+                           Time elapsed: 00:00:02
+                                    ETA: 00:00:02
+
+################################################################################
+[1m                             Learning iteration 1/2                             [0m 
+
+                            Total steps: 384 
+                       Steps per second: 112 
+                        Collection time: 1.535s 
+                          Learning time: 0.172s 
+                        Mean value loss: 0.0115
+                    Mean surrogate loss: -0.0578
+                      Mean entropy loss: 9.4107
+                  Mean wbc_flat_kl loss: 0.0454
+            Mean wbc_flat_fraction loss: 1.0000
+                  Mean action noise std: 0.53
+               Curriculum/terrain_level: 0.0000
+                       Climb/mean_level: 0.0000
+                        Climb/max_level: 0.0000
+                     Climb/landing_rate: 0.0000
+            Climb/physical_failure_rate: 0.0000
+                   Climb/recent_success: 0.0000
+                   Climb/traversal_rate: 0.0000
+              Curriculum/qualified_rate: 0.0000
+          Climb/max_stable_hold_seconds: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 1.71s
+                           Time elapsed: 00:00:03
+                                    ETA: 00:00:00
+

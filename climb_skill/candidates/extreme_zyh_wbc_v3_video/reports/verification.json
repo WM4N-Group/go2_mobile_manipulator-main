@@ -1,0 +1,39 @@
+{
+  "engineering_only": true,
+  "passed": true,
+  "curriculum_trigger_injected_for_pipeline_test": true,
+  "regression_tests_passed": 21,
+  "source_manifest_sha256": "4d8f51324929acf21ca7c30250083f7ca1121d2c4dbdd38ba57efea9308e5813",
+  "optimizer_step_before": [
+    40.0
+  ],
+  "optimizer_step_after": [
+    60.0
+  ],
+  "iteration_before": 1,
+  "iteration_after": 2,
+  "teacher_unchanged": true,
+  "curriculum_restored": true,
+  "video": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v3_video/reports/engineering_video_job/stage_0_10cm/video_video/rl-video-step-0.mp4",
+  "video_sha256": "8e2e0dc1060f87423af4379218d5eb0a4bebcb4c5a78a90ce3a41dc3649a567b",
+  "video_probe": {
+    "programs": [],
+    "streams": [
+      {
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "25/1",
+        "duration": "19.160000",
+        "nb_frames": "479"
+      }
+    ]
+  },
+  "video_post_success_steps": 250,
+  "batch_evaluation_successes": 32,
+  "camera_frame_reviewed_seconds": [
+    9,
+    17
+  ],
+  "formal_training_started": false,
+  "capability_validated": false
+}

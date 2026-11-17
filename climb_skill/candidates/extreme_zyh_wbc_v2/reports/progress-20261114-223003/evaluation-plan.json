@@ -1,0 +1,11 @@
+{
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v2/outputs/2026-11-14_17-35-28_531337_noamp_wbc_flat_v2_4096_20k/model_4900.pt",
+  "checkpoint_sha256": "bf55c446214413373a8b24fef3313f3f85e8cc404e8c42e0b15cb464d2094c37",
+  "source_manifest_sha256": "4f256ecdefe7cbb75755a7192a406bab04f2bb87cc7ebb5b16feab56628d06a6",
+  "evaluation_folder": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v2/reports/progress-20261114-223003",
+  "comparison_report": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v2/reports/progress-20261114-195147/all-stages.json",
+  "seed": 141901,
+  "episodes_per_stage": 32,
+  "training_remains_running": true,
+  "capability_acceptance": false
+}

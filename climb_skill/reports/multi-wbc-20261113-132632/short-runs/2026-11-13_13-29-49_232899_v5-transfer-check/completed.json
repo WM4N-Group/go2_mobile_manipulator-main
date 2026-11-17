@@ -1,0 +1,7 @@
+{
+  "engineering_smoke": true,
+  "iterations_requested": 2,
+  "num_envs": 8,
+  "capability_validated": false,
+  "output": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/multi-wbc-20261113-132632/short-runs/2026-11-13_13-29-49_232899_v5-transfer-check"
+}

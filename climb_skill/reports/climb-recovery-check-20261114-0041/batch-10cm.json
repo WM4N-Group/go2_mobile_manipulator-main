@@ -1,0 +1,2135 @@
+{
+  "evaluation_protocol": "go2-piper-climb-eval-recovery-v1",
+  "recovery_settings": {
+    "monitor_seconds": 5.0,
+    "recovery_seconds": 2.0,
+    "confirmation_seconds": 1.0
+  },
+  "evaluation_source_sha256": {
+    "evaluate.py": "86843bfb82c4fcaf7ba7e4583b70887dbddd79f161ddb5f5fdf3c97b89ac61fd",
+    "recovery.py": "2b35fc981ede147da95805771030235048b292bb138699aab7156fc710c419f0"
+  },
+  "episodes_with_push_after_completion": 27,
+  "successful_recoveries": 27,
+  "recovery_deadline_failures": 1,
+  "engine": "Isaac",
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_23-27-12_716562_frozen_wbc_stability_v4_4096_20k/model_1300.pt",
+  "checkpoint_sha256": "0d5f1a90b39a6f0460a10fe2ad08d5afead5c70aca7bdad39b1853f02dc9940c",
+  "seed": 10001,
+  "stage": 0,
+  "step_height": 0.1,
+  "stair_count": 1,
+  "stair_spec": {
+    "heights": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "steps": 4,
+    "steps_by_stage": [
+      1,
+      2,
+      3,
+      4,
+      4
+    ],
+    "tread_depth": 0.3,
+    "width": 4.0,
+    "length": 10.0,
+    "approach": 2.0,
+    "spawn_x": 2.0,
+    "landing_margin": 0.65,
+    "hold_seconds": 3.0,
+    "max_speed": 0.25,
+    "heading_range": 0.1,
+    "lateral_range": 0.15,
+    "promote_episodes": 32,
+    "promote_rate": 0.8,
+    "demote_rate": 0.3,
+    "curriculum": true
+  },
+  "arm_target": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "observation_noise": false,
+  "action_noise": false,
+  "physical_randomization": true,
+  "episodes": 32,
+  "successes": 31,
+  "post_success_seconds": 5.0,
+  "hard_failures": 0,
+  "strict_completions": 32,
+  "post_success_failures": 1,
+  "missing_terminal": 0,
+  "results": [
+    {
+      "env": 0,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 336,
+      "strict_completion_step": 502,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 752,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 633,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 633
+          },
+          {
+            "kind": "recovered",
+            "step": 690,
+            "confirmation_elapsed_seconds": 1.1399999856948853,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 1,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 358,
+      "strict_completion_step": 546,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 796,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 693,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 693
+          },
+          {
+            "kind": "recovered",
+            "step": 750,
+            "confirmation_elapsed_seconds": 1.1399999856948853,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 2,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 339,
+      "strict_completion_step": 524,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 266,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 790,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 2,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "recovery_begin",
+            "cause": "stability_interruption",
+            "step": 669
+          },
+          {
+            "kind": "recovered",
+            "step": 720,
+            "confirmation_elapsed_seconds": 1.0199999809265137,
+            "stable_confirmation_seconds": 1.0
+          },
+          {
+            "kind": "push",
+            "step": 723,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 723
+          },
+          {
+            "kind": "recovered",
+            "step": 790,
+            "confirmation_elapsed_seconds": 1.3399999141693115,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 3,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 338,
+      "strict_completion_step": 504,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 754,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 683,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 683
+          },
+          {
+            "kind": "recovered",
+            "step": 748,
+            "confirmation_elapsed_seconds": 1.2999999523162842,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 4,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 317,
+      "strict_completion_step": 487,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 737,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 614,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 614
+          },
+          {
+            "kind": "recovered",
+            "step": 673,
+            "confirmation_elapsed_seconds": 1.1799999475479126,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 5,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 317,
+      "strict_completion_step": 503,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 753,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 544,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 544
+          },
+          {
+            "kind": "recovered",
+            "step": 596,
+            "confirmation_elapsed_seconds": 1.0399999618530273,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 6,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 357,
+      "strict_completion_step": 524,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 774,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 646,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 646
+          },
+          {
+            "kind": "recovered",
+            "step": 708,
+            "confirmation_elapsed_seconds": 1.2400000095367432,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 7,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 341,
+      "strict_completion_step": 519,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 769,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 575,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 575
+          },
+          {
+            "kind": "recovered",
+            "step": 629,
+            "confirmation_elapsed_seconds": 1.0799999237060547,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 8,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 338,
+      "strict_completion_step": 514,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 764,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 563,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 563
+          },
+          {
+            "kind": "recovered",
+            "step": 623,
+            "confirmation_elapsed_seconds": 1.1999999284744263,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 9,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": false,
+      "failure": true,
+      "timeout": false,
+      "landing_step": 352,
+      "strict_completion_step": 524,
+      "strict_completed": true,
+      "post_success_failed": true,
+      "post_success_steps": 105,
+      "final_stable": false,
+      "phase": 2,
+      "steps": 629,
+      "recovery": {
+        "pending_recovery": true,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 0,
+        "recovery_deadline_failures": 1,
+        "events": [
+          {
+            "kind": "push",
+            "step": 529,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 529
+          },
+          {
+            "kind": "recovery_deadline_failed",
+            "step": 629
+          }
+        ]
+      }
+    },
+    {
+      "env": 10,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 339,
+      "strict_completion_step": 543,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 793,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 573,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 573
+          },
+          {
+            "kind": "recovered",
+            "step": 640,
+            "confirmation_elapsed_seconds": 1.3399999141693115,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 11,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 354,
+      "strict_completion_step": 703,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 953,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 0,
+        "successful_recoveries": 0,
+        "recovery_deadline_failures": 0,
+        "events": []
+      }
+    },
+    {
+      "env": 12,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 320,
+      "strict_completion_step": 488,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 738,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 662,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 662
+          },
+          {
+            "kind": "recovered",
+            "step": 722,
+            "confirmation_elapsed_seconds": 1.1999999284744263,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 13,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 359,
+      "strict_completion_step": 523,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 773,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 607,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 607
+          },
+          {
+            "kind": "recovered",
+            "step": 661,
+            "confirmation_elapsed_seconds": 1.0799999237060547,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 14,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 357,
+      "strict_completion_step": 533,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 783,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 644,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 644
+          },
+          {
+            "kind": "recovered",
+            "step": 705,
+            "confirmation_elapsed_seconds": 1.2200000286102295,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 15,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 355,
+      "strict_completion_step": 526,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 776,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 621,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 621
+          },
+          {
+            "kind": "recovered",
+            "step": 679,
+            "confirmation_elapsed_seconds": 1.159999966621399,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 16,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 335,
+      "strict_completion_step": 673,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 923,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 0,
+        "successful_recoveries": 0,
+        "recovery_deadline_failures": 0,
+        "events": []
+      }
+    },
+    {
+      "env": 17,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 338,
+      "strict_completion_step": 508,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 758,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 524,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 524
+          },
+          {
+            "kind": "recovered",
+            "step": 580,
+            "confirmation_elapsed_seconds": 1.1200000047683716,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 18,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 338,
+      "strict_completion_step": 503,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 753,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 517,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 517
+          },
+          {
+            "kind": "recovered",
+            "step": 575,
+            "confirmation_elapsed_seconds": 1.159999966621399,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 19,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 353,
+      "strict_completion_step": 532,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 782,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 687,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 687
+          },
+          {
+            "kind": "recovered",
+            "step": 750,
+            "confirmation_elapsed_seconds": 1.2599999904632568,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 20,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 340,
+      "strict_completion_step": 517,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 767,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 685,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 685
+          },
+          {
+            "kind": "recovered",
+            "step": 743,
+            "confirmation_elapsed_seconds": 1.159999966621399,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 21,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 355,
+      "strict_completion_step": 529,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 779,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 566,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 566
+          },
+          {
+            "kind": "recovered",
+            "step": 628,
+            "confirmation_elapsed_seconds": 1.2400000095367432,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 22,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 337,
+      "strict_completion_step": 508,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 758,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 594,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 594
+          },
+          {
+            "kind": "recovered",
+            "step": 660,
+            "confirmation_elapsed_seconds": 1.3199999332427979,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 23,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 354,
+      "strict_completion_step": 534,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 269,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 803,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 745,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 745
+          },
+          {
+            "kind": "recovered",
+            "step": 803,
+            "confirmation_elapsed_seconds": 1.159999966621399,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 24,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 355,
+      "strict_completion_step": 547,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 797,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 731,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 731
+          },
+          {
+            "kind": "recovered",
+            "step": 785,
+            "confirmation_elapsed_seconds": 1.0799999237060547,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 25,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 337,
+      "strict_completion_step": 514,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 764,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 547,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 547
+          },
+          {
+            "kind": "recovered",
+            "step": 604,
+            "confirmation_elapsed_seconds": 1.1399999856948853,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 26,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 341,
+      "strict_completion_step": 516,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 259,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 775,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 718,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 718
+          },
+          {
+            "kind": "recovered",
+            "step": 775,
+            "confirmation_elapsed_seconds": 1.1399999856948853,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 27,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 338,
+      "strict_completion_step": 660,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 910,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 0,
+        "successful_recoveries": 0,
+        "recovery_deadline_failures": 0,
+        "events": []
+      }
+    },
+    {
+      "env": 28,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 338,
+      "strict_completion_step": 515,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 765,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 530,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 530
+          },
+          {
+            "kind": "recovered",
+            "step": 582,
+            "confirmation_elapsed_seconds": 1.0399999618530273,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 29,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 339,
+      "strict_completion_step": 663,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 913,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 0,
+        "successful_recoveries": 0,
+        "recovery_deadline_failures": 0,
+        "events": []
+      }
+    },
+    {
+      "env": 30,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 323,
+      "strict_completion_step": 490,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 740,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 1,
+        "successful_recoveries": 1,
+        "recovery_deadline_failures": 0,
+        "events": [
+          {
+            "kind": "push",
+            "step": 523,
+            "details": {
+              "velocity_range": {
+                "x": [
+                  -0.5,
+                  0.5
+                ],
+                "y": [
+                  -0.5,
+                  0.5
+                ],
+                "z": [
+                  -0.5,
+                  0.5
+                ],
+                "roll": [
+                  -0.5,
+                  0.5
+                ],
+                "pitch": [
+                  -0.5,
+                  0.5
+                ],
+                "yaw": [
+                  -0.5,
+                  0.5
+                ]
+              }
+            }
+          },
+          {
+            "kind": "recovery_begin",
+            "cause": "push_robot",
+            "step": 523
+          },
+          {
+            "kind": "recovered",
+            "step": 580,
+            "confirmation_elapsed_seconds": 1.1399999856948853,
+            "stable_confirmation_seconds": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "env": 31,
+      "episode": 0,
+      "stage": 0,
+      "height": 0.10000000149011612,
+      "stair_count": 1,
+      "stairs": true,
+      "success": true,
+      "failure": false,
+      "timeout": false,
+      "landing_step": 342,
+      "strict_completion_step": 668,
+      "strict_completed": true,
+      "post_success_failed": false,
+      "post_success_steps": 250,
+      "final_stable": true,
+      "phase": 3,
+      "steps": 918,
+      "recovery": {
+        "pending_recovery": false,
+        "hard_failure": false,
+        "pushes_after_completion": 0,
+        "successful_recoveries": 0,
+        "recovery_deadline_failures": 0,
+        "events": []
+      }
+    }
+  ],
+  "note": "Initial source-defined 3-second completion, then 5-second monitor. Pushes or instability allow at most 2 seconds to confirm 1 continuous second stable; values in recovery_settings are authoritative. Hard failures remain immediate. First complete episode per environment; physical randomization including push preserved. Evaluation-only protocol; training contract unchanged. Isaac development check, not sim2sim acceptance."
+}

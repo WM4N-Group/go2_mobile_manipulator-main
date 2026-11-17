@@ -1,0 +1,13 @@
+# Overlay for the host's Python 3.11 / Isaac Sim 5.1 / torch 2.7.0+cu128 environment.
+# Install in runtime/train-env, never in the shared Isaac or deployment environment.
+-r requirements-tools.txt
+isaaclab==2.3.2
+rsl-rl-lib==3.3.0
+onnx==1.18.0
+psutil==5.9.8
+typing_extensions==4.12.2
+fastapi==0.115.7
+starlette==0.45.3
+packaging==23.0
+wheel==0.45.1
+ipython==8.31.0

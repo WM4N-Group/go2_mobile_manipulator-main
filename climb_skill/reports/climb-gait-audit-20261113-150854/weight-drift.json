@@ -1,0 +1,14 @@
+{
+  "2200": {
+    "actor_base_weight_relative_l2": 0.13885740910291572,
+    "actor_base_tensors_changed": 8,
+    "critic_base_weight_relative_l2": 0.1591063992329009,
+    "critic_base_tensors_changed": 8
+  },
+  "2900": {
+    "actor_base_weight_relative_l2": 0.15135652594514096,
+    "actor_base_tensors_changed": 8,
+    "critic_base_weight_relative_l2": 0.1912808538961409,
+    "critic_base_tensors_changed": 8
+  }
+}

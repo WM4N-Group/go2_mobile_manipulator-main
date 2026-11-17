@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "source_flag": "--resume",
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/candidates/extreme_zyh_wbc_v3_video/reports/engineering_video_job/training/2026-11-16_12-15-54_634392_stage_video_segment_000/model_2.pt",
+  "iterations": 3,
+  "num_envs": 8,
+  "seed": 42,
+  "device": "cuda:0",
+  "next_iteration": 3,
+  "segment": 1,
+  "pending": []
+}

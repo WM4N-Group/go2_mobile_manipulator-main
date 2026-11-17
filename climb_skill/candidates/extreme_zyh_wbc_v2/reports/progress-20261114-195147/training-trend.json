@@ -1,0 +1,410 @@
+{
+  "Curriculum/terrain_level": {
+    "first": {
+      "iteration": 0,
+      "value": 0.0
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": 0.0
+    },
+    "maximum": 0.0,
+    "minimum": 0.0
+  },
+  "Climb/recent_success": {
+    "first": {
+      "iteration": 0,
+      "value": 0.0
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": 0.0
+    },
+    "maximum": 0.0,
+    "minimum": 0.0
+  },
+  "Loss/wbc_flat_kl": {
+    "first": {
+      "iteration": 0,
+      "value": 0.008162768557667732
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": 0.018039366230368614
+    },
+    "maximum": 0.059513192623853683,
+    "minimum": 0.0056926957331597805
+  },
+  "Loss/wbc_flat_fraction": {
+    "first": {
+      "iteration": 0,
+      "value": 1.0
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": 0.4498698115348816
+    },
+    "maximum": 1.0,
+    "minimum": 0.1999715268611908
+  },
+  "Train/mean_reward": {
+    "first": {
+      "iteration": 19,
+      "value": -46.90336227416992
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -41.94597625732422
+    },
+    "maximum": -27.66908073425293,
+    "minimum": -83.49903869628906
+  },
+  "Train/mean_reward/time": {
+    "first": {
+      "iteration": 52,
+      "value": -46.90336227416992
+    },
+    "latest": {
+      "iteration": 8064,
+      "value": -41.94597625732422
+    },
+    "maximum": -27.66908073425293,
+    "minimum": -83.49903869628906
+  },
+  "Reward/tracking_goal_vel": {
+    "first": {
+      "iteration": 20,
+      "value": 0.2055763453245163
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": 0.33266112208366394
+    },
+    "maximum": 0.3886757791042328,
+    "minimum": 0.060842834413051605
+  },
+  "Reward/tracking_yaw": {
+    "first": {
+      "iteration": 20,
+      "value": 0.0973815843462944
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": 0.11965066194534302
+    },
+    "maximum": 0.1695714294910431,
+    "minimum": 0.04633963853120804
+  },
+  "Reward/lin_vel_z": {
+    "first": {
+      "iteration": 20,
+      "value": -0.0023984694853425026
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.0052069746889173985
+    },
+    "maximum": -0.0010940040228888392,
+    "minimum": -0.011899794451892376
+  },
+  "Reward/ang_vel_xy": {
+    "first": {
+      "iteration": 20,
+      "value": -0.016518112272024155
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.016056910157203674
+    },
+    "maximum": -0.008173651061952114,
+    "minimum": -0.030832534655928612
+  },
+  "Reward/orientation": {
+    "first": {
+      "iteration": 20,
+      "value": -0.0011388405691832304
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.0042683715000748634
+    },
+    "maximum": -0.0005076606175862253,
+    "minimum": -0.018188990652561188
+  },
+  "Reward/dof_acc": {
+    "first": {
+      "iteration": 20,
+      "value": -0.008214959874749184
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.0113400062546134
+    },
+    "maximum": -0.0025631566531956196,
+    "minimum": -0.01931038126349449
+  },
+  "Reward/collision": {
+    "first": {
+      "iteration": 20,
+      "value": -0.10666664689779282
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.0036728396080434322
+    },
+    "maximum": 0.0,
+    "minimum": -0.6977778673171997
+  },
+  "Reward/action_rate": {
+    "first": {
+      "iteration": 20,
+      "value": -0.08402436971664429
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.2961863577365875
+    },
+    "maximum": -0.03792981430888176,
+    "minimum": -0.3296658992767334
+  },
+  "Reward/delta_torques": {
+    "first": {
+      "iteration": 20,
+      "value": -1.7225858755409718e-05
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -4.5652559492737055e-05
+    },
+    "maximum": -6.436313469748711e-06,
+    "minimum": -5.877595685888082e-05
+  },
+  "Reward/torques": {
+    "first": {
+      "iteration": 20,
+      "value": -0.00241569965146482
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.007391869556158781
+    },
+    "maximum": -0.0010631319601088762,
+    "minimum": -0.010250410065054893
+  },
+  "Reward/hip_pos": {
+    "first": {
+      "iteration": 20,
+      "value": -0.021418927237391472
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.02092014253139496
+    },
+    "maximum": -0.00862486194819212,
+    "minimum": -0.055387090891599655
+  },
+  "Reward/dof_error": {
+    "first": {
+      "iteration": 20,
+      "value": -0.005991763435304165
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.016270514577627182
+    },
+    "maximum": -0.0023957081139087677,
+    "minimum": -0.03141053766012192
+  },
+  "Reward/feet_stumble": {
+    "first": {
+      "iteration": 20,
+      "value": -0.012074075639247894
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.001810956746339798
+    },
+    "maximum": 0.0,
+    "minimum": -0.05066663771867752
+  },
+  "Reward/feet_edge": {
+    "first": {
+      "iteration": 20,
+      "value": 0.0
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": 0.0
+    },
+    "maximum": 0.0,
+    "minimum": 0.0
+  },
+  "Reward/flat_posture": {
+    "first": {
+      "iteration": 20,
+      "value": -0.00021672190632671118
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.0010651912307366729
+    },
+    "maximum": -4.8035371946753e-06,
+    "minimum": -0.031145183369517326
+  },
+  "Reward/flat_angular_velocity": {
+    "first": {
+      "iteration": 20,
+      "value": -0.004860769025981426
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.015636418014764786
+    },
+    "maximum": -0.001725280424579978,
+    "minimum": -0.055142324417829514
+  },
+  "Reward/flat_loaded_slip": {
+    "first": {
+      "iteration": 20,
+      "value": -0.14091122150421143
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.15927210450172424
+    },
+    "maximum": -0.02195706218481064,
+    "minimum": -0.6417783498764038
+  },
+  "Reward/flat_overspeed": {
+    "first": {
+      "iteration": 20,
+      "value": -0.00196004007011652
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -1.2136194527556654e-05
+    },
+    "maximum": 0.0,
+    "minimum": -0.022895023226737976
+  },
+  "Reward/flight": {
+    "first": {
+      "iteration": 20,
+      "value": -0.0049259252846241
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.000628857989795506
+    },
+    "maximum": 0.0,
+    "minimum": -0.01683332771062851
+  },
+  "Reward/forward_heading_error": {
+    "first": {
+      "iteration": 20,
+      "value": -0.0075539713725447655
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.4008103311061859
+    },
+    "maximum": -0.0011290896218270063,
+    "minimum": -1.9406265020370483
+  },
+  "Reward/target_curvature": {
+    "first": {
+      "iteration": 20,
+      "value": -0.9239296913146973
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -2.4454660415649414
+    },
+    "maximum": -0.3521338403224945,
+    "minimum": -2.9894778728485107
+  },
+  "Reward/contact_slip": {
+    "first": {
+      "iteration": 20,
+      "value": -0.1657891869544983
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.1028096005320549
+    },
+    "maximum": -0.028169747442007065,
+    "minimum": -0.49373120069503784
+  },
+  "Reward/path_deviation": {
+    "first": {
+      "iteration": 20,
+      "value": -0.004746484570205212
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.1721324622631073
+    },
+    "maximum": -0.000440753239672631,
+    "minimum": -2.3017947673797607
+  },
+  "Reward/arm_error": {
+    "first": {
+      "iteration": 20,
+      "value": -8.901199180399999e-05
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.00017985524027608335
+    },
+    "maximum": -1.863936267909594e-05,
+    "minimum": -0.0007698354311287403
+  },
+  "Reward/joint_limits": {
+    "first": {
+      "iteration": 20,
+      "value": -0.003176129888743162
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": -0.000120846729259938
+    },
+    "maximum": 0.0,
+    "minimum": -0.011077092960476875
+  },
+  "Reward/stop_velocity": {
+    "first": {
+      "iteration": 20,
+      "value": 0.004304693080484867
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": 1.3737967014312744
+    },
+    "maximum": 1.504861831665039,
+    "minimum": 0.004120391793549061
+  },
+  "Reward/stop_yaw_rate": {
+    "first": {
+      "iteration": 20,
+      "value": 0.0009556988952681422
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": 0.3052631616592407
+    },
+    "maximum": 0.3462051749229431,
+    "minimum": 0.0006885688635520637
+  },
+  "Reward/stop_height": {
+    "first": {
+      "iteration": 20,
+      "value": 0.0009600864141248167
+    },
+    "latest": {
+      "iteration": 2549,
+      "value": 0.7081120014190674
+    },
+    "maximum": 0.7649333477020264,
+    "minimum": 0.0009129935642704368
+  }
+}

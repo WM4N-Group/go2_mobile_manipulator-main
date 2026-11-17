@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-13T14:56:15",
+  "checkpoint": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/outputs/2026-11-13_13-34-31_527255_v5_stairs/model_2500.pt",
+  "iteration": 2500,
+  "sha256": "aa01cd046717c9c567d9dac308adde2a13199e625d6d86d61f2d94f6cdb74036",
+  "level_histogram": {
+    "0": 204,
+    "1": 199,
+    "2": 621
+  },
+  "mean_level": 1.4072265625
+}
