@@ -1,9 +1,0 @@
-{
-  "engineering_smoke": true,
-  "iterations_requested": 2,
-  "num_envs": 8,
-  "frozen_actor_unchanged": true,
-  "task_schema": "go2-piper-climb-frozen-wbc-stability-v4",
-  "capability_validated": false,
-  "output": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/stability-v4-20261113-205649/final-smoke-runs/2026-11-13_21-20-24_239090_capped_stability_engineering_only"
-}

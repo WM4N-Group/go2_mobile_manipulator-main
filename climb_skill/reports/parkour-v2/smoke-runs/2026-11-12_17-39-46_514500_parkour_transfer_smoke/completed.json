@@ -1,7 +1,0 @@
-{
-  "engineering_smoke": true,
-  "iterations_requested": 2,
-  "num_envs": 8,
-  "capability_validated": false,
-  "output": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/parkour-v2/smoke-runs/2026-11-12_17-39-46_514500_parkour_transfer_smoke"
-}

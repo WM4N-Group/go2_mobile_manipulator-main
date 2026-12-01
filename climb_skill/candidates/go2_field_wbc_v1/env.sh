@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-FIELD_CANDIDATE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$FIELD_CANDIDATE_ROOT/../../env.sh"
-export CLIMB_PROJECT_ROOT="$FIELD_CANDIDATE_ROOT"
-export PYTHONPATH="$FIELD_CANDIDATE_ROOT:$PYTHONPATH"

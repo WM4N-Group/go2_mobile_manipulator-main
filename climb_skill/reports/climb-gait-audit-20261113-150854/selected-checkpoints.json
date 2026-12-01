@@ -1,5 +1,0 @@
-{
-  "latest": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/climb-gait-audit-20261113-150854/latest-checkpoint/model_2900.pt",
-  "latest_sha256": "2940a159ab8421dfc3dcd52ff46ddb835c29ed500d459dbe5c1abcbe46d96aef",
-  "prior": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/climb_skill/reports/climb-progress-20261113-144628/checkpoint/model_2200.pt"
-}

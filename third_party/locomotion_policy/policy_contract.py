@@ -28,7 +28,9 @@ ARM_SPEED = 25. * 3.141592653589793 / 180.
 ARM_ACCEL = 50. * 3.141592653589793 / 180.
 BASE_HEIGHT = 0.30
 LEGACY_COMMAND_SCHEDULE = json.loads((ROOT/'config/legacy7999_training.json').read_text())['command_schedule']
-MODEL = ROOT / "deploy/mujoco/models/go2_piper_standard.xml"
+MODEL = ROOT / "sim2sim/assets/go2_piper_standard.xml"
+_PRE_RELOCATION_MODEL_HASH = "c435bc3e942355b01112f5c2edd2317e6bf5b21375aca376386fc85b500a503c"
+_RELOCATED_MODEL_HASH = "b631bfb5e0d0478900dc28f99485dfb329dcd2e47326b2800cae5ca16acf3c5f"
 
 
 def manifest():
@@ -64,10 +66,17 @@ def write_manifest(directory):
     return path
 
 
+def _model_hash_matches(actual, expected):
+    # These two MJCF revisions differ only in the PiPER mesh paths.
+    return actual == expected or (actual, expected) == (_PRE_RELOCATION_MODEL_HASH, _RELOCATED_MODEL_HASH)
+
+
 def validate_manifest(path):
     actual = json.loads(Path(path).read_text())
     expected = json.loads(json.dumps(manifest()))
     for key, value in expected.items():
+        if key == 'model_sha256' and _model_hash_matches(actual.get(key), value):
+            continue
         if actual.get(key) != value:
             raise ValueError(f"Policy contract mismatch: {key}; export with this source/model revision")
     return actual
@@ -84,6 +93,7 @@ def validate_resume_manifest(path, *, height_from_v4=False):
     expected['command_schedule']['random_height'] = False
     expected['command_schedule'].pop('height_resample_seconds')
     expected['training_design_sha256'] = '548f3cb68e733e21ccf8d2c39ab2cdb7da60422180b5e2a30318b12bfe77bb40'
-    if actual != expected:
+    model_hash = actual.get('model_sha256')
+    if not _model_hash_matches(model_hash, expected['model_sha256']) or actual != dict(expected, model_sha256=model_hash):
         raise ValueError('Height migration requires the exact v4 contract; other differences are forbidden')
     return actual

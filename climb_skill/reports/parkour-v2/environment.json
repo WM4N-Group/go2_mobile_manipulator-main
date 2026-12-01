@@ -1,9 +1,0 @@
-{
-  "torch": "2.7.0+cu128",
-  "rsl-rl-lib": "3.3.0",
-  "isaaclab": "2.3.2",
-  "isaaclab_rl": "0.5.2",
-  "gymnasium": "1.2.0",
-  "python": "3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]",
-  "executable": "/mnt/miaojigui/lxy/go2_mobile_manipulator-main/runtime/train-env/bin/python"
-}

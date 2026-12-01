@@ -1,8 +1,0 @@
-{
-  "schema": "go2-field-wbc-adaptation-v1",
-  "parent_project": "../..",
-  "parent_manifest_sha256": "56d0c3908b64cbcb053fe23d8a556f05f89383bde7e0432c946c209e03305668",
-  "upstream": "ZiwenZhuang/parkour",
-  "upstream_revision": "5e1f4136f7fec9dac2741add63ca58d32090666f",
-  "adaptation": "Go2Field task and pretrained walking fine-tuning; original WBC observation, motor and timing contract preserved. Source WBC immutable; adapted network fully trainable. MLP kept for source weight compatibility; no GRU or estimator added."
-}
